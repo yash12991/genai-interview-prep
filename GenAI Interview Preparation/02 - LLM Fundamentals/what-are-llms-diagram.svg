@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="470" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    How a Large Language Model (LLM) Generates Text
+  </text>
+
+  <!-- Top Section: Autoregressive Generation Pipeline -->
+  <rect x="24" y="54" width="892" height="236" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">
+    Autoregressive Next-Token Prediction Loop
+  </text>
+
+  <!-- Step 1: User Prompt -->
+  <rect x="42" y="102" width="145" height="74" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="114.5" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">1. Prompt</text>
+  <text x="114.5" y="146" text-anchor="middle" font-size="11" fill="#1e40af">"The sun rises</text>
+  <text x="114.5" y="161" text-anchor="middle" font-size="11" fill="#1e40af">in the"</text>
+
+  <line x1="187" y1="139" x2="213" y2="139" stroke="#64748b" stroke-width="2"/>
+  <polygon points="215,139 207,134 207,144" fill="#64748b"/>
+
+  <!-- Step 2: Tokenizer -->
+  <rect x="215" y="102" width="145" height="74" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="287.5" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">2. Tokenizer</text>
+  <text x="287.5" y="146" text-anchor="middle" font-size="11" fill="#166534">Text → Token IDs</text>
+  <text x="287.5" y="162" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#15803d">[464, 4252, ...]</text>
+
+  <line x1="360" y1="139" x2="386" y2="139" stroke="#64748b" stroke-width="2"/>
+  <polygon points="388,139 380,134 380,144" fill="#64748b"/>
+
+  <!-- Step 3: LLM (Transformer) -->
+  <rect x="388" y="96" width="165" height="86" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="470.5" y="121" text-anchor="middle" font-size="13.5" font-weight="700" fill="#581c87">3. LLM (Transformer)</text>
+  <text x="470.5" y="142" text-anchor="middle" font-size="11" fill="#6b21a8">Billions of Learned</text>
+  <text x="470.5" y="157" text-anchor="middle" font-size="11" fill="#6b21a8">Parameters (Weights)</text>
+  <text x="470.5" y="172" text-anchor="middle" font-size="10.5" fill="#7e22ce">Context + Attention</text>
+
+  <line x1="553" y1="139" x2="579" y2="139" stroke="#64748b" stroke-width="2"/>
+  <polygon points="581,139 573,134 573,144" fill="#64748b"/>
+
+  <!-- Step 4: Probability Distribution -->
+  <rect x="581" y="96" width="165" height="86" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="663.5" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">4. Next-Token Probs</text>
+  <text x="663.5" y="138" text-anchor="middle" font-size="11" font-family="monospace" fill="#92400e">"east"    → 92%</text>
+  <text x="663.5" y="154" text-anchor="middle" font-size="11" font-family="monospace" fill="#92400e">"west"    →  3%</text>
+  <text x="663.5" y="170" text-anchor="middle" font-size="11" font-family="monospace" fill="#92400e">"morning" →  2%</text>
+
+  <line x1="746" y1="139" x2="772" y2="139" stroke="#64748b" stroke-width="2"/>
+  <polygon points="774,139 766,134 766,144" fill="#64748b"/>
+
+  <!-- Step 5: Selection & Decode -->
+  <rect x="774" y="102" width="126" height="74" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="837" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">5. Select &amp;</text>
+  <text x="837" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Decode</text>
+  <text x="837" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4338ca">→ "east"</text>
+
+  <!-- Autoregressive Loop Arrow -->
+  <path d="M837 176 L837 224 L287 224 L287 180" stroke="#9333ea" stroke-width="2.2" fill="none" stroke-dasharray="6,4"/>
+  <polygon points="287,177 282,186 292,186" fill="#9333ea"/>
+  <rect x="430" y="210" width="265" height="26" rx="6" fill="#f3e8ff" stroke="#c084fc" stroke-width="1"/>
+  <text x="562.5" y="227" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6b21a8">
+    Append token &amp; repeat until &lt;EOS&gt; stop token
+  </text>
+
+  <text x="470" y="272" text-anchor="middle" font-size="12" fill="#475569">
+    Each generated token becomes part of the context for predicting the next token.
+  </text>
+
+  <!-- Bottom Section: LLM vs Chatbot Application -->
+  <rect x="24" y="308" width="434" height="170" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="24" y="308" width="434" height="38" rx="12" fill="#2563eb"/>
+  <rect x="24" y="330" width="434" height="16" fill="#2563eb"/>
+  <text x="241" y="333" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">
+    LLM (The Underlying Model)
+  </text>
+  <text x="46" y="372" font-size="12.5" font-weight="600" fill="#1e3a8a">• Core engine: Neural network (Transformer)</text>
+  <text x="46" y="396" font-size="12.5" fill="#1e40af">• Input: Tokenized text → Output: Next tokens</text>
+  <text x="46" y="420" font-size="12.5" fill="#1e40af">• Accessed via APIs or local weights</text>
+  <text x="46" y="448" font-size="12" font-weight="700" fill="#1d4ed8">Examples: GPT-4o, Gemini, Claude, Llama 3</text>
+
+  <rect x="482" y="308" width="434" height="170" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="482" y="308" width="434" height="38" rx="12" fill="#16a34a"/>
+  <rect x="482" y="330" width="434" height="16" fill="#16a34a"/>
+  <text x="699" y="333" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">
+    Chatbot / AI App (The Full Product)
+  </text>
+  <text x="504" y="372" font-size="12.5" font-weight="600" fill="#14532d">• Wraps an LLM inside a complete system:</text>
+  <text x="504" y="396" font-size="12.5" fill="#166534">• System Prompts + Conversation Memory</text>
+  <text x="504" y="420" font-size="12.5" fill="#166534">• External Tools, Web Search, RAG, Guardrails &amp; UI</text>
+  <text x="504" y="448" font-size="12" font-weight="700" fill="#15803d">Examples: ChatGPT, Gemini App, Claude.ai</text>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" width="940" height="480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="480" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Tokens &amp; Context Window Allocation
+  </text>
+
+  <!-- TOP PANEL: What is a Token? -->
+  <rect x="24" y="54" width="892" height="106" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="80" font-size="14" font-weight="700" fill="#1e293b">
+    1. Tokens ≠ Words (Subword Splitting)
+  </text>
+
+  <!-- Example 1 -->
+  <text x="44" y="108" font-size="12.5" font-weight="600" fill="#475569">Word:</text>
+  <rect x="90" y="90" width="120" height="26" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="150" y="108" text-anchor="middle" font-size="12.5" font-family="monospace" fill="#0f172a">"Unbelievable"</text>
+  <text x="225" y="108" font-size="14" font-weight="700" fill="#64748b">→</text>
+  <rect x="248" y="90" width="46" height="26" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="271" y="108" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#1e3a8a">"Un"</text>
+  <rect x="300" y="90" width="70" height="26" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="335" y="108" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#14532d">"believ"</text>
+  <rect x="376" y="90" width="62" height="26" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="407" y="108" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#78350f">"able"</text>
+  <text x="452" y="108" font-size="12" font-weight="700" fill="#475569">(3 tokens)</text>
+
+  <!-- Example 2 -->
+  <text x="44" y="142" font-size="12.5" font-weight="600" fill="#475569">Text:</text>
+  <rect x="90" y="124" width="175" height="26" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="177.5" y="142" text-anchor="middle" font-size="12" font-family="monospace" fill="#0f172a">"I love programming."</text>
+  <text x="280" y="142" font-size="14" font-weight="700" fill="#64748b">→</text>
+  <rect x="302" y="124" width="38" height="26" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="321" y="142" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#1e3a8a">"I"</text>
+  <rect x="346" y="124" width="62" height="26" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="377" y="142" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#14532d">" love"</text>
+  <rect x="414" y="124" width="118" height="26" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="473" y="142" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#78350f">" programming"</text>
+  <rect x="538" y="124" width="38" height="26" rx="6" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="557" y="142" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#581c87">"."</text>
+  <text x="590" y="142" font-size="12" font-weight="700" fill="#475569">(4 tokens)</text>
+
+  <!-- MIDDLE PANEL: 8,000-Token Context Window Bar -->
+  <rect x="24" y="176" width="892" height="148" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="202" font-size="14" font-weight="700" fill="#1e293b">
+    2. Illustrative 8,000-Token Context Window Budget
+  </text>
+
+  <!-- Bracket Labels above bar -->
+  <text x="357" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">
+    Input Tokens Sent to Model (6,000 tokens)
+  </text>
+  <text x="795" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">
+    Output Budget (2,000)
+  </text>
+
+  <!-- Proportional Stacked Bar (total width = 840px for 8000 tokens -> 105px per 1000 tokens) -->
+  <!-- System: 500 -> 52.5px -->
+  <rect x="50" y="234" width="52.5" height="54" rx="6" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="76" y="258" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Sys</text>
+  <text x="76" y="273" text-anchor="middle" font-size="10" fill="#1e40af">500</text>
+
+  <!-- History: 2000 -> 210px -->
+  <rect x="104.5" y="234" width="210" height="54" rx="6" fill="#86efac" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="209.5" y="258" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Conversation History</text>
+  <text x="209.5" y="275" text-anchor="middle" font-size="11" fill="#166534">2,000 tokens</text>
+
+  <!-- User Prompt: 500 -> 52.5px -->
+  <rect x="316.5" y="234" width="52.5" height="54" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="342.5" y="258" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">User</text>
+  <text x="342.5" y="273" text-anchor="middle" font-size="10" fill="#92400e">500</text>
+
+  <!-- RAG Context: 3000 -> 315px -->
+  <rect x="371" y="234" width="315" height="54" rx="6" fill="#a5f3fc" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="528.5" y="258" text-anchor="middle" font-size="12.5" font-weight="700" fill="#164e63">Retrieved RAG Documents</text>
+  <text x="528.5" y="275" text-anchor="middle" font-size="11" fill="#155e75">3,000 tokens</text>
+
+  <!-- Output Budget: 2000 -> 202px -->
+  <rect x="692" y="234" width="202" height="54" rx="6" fill="#e9d5ff" stroke="#9333ea" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="793" y="258" text-anchor="middle" font-size="12.5" font-weight="700" fill="#581c87">Generated Output</text>
+  <text x="793" y="275" text-anchor="middle" font-size="11" fill="#6b21a8">2,000 tokens</text>
+
+  <text x="470" y="310" text-anchor="middle" font-size="11.5" fill="#475569">
+    Total (Input + Output) must fit inside the model's context window (e.g., 8,000 tokens).
+  </text>
+
+  <!-- BOTTOM PANEL: Context Window vs Memory -->
+  <rect x="24" y="340" width="434" height="122" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="241" y="366" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">
+    Context Window (Working RAM)
+  </text>
+  <text x="44" y="392" font-size="12" fill="#1e40af">• Active tokens in the current API request</text>
+  <text x="44" y="413" font-size="12" fill="#1e40af">• Fixed capacity per model (lost when session ends)</text>
+  <text x="44" y="434" font-size="12" fill="#1e40af">• Directly affects latency &amp; per-request token cost</text>
+
+  <rect x="482" y="340" width="434" height="122" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="699" y="366" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14532d">
+    Application Memory (Persistent Storage)
+  </text>
+  <text x="502" y="392" font-size="12" fill="#166534">• Stored externally (SQL, Redis, Vector DB)</text>
+  <text x="502" y="413" font-size="12" fill="#166534">• Persists across conversations &amp; sessions</text>
+  <text x="502" y="434" font-size="12" fill="#166534">• Relevant memories are retrieved &amp; injected into context</text>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="520" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Attention Mechanism &amp; Scaled Dot-Product Attention
+  </text>
+
+  <!-- TOP PANEL: Intuition Example ("The cat sat on the mat") -->
+  <rect x="24" y="52" width="892" height="126" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. Intuition: Attention Weights When Processing "sat"
+  </text>
+
+  <!-- Word boxes with proportional weight bars -->
+  <!-- The: 5% -->
+  <rect x="64" y="92" width="110" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="119" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">The</text>
+  <text x="119" y="129" text-anchor="middle" font-size="11" fill="#64748b">5%</text>
+
+  <!-- cat: 40% (Highlighted!) -->
+  <rect x="196" y="92" width="120" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="256" y="114" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">cat</text>
+  <text x="256" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">40% (High)</text>
+
+  <!-- sat: 20% (Active Token) -->
+  <rect x="338" y="92" width="120" height="44" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2.2"/>
+  <text x="398" y="114" text-anchor="middle" font-size="13.5" font-weight="700" fill="#581c87">sat (Query)</text>
+  <text x="398" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7e22ce">20%</text>
+
+  <!-- on: 10% -->
+  <rect x="480" y="92" width="110" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="535" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">on</text>
+  <text x="535" y="129" text-anchor="middle" font-size="11" fill="#64748b">10%</text>
+
+  <!-- the: 5% -->
+  <rect x="612" y="92" width="110" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="667" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">the</text>
+  <text x="667" y="129" text-anchor="middle" font-size="11" fill="#64748b">5%</text>
+
+  <!-- mat: 20% -->
+  <rect x="744" y="92" width="120" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="804" y="114" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">mat</text>
+  <text x="804" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">20%</text>
+
+  <text x="470" y="162" text-anchor="middle" font-size="11.5" fill="#475569">
+    Illustrative weights: "sat" attends strongly to "cat" (who sat) and "mat" (where it sat).
+  </text>
+
+  <!-- MIDDLE PANEL: Scaled Dot-Product Attention Flow -->
+  <rect x="24" y="194" width="892" height="162" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="220" font-size="14" font-weight="700" fill="#1e293b">
+    2. Scaled Dot-Product Attention:  Attention(Q, K, V) = softmax( QKᵀ / √dₖ ) V
+  </text>
+
+  <!-- Step 1: Q, K, V -->
+  <rect x="40" y="240" width="118" height="84" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="99" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Q, K, V</text>
+  <text x="99" y="284" text-anchor="middle" font-size="10.5" fill="#1e40af">Query, Key,</text>
+  <text x="99" y="299" text-anchor="middle" font-size="10.5" fill="#1e40af">Value Vectors</text>
+
+  <line x1="158" y1="282" x2="180" y2="282" stroke="#64748b" stroke-width="2"/>
+  <polygon points="182,282 175,277 175,287" fill="#64748b"/>
+
+  <!-- Step 2: Q x K^T -->
+  <rect x="182" y="240" width="130" height="84" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="247" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">MatMul: QKᵀ</text>
+  <text x="247" y="284" text-anchor="middle" font-size="10.5" fill="#166534">Similarity scores</text>
+  <text x="247" y="299" text-anchor="middle" font-size="10.5" fill="#166534">between Q &amp; K</text>
+
+  <line x1="312" y1="282" x2="334" y2="282" stroke="#64748b" stroke-width="2"/>
+  <polygon points="336,282 329,277 329,287" fill="#64748b"/>
+
+  <!-- Step 3: Scale -->
+  <rect x="336" y="240" width="130" height="84" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="401" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">Scale ÷ √dₖ</text>
+  <text x="401" y="284" text-anchor="middle" font-size="10.5" fill="#92400e">Prevents huge</text>
+  <text x="401" y="299" text-anchor="middle" font-size="10.5" fill="#92400e">dot products</text>
+
+  <line x1="466" y1="282" x2="488" y2="282" stroke="#64748b" stroke-width="2"/>
+  <polygon points="490,282 483,277 483,287" fill="#64748b"/>
+
+  <!-- Step 4: Softmax -->
+  <rect x="490" y="240" width="130" height="84" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.8"/>
+  <text x="555" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#831843">Softmax</text>
+  <text x="555" y="284" text-anchor="middle" font-size="10.5" fill="#9d174d">(+ Optional Mask)</text>
+  <text x="555" y="299" text-anchor="middle" font-size="10.5" fill="#9d174d">Weights sum to 1</text>
+
+  <line x1="620" y1="282" x2="642" y2="282" stroke="#64748b" stroke-width="2"/>
+  <polygon points="644,282 637,277 637,287" fill="#64748b"/>
+
+  <!-- Step 5: Multiply by V -->
+  <rect x="644" y="240" width="126" height="84" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="707" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#581c87">Multiply × V</text>
+  <text x="707" y="284" text-anchor="middle" font-size="10.5" fill="#6b21a8">Weighted sum of</text>
+  <text x="707" y="299" text-anchor="middle" font-size="10.5" fill="#6b21a8">Value vectors</text>
+
+  <line x1="770" y1="282" x2="792" y2="282" stroke="#64748b" stroke-width="2"/>
+  <polygon points="794,282 787,277 787,287" fill="#64748b"/>
+
+  <!-- Step 6: Output -->
+  <rect x="794" y="240" width="106" height="84" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="847" y="274" text-anchor="middle" font-size="12.5" font-weight="700" fill="#164e63">Context</text>
+  <text x="847" y="294" text-anchor="middle" font-size="12.5" font-weight="700" fill="#164e63">Output</text>
+
+  <!-- BOTTOM PANEL: QKV Analogy + 3 Types of Attention -->
+  <rect x="24" y="372" width="434" height="128" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="241" y="396" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">
+    Query, Key, Value (Search Engine Analogy)
+  </text>
+  <text x="44" y="422" font-size="12" fill="#1e40af"><tspan font-weight="700">• Query (Q):</tspan> What information am I looking for?</text>
+  <text x="44" y="444" font-size="12" fill="#1e40af"><tspan font-weight="700">• Key (K):</tspan> What information do I contain (for matching)?</text>
+  <text x="44" y="466" font-size="12" fill="#1e40af"><tspan font-weight="700">• Value (V):</tspan> What actual information can I provide?</text>
+
+  <rect x="482" y="372" width="434" height="128" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="699" y="396" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">
+    Three Types of Attention
+  </text>
+  <text x="502" y="422" font-size="12" fill="#166534"><tspan font-weight="700">• Self-Attention:</tspan> Tokens attend within the same sequence</text>
+  <text x="502" y="444" font-size="12" fill="#166534"><tspan font-weight="700">• Cross-Attention:</tspan> Decoder attends to Encoder output</text>
+  <text x="502" y="466" font-size="12" fill="#166534"><tspan font-weight="700">• Masked Attention:</tspan> Blocks future tokens (GPT decoding)</text>
+</svg>

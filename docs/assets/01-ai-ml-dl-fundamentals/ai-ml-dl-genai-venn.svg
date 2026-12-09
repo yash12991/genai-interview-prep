@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="800" height="620" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="400" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    AI vs ML vs DL vs Generative AI
+  </text>
+
+  <!-- 1. Artificial Intelligence (Outer Circle) -->
+  <circle cx="400" cy="325" r="260" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="400" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">
+    Artificial Intelligence (AI)
+  </text>
+  <text x="400" y="120" text-anchor="middle" font-size="13" fill="#1e40af">
+    Machines mimicking human intelligence (Rule-based, Search, ML)
+  </text>
+
+  <!-- 2. Machine Learning -->
+  <circle cx="400" cy="360" r="205" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="400" y="185" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">
+    Machine Learning (ML)
+  </text>
+  <text x="400" y="207" text-anchor="middle" font-size="13" fill="#166534">
+    Algorithms learning patterns from data (Regression, Trees, SVM)
+  </text>
+
+  <!-- 3. Deep Learning -->
+  <circle cx="400" cy="395" r="150" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  <text x="400" y="275" text-anchor="middle" font-size="16" font-weight="700" fill="#78350f">
+    Deep Learning (DL)
+  </text>
+  <text x="400" y="297" text-anchor="middle" font-size="13" fill="#92400e">
+    Multi-layered neural networks (CNNs, RNNs, Transformers)
+  </text>
+
+  <!-- 4. Generative AI (Inner Circle) -->
+  <circle cx="400" cy="435" r="92" fill="#f3e8ff" stroke="#9333ea" stroke-width="2.5"/>
+  <text x="400" y="420" text-anchor="middle" font-size="16" font-weight="700" fill="#581c87">
+    Generative AI
+  </text>
+  <text x="400" y="443" text-anchor="middle" font-size="12.5" fill="#6b21a8">
+    Creates new content
+  </text>
+  <text x="400" y="462" text-anchor="middle" font-size="12" font-weight="600" fill="#7e22ce">
+    (LLMs, Diffusion, GANs)
+  </text>
+</svg>

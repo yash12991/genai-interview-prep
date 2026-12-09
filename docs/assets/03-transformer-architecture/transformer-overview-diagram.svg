@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 530" width="940" height="530" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="530" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Transformer Architecture Overview ("Attention Is All You Need", 2017)
+  </text>
+
+  <!-- TOP PANEL: RNN vs Transformer -->
+  <rect x="24" y="50" width="434" height="92" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="241" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">
+    Before: RNNs (Sequential Bottleneck)
+  </text>
+  <text x="241" y="96" text-anchor="middle" font-size="12" font-family="monospace" fill="#7f1d1d">
+    "I" → "love" → "machine" → "learning"
+  </text>
+  <text x="241" y="122" text-anchor="middle" font-size="11" fill="#b91c1c">
+    One token at a time • Hard to parallelize • Forgets long-range context
+  </text>
+
+  <rect x="482" y="50" width="434" height="92" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="699" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">
+    Transformer (Parallel Self-Attention)
+  </text>
+  <text x="699" y="96" text-anchor="middle" font-size="12" font-family="monospace" fill="#166534">
+    ["I", "love", "machine", "learning"] (All at once!)
+  </text>
+  <text x="699" y="122" text-anchor="middle" font-size="11" fill="#15803d">
+    Parallel computation • Direct long-range attention • Needs Positional Info
+  </text>
+
+  <!-- MIDDLE PANEL: Original Encoder-Decoder Transformer -->
+  <rect x="24" y="156" width="892" height="222" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">
+    Original Encoder–Decoder Transformer
+  </text>
+
+  <!-- Encoder Box -->
+  <rect x="48" y="192" width="370" height="170" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="233" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">
+    ENCODER (Understands Input)
+  </text>
+  <rect x="68" y="226" width="330" height="36" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="233" y="249" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">
+    1. Multi-Head Self-Attention + Add &amp; Norm
+  </text>
+  <rect x="68" y="270" width="330" height="36" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="233" y="293" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">
+    2. Feed-Forward Network (FFN) + Add &amp; Norm
+  </text>
+  <text x="233" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">
+    Input Embeddings + Positional Encoding
+  </text>
+  <text x="233" y="348" text-anchor="middle" font-size="10.5" fill="#475569">
+    (Stacked N× layers → Contextual Representations)
+  </text>
+
+  <!-- Cross-Attention Bridge Arrow -->
+  <line x1="418" y1="277" x2="494" y2="277" stroke="#9333ea" stroke-width="2.5"/>
+  <polygon points="498,277 488,271 488,283" fill="#9333ea"/>
+  <text x="458" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6b21a8">Encoder</text>
+  <text x="458" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6b21a8">Context</text>
+
+  <!-- Decoder Box -->
+  <rect x="498" y="192" width="394" height="170" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="695" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="#581c87">
+    DECODER (Generates Output)
+  </text>
+  <rect x="518" y="224" width="354" height="30" rx="6" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5"/>
+  <text x="695" y="243" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b21a8">
+    1. Masked Self-Attention (No future peeking)
+  </text>
+  <rect x="518" y="260" width="354" height="30" rx="6" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5"/>
+  <text x="695" y="279" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b21a8">
+    2. Cross-Attention (Attends to Encoder output)
+  </text>
+  <rect x="518" y="296" width="354" height="30" rx="6" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5"/>
+  <text x="695" y="315" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b21a8">
+    3. Feed-Forward Network + Add &amp; Norm → Logits
+  </text>
+  <text x="695" y="346" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7e22ce">
+    Previous Output Tokens + Positional Encoding
+  </text>
+
+  <!-- BOTTOM PANEL: Three Transformer Variants -->
+  <rect x="24" y="394" width="284" height="118" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="166" y="418" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">
+    1. Encoder-Only
+  </text>
+  <text x="166" y="438" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">
+    Input → Encoder → Output
+  </text>
+  <text x="166" y="460" text-anchor="middle" font-size="11" fill="#1e3a8a">
+    Example: BERT
+  </text>
+  <text x="166" y="482" text-anchor="middle" font-size="10.5" fill="#334155">
+    Classification, Sentiment, Embeddings
+  </text>
+
+  <rect x="328" y="394" width="284" height="118" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="470" y="418" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">
+    2. Decoder-Only (Modern LLMs)
+  </text>
+  <text x="470" y="438" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534">
+    Prompt → Decoder → Next Token
+  </text>
+  <text x="470" y="460" text-anchor="middle" font-size="11" fill="#14532d">
+    Examples: GPT, Llama, Claude
+  </text>
+  <text x="470" y="482" text-anchor="middle" font-size="10.5" fill="#334155">
+    Chatbots, Code, Text Generation
+  </text>
+
+  <rect x="632" y="394" width="284" height="118" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="774" y="418" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350f">
+    3. Encoder–Decoder
+  </text>
+  <text x="774" y="438" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92400e">
+    Input → Encoder → Decoder → Out
+  </text>
+  <text x="774" y="460" text-anchor="middle" font-size="11" fill="#78350f">
+    Examples: Original Transformer, T5
+  </text>
+  <text x="774" y="482" text-anchor="middle" font-size="10.5" fill="#334155">
+    Translation, Summarization, Seq2Seq
+  </text>
+</svg>

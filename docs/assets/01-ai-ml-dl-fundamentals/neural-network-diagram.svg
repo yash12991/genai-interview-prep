@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="900" height="430" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Left Panel: Network Architecture -->
+  <rect x="20" y="20" width="420" height="390" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="230" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">
+    Neural Network Architecture
+  </text>
+
+  <!-- Layer Labels -->
+  <text x="85" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Input Layer</text>
+  <text x="230" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Hidden Layers</text>
+  <text x="375" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">Output Layer</text>
+
+  <!-- Connections: Input (3) -> Hidden (4) -->
+  <g stroke="#cbd5e1" stroke-width="1.5">
+    <line x1="85" y1="140" x2="230" y2="115"/>
+    <line x1="85" y1="140" x2="230" y2="180"/>
+    <line x1="85" y1="140" x2="230" y2="245"/>
+    <line x1="85" y1="140" x2="230" y2="310"/>
+
+    <line x1="85" y1="215" x2="230" y2="115"/>
+    <line x1="85" y1="215" x2="230" y2="180"/>
+    <line x1="85" y1="215" x2="230" y2="245"/>
+    <line x1="85" y1="215" x2="230" y2="310"/>
+
+    <line x1="85" y1="290" x2="230" y2="115"/>
+    <line x1="85" y1="290" x2="230" y2="180"/>
+    <line x1="85" y1="290" x2="230" y2="245"/>
+    <line x1="85" y1="290" x2="230" y2="310"/>
+  </g>
+
+  <!-- Connections: Hidden (4) -> Output (2) -->
+  <g stroke="#cbd5e1" stroke-width="1.5">
+    <line x1="230" y1="115" x2="375" y2="175"/>
+    <line x1="230" y1="115" x2="375" y2="255"/>
+
+    <line x1="230" y1="180" x2="375" y2="175"/>
+    <line x1="230" y1="180" x2="375" y2="255"/>
+
+    <line x1="230" y1="245" x2="375" y2="175"/>
+    <line x1="230" y1="245" x2="375" y2="255"/>
+
+    <line x1="230" y1="310" x2="375" y2="175"/>
+    <line x1="230" y1="310" x2="375" y2="255"/>
+  </g>
+
+  <!-- Input Nodes -->
+  <circle cx="85" cy="140" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="85" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">x₁</text>
+  <circle cx="85" cy="215" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="85" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">x₂</text>
+  <circle cx="85" cy="290" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="85" y="295" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">x₃</text>
+
+  <!-- Hidden Nodes -->
+  <circle cx="230" cy="115" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="230" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">h₁</text>
+  <circle cx="230" cy="180" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="230" y="185" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">h₂</text>
+  <circle cx="230" cy="245" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="230" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">h₃</text>
+  <circle cx="230" cy="310" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="230" y="315" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">h₄</text>
+
+  <!-- Output Nodes -->
+  <circle cx="375" cy="175" r="18" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="375" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">y₁</text>
+  <circle cx="375" cy="255" r="18" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="375" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">y₂</text>
+
+  <!-- Bottom Caption Left -->
+  <text x="230" y="370" text-anchor="middle" font-size="11.5" fill="#475569">
+    Features → Weights + Biases + Activation → Prediction
+  </text>
+
+  <!-- Right Panel: Single Artificial Neuron -->
+  <rect x="460" y="20" width="420" height="390" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="670" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">
+    Inside an Artificial Neuron
+  </text>
+
+  <!-- Inputs -->
+  <circle cx="510" cy="125" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="510" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">x₁</text>
+
+  <circle cx="510" cy="205" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="510" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">x₂</text>
+
+  <circle cx="510" cy="285" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="510" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">xₙ</text>
+
+  <!-- Bias -->
+  <rect x="605" y="90" width="56" height="32" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="633" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Bias (b)</text>
+  <line x1="633" y1="122" x2="633" y2="173" stroke="#d97706" stroke-width="2"/>
+  <polygon points="633,175 628,166 638,166" fill="#d97706"/>
+
+  <!-- Weighted Arrows -->
+  <line x1="528" y1="125" x2="603" y2="195" stroke="#64748b" stroke-width="2"/>
+  <text x="562" y="146" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">w₁</text>
+
+  <line x1="528" y1="205" x2="601" y2="205" stroke="#64748b" stroke-width="2"/>
+  <text x="565" y="198" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">w₂</text>
+
+  <line x1="528" y1="285" x2="603" y2="215" stroke="#64748b" stroke-width="2"/>
+  <text x="562" y="268" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">wₙ</text>
+
+  <!-- Summation Node -->
+  <circle cx="633" cy="205" r="30" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="633" y="201" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">Σ</text>
+  <text x="633" y="218" text-anchor="middle" font-size="10.5" font-weight="600" fill="#166534">z = Σwx+b</text>
+
+  <!-- Arrow to Activation -->
+  <line x1="663" y1="205" x2="700" y2="205" stroke="#64748b" stroke-width="2"/>
+  <polygon points="703,205 694,200 694,210" fill="#64748b"/>
+
+  <!-- Activation Function Box -->
+  <rect x="703" y="175" width="76" height="60" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="741" y="201" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">f(z)</text>
+  <text x="741" y="219" text-anchor="middle" font-size="10.5" fill="#92400e">Activation</text>
+
+  <!-- Arrow to Output -->
+  <line x1="779" y1="205" x2="813" y2="205" stroke="#64748b" stroke-width="2"/>
+  <polygon points="816,205 807,200 807,210" fill="#64748b"/>
+
+  <!-- Output Node -->
+  <circle cx="838" cy="205" r="22" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="838" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Out</text>
+
+  <!-- Formula Footer Right -->
+  <rect x="495" y="340" width="350" height="44" rx="8" fill="#f1f5f9"/>
+  <text x="670" y="360" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">
+    z = w₁x₁ + w₂x₂ + ... + wₙxₙ + b
+  </text>
+  <text x="670" y="376" text-anchor="middle" font-size="12" font-weight="600" fill="#6b21a8">
+    Output = f(z)
+  </text>
+</svg>

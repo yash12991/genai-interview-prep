@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" width="940" height="480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="480" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Structured Outputs: JSON Schema, Validation &amp; Backend Integration
+  </text>
+
+  <!-- TOP PANEL: Unstructured vs Structured -->
+  <rect x="24" y="52" width="434" height="126" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="241" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">
+    Unstructured Output (Hard to Parse)
+  </text>
+  <rect x="44" y="90" width="394" height="70" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="241" y="116" text-anchor="middle" font-size="12" fill="#7f1d1d">
+    "The patient wants to book an appointment
+  </text>
+  <text x="241" y="136" text-anchor="middle" font-size="12" fill="#7f1d1d">
+    with Dr. Sharma tomorrow."
+  </text>
+
+  <rect x="482" y="52" width="434" height="126" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="699" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">
+    Structured Output (Schema-Constrained JSON)
+  </text>
+  <rect x="502" y="90" width="394" height="70" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+  <text x="520" y="112" font-size="11.5" font-family="monospace" font-weight="700" fill="#14532d">
+    { "intent": "book_appointment",
+  </text>
+  <text x="520" y="130" font-size="11.5" font-family="monospace" font-weight="700" fill="#14532d">
+      "doctor": "Dr. Sharma",
+  </text>
+  <text x="520" y="148" font-size="11.5" font-family="monospace" font-weight="700" fill="#14532d">
+      "date":   "2026-12-10" }
+  </text>
+
+  <!-- MIDDLE PANEL: Production Pipeline -->
+  <rect x="24" y="194" width="892" height="142" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">
+    Safe Backend Integration Flow (LLM Extracts → Backend Enforces Rules)
+  </text>
+
+  <rect x="40" y="236" width="145" height="68" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="112.5" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">1. User / UI</text>
+  <text x="112.5" y="284" text-anchor="middle" font-size="10.5" fill="#1e40af">Sends request</text>
+
+  <line x1="185" y1="270" x2="210" y2="270" stroke="#64748b" stroke-width="2"/>
+  <polygon points="212,270 205,265 205,275" fill="#64748b"/>
+
+  <rect x="212" y="236" width="160" height="68" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+  <text x="292" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#581c87">2. LLM + Schema</text>
+  <text x="292" y="282" text-anchor="middle" font-size="10.5" fill="#6b21a8">Returns valid JSON</text>
+
+  <line x1="372" y1="270" x2="397" y2="270" stroke="#64748b" stroke-width="2"/>
+  <polygon points="399,270 392,265 392,275" fill="#64748b"/>
+
+  <rect x="399" y="236" width="160" height="68" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="479" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">3. Pydantic Parse</text>
+  <text x="479" y="282" text-anchor="middle" font-size="10.5" fill="#92400e">Types &amp; fields check</text>
+
+  <line x1="559" y1="270" x2="584" y2="270" stroke="#64748b" stroke-width="2"/>
+  <polygon points="586,270 579,265 579,275" fill="#64748b"/>
+
+  <rect x="586" y="236" width="165" height="68" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.6"/>
+  <text x="668.5" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#831843">4. Business Rules</text>
+  <text x="668.5" y="282" text-anchor="middle" font-size="10.5" fill="#9d174d">Doctor exists? Slot free?</text>
+
+  <line x1="751" y1="270" x2="776" y2="270" stroke="#64748b" stroke-width="2"/>
+  <polygon points="778,270 771,265 771,275" fill="#64748b"/>
+
+  <rect x="778" y="236" width="122" height="68" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="839" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">5. DB Write</text>
+  <text x="839" y="282" text-anchor="middle" font-size="10.5" fill="#166534">Safe booking</text>
+
+  <!-- BOTTOM PANEL: JSON Mode vs Structured Outputs vs Function Calling -->
+  <rect x="24" y="352" width="284" height="108" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="166" y="376" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">JSON Mode</text>
+  <text x="166" y="398" text-anchor="middle" font-size="11" fill="#1e40af">Guarantees syntactically valid JSON</text>
+  <text x="166" y="416" text-anchor="middle" font-size="11" fill="#1e40af">Does NOT enforce exact schema</text>
+  <text x="166" y="438" text-anchor="middle" font-size="10.5" font-weight="600" fill="#dc2626">Fields could still be missing</text>
+
+  <rect x="328" y="352" width="284" height="108" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="470" y="376" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Structured Outputs</text>
+  <text x="470" y="398" text-anchor="middle" font-size="11" fill="#166534">Enforces your exact JSON Schema</text>
+  <text x="470" y="416" text-anchor="middle" font-size="11" fill="#166534">Strict types, enums &amp; required keys</text>
+  <text x="470" y="438" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Best for reliable data extraction</text>
+
+  <rect x="632" y="352" width="284" height="108" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+  <text x="774" y="376" text-anchor="middle" font-size="13" font-weight="700" fill="#581c87">Function Calling</text>
+  <text x="774" y="398" text-anchor="middle" font-size="11" fill="#6b21a8">Requests execution of a tool/API</text>
+  <text x="774" y="416" text-anchor="middle" font-size="11" fill="#6b21a8">Focuses on taking an action</text>
+  <text x="774" y="438" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7e22ce">Ex: check_availability(doc, date)</text>
+</svg>

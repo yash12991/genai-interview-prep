@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="520" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Multi-Head Attention Architecture &amp; Dimension Flow
+  </text>
+
+  <!-- TOP PANEL: Architecture Flow -->
+  <rect x="24" y="52" width="892" height="290" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Input X -->
+  <rect x="345" y="66" width="250" height="40" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="470" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">
+    Input Representations X (d_model = 512)
+  </text>
+
+  <!-- Fan-out lines -->
+  <path d="M470 106 L470 120 M145 120 L795 120 M145 120 L145 136 M360 120 L360 136 M580 120 L580 136 M795 120 L795 136" stroke="#64748b" stroke-width="2" fill="none"/>
+
+  <!-- Head 1 -->
+  <rect x="45" y="136" width="200" height="84" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="145" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Head 1 (dim = 64)</text>
+  <text x="145" y="177" text-anchor="middle" font-size="11" fill="#1e40af">Q₁, K₁, V₁ Projections</text>
+  <text x="145" y="194" text-anchor="middle" font-size="11" fill="#1e40af">Scaled Dot-Product</text>
+  <text x="145" y="210" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">e.g. Pronoun ("he"→"boy")</text>
+
+  <!-- Head 2 -->
+  <rect x="260" y="136" width="200" height="84" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="360" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Head 2 (dim = 64)</text>
+  <text x="360" y="177" text-anchor="middle" font-size="11" fill="#166534">Q₂, K₂, V₂ Projections</text>
+  <text x="360" y="194" text-anchor="middle" font-size="11" fill="#166534">Scaled Dot-Product</text>
+  <text x="360" y="210" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803d">e.g. Action ("read"→"book")</text>
+
+  <!-- Head 3..7 -->
+  <rect x="480" y="136" width="200" height="84" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="580" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">Heads 3 … 7 (64 each)</text>
+  <text x="580" y="177" text-anchor="middle" font-size="11" fill="#92400e">Independent Qᵢ, Kᵢ, Vᵢ</text>
+  <text x="580" y="194" text-anchor="middle" font-size="11" fill="#92400e">Run in Parallel</text>
+  <text x="580" y="210" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">Subspaces 3 to 7</text>
+
+  <!-- Head 8 -->
+  <rect x="695" y="136" width="200" height="84" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="795" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#581c87">Head 8 (dim = 64)</text>
+  <text x="795" y="177" text-anchor="middle" font-size="11" fill="#6b21a8">Q₈, K₈, V₈ Projections</text>
+  <text x="795" y="194" text-anchor="middle" font-size="11" fill="#6b21a8">Scaled Dot-Product</text>
+  <text x="795" y="210" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7e22ce">e.g. Subject ("picked"→"boy")</text>
+
+  <!-- Fan-in lines -->
+  <path d="M145 220 L145 236 M360 220 L360 236 M580 220 L580 236 M795 220 L795 236 M145 236 L795 236 M470 236 L470 248" stroke="#64748b" stroke-width="2" fill="none"/>
+  <polygon points="470,250 465,243 475,243" fill="#64748b"/>
+
+  <!-- Concat -->
+  <rect x="245" y="250" width="450" height="34" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.8"/>
+  <text x="470" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#831843">
+    Concat(head₁, ..., head₈)  →  8 × 64 = 512 dimensions
+  </text>
+
+  <line x1="470" y1="284" x2="470" y2="296" stroke="#64748b" stroke-width="2"/>
+  <polygon points="470,298 465,291 475,291" fill="#64748b"/>
+
+  <!-- Linear Projection W_O -->
+  <rect x="245" y="298" width="450" height="34" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="470" y="320" text-anchor="middle" font-size="12.5" font-weight="700" fill="#164e63">
+    Final Linear Projection (× W_O)  →  Output (dim = 512)
+  </text>
+
+  <!-- BOTTOM LEFT: Formula -->
+  <rect x="24" y="358" width="434" height="142" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="241" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">
+    Mathematical Formulation
+  </text>
+  <text x="241" y="414" text-anchor="middle" font-size="13" font-family="monospace" font-weight="700" fill="#1e40af">
+    headᵢ = Attention(Qᵢ, Kᵢ, Vᵢ)
+  </text>
+  <text x="241" y="442" text-anchor="middle" font-size="13" font-family="monospace" font-weight="700" fill="#1e40af">
+    MultiHead = Concat(head₁,...,headₕ) · W_O
+  </text>
+  <text x="241" y="474" text-anchor="middle" font-size="11.5" fill="#334155">
+    W_O learns how to fuse insights from all h heads into one vector.
+  </text>
+
+  <!-- BOTTOM RIGHT: Key Interview Insights -->
+  <rect x="482" y="358" width="434" height="142" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="699" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">
+    Key Interview Insights
+  </text>
+  <text x="502" y="412" font-size="12" fill="#166534">• All heads process the SAME input X in parallel</text>
+  <text x="502" y="434" font-size="12" fill="#166534">• Each head has its OWN learned W_Q, W_K, W_V</text>
+  <text x="502" y="456" font-size="12" fill="#166534">• Heads MAY overlap—diversity isn't strictly guaranteed</text>
+  <text x="502" y="478" font-size="12" fill="#166534">• Total compute stays efficient by splitting d_model / h</text>
+</svg>

@@ -1,0 +1,385 @@
+const STORAGE_READ_KEY = 'genai_prep_read_notes_v1';
+const STORAGE_THEME_KEY = 'genai_prep_theme_v1';
+
+let appData = null;
+let flatNotes = [];
+let readSet = new Set(JSON.parse(localStorage.getItem(STORAGE_READ_KEY) || '[]'));
+
+const sidebarNav = document.getElementById('sidebarNav');
+const articleContainer = document.getElementById('articleContainer');
+const tocNav = document.getElementById('tocNav');
+const searchInput = document.getElementById('searchInput');
+const readCountText = document.getElementById('readCountText');
+const sidebar = document.getElementById('sidebar');
+const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+function initTheme() {
+  const saved = localStorage.getItem(STORAGE_THEME_KEY);
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  setTheme(saved || (prefersDark ? 'dark' : 'light'));
+}
+
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem(STORAGE_THEME_KEY, theme);
+  document.getElementById('sunIcon').classList.toggle('hidden', theme === 'dark');
+  document.getElementById('moonIcon').classList.toggle('hidden', theme === 'light');
+}
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+// Mobile Drawer
+function closeDrawer() {
+  sidebar.classList.remove('open');
+  sidebarBackdrop.classList.add('hidden');
+}
+
+document.getElementById('menuToggle').addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+  sidebarBackdrop.classList.toggle('hidden');
+});
+sidebarBackdrop.addEventListener('click', closeDrawer);
+
+// Lightbox
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.add('hidden'));
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) lightbox.classList.add('hidden');
+});
+
+// Keyboard shortcut Cmd+K / Ctrl+K
+document.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    searchInput.focus();
+  }
+  if (e.key === 'Escape') {
+    lightbox.classList.add('hidden');
+    closeDrawer();
+  }
+});
+
+function updateProgressUI() {
+  const populated = flatNotes.filter((n) => n.hasContent);
+  const readPopulated = populated.filter((n) => readSet.has(n.id)).length;
+  readCountText.textContent = `${readPopulated}/${populated.length} read`;
+}
+
+function renderSidebar(filterText = '', activeId = null) {
+  const query = filterText.trim().toLowerCase();
+  sidebarNav.innerHTML = '';
+
+  appData.modules.forEach((mod) => {
+    const matchingNotes = mod.notes.filter((n) => {
+      if (!query) return true;
+      return (
+        n.title.toLowerCase().includes(query) ||
+        mod.name.toLowerCase().includes(query) ||
+        (n.hasContent && n.content.toLowerCase().includes(query))
+      );
+    });
+
+    if (query && matchingNotes.length === 0) return;
+
+    const group = document.createElement('div');
+    const containsActive = matchingNotes.some((n) => n.id === activeId);
+    const shouldOpen = Boolean(query) || containsActive || (mod.completedCount > 0 && !activeId);
+    group.className = `module-group${shouldOpen ? ' open' : ''}`;
+
+    const toggle = document.createElement('button');
+    toggle.className = 'module-toggle';
+    toggle.innerHTML = `
+      <span>${mod.name}</span>
+      <span class="module-meta">
+        <span class="module-count ${mod.completedCount > 0 ? 'has-ready' : ''}">
+          ${mod.completedCount}/${mod.totalCount}
+        </span>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </span>
+    `;
+    toggle.addEventListener('click', () => group.classList.toggle('open'));
+
+    const list = document.createElement('div');
+    list.className = 'module-list';
+
+    matchingNotes.forEach((note) => {
+      const a = document.createElement('a');
+      a.href = `#/note/${encodeURIComponent(note.id)}`;
+      a.className = `note-link${note.id === activeId ? ' active' : ''}${!note.hasContent ? ' empty' : ''}`;
+      const isDone = readSet.has(note.id);
+      const dotClass = isDone ? 'done' : note.hasContent ? 'ready' : '';
+      a.innerHTML = `
+        <span>${note.title}</span>
+        <span class="status-dot ${dotClass}" title="${isDone ? 'Read' : note.hasContent ? 'Ready' : 'Coming soon'}"></span>
+      `;
+      a.addEventListener('click', closeDrawer);
+      list.appendChild(a);
+    });
+
+    group.appendChild(toggle);
+    group.appendChild(list);
+    sidebarNav.appendChild(group);
+  });
+}
+
+function renderOverview() {
+  document.getElementById('overviewBtn').classList.add('active');
+  tocNav.innerHTML = '';
+
+  const populated = flatNotes.filter((n) => n.hasContent);
+  const firstUnread = populated.find((n) => !readSet.has(n.id)) || populated[0];
+
+  const cardsHtml = appData.modules
+    .map((mod) => {
+      const readyLinks = mod.notes
+        .filter((n) => n.hasContent)
+        .map((n) => `<a href="#/note/${encodeURIComponent(n.id)}">→ ${n.title}</a>`)
+        .join('');
+
+      return `
+        <div class="module-card">
+          <div class="module-card-title">${mod.name}</div>
+          <div class="module-card-stats">
+            ${mod.completedCount} of ${mod.totalCount} notes ready
+          </div>
+          <div class="module-card-links">
+            ${readyLinks || '<span style="color:var(--text-faint);font-size:0.8rem;">Upcoming module</span>'}
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  articleContainer.innerHTML = `
+    <div class="hero-card">
+      <h1>GenAI Interview Preparation</h1>
+      <p>
+        Complete study hub with visual architecture diagrams, LaTeX math formulas,
+        code examples, and interview Q&amp;As. Currently <strong>${appData.stats.completedNotes}</strong> of
+        <strong>${appData.stats.totalNotes}</strong> topics are populated across <strong>${appData.stats.totalModules}</strong> modules.
+      </p>
+      <div class="hero-actions">
+        ${
+          firstUnread
+            ? `<a class="primary-btn" href="#/note/${encodeURIComponent(firstUnread.id)}">
+                 Continue Reading: ${firstUnread.title}
+               </a>`
+            : ''
+        }
+      </div>
+    </div>
+    <div class="module-grid">${cardsHtml}</div>
+  `;
+}
+
+function protectMathBlocks(markdown) {
+  const mathBlocks = [];
+  const placeholder = (idx) => `@@MATH_BLOCK_${idx}@@`;
+
+  // Protect $$...$$ display math first, then $...$ inline math
+  let protectedMd = markdown.replace(/\$\$([\s\S]+?)\$\$/g, (match) => {
+    const idx = mathBlocks.length;
+    mathBlocks.push(match);
+    return placeholder(idx);
+  });
+
+  protectedMd = protectedMd.replace(/(?<!\\)\$([^\n$]+?)\$/g, (match) => {
+    const idx = mathBlocks.length;
+    mathBlocks.push(match);
+    return placeholder(idx);
+  });
+
+  return { protectedMd, mathBlocks };
+}
+
+function restoreMathBlocks(html, mathBlocks) {
+  return html.replace(/@@MATH_BLOCK_(\d+)@@/g, (_, idx) => mathBlocks[Number(idx)] || '');
+}
+
+function renderNote(noteId) {
+  document.getElementById('overviewBtn').classList.remove('active');
+  const noteIdx = flatNotes.findIndex((n) => n.id === noteId);
+  if (noteIdx === -1) {
+    renderOverview();
+    return;
+  }
+
+  const note = flatNotes[noteIdx];
+  const prevNote = noteIdx > 0 ? flatNotes[noteIdx - 1] : null;
+  const nextNote = noteIdx < flatNotes.length - 1 ? flatNotes[noteIdx + 1] : null;
+  const isRead = readSet.has(note.id);
+
+  const pagerHtml = `
+    <div class="pager">
+      ${
+        prevNote
+          ? `<a class="pager-card prev" href="#/note/${encodeURIComponent(prevNote.id)}">
+               <span class="pager-label">← Previous</span>
+               <span class="pager-title">${prevNote.title}</span>
+             </a>`
+          : '<div></div>'
+      }
+      ${
+        nextNote
+          ? `<a class="pager-card next" href="#/note/${encodeURIComponent(nextNote.id)}">
+               <span class="pager-label">Next →</span>
+               <span class="pager-title">${nextNote.title}</span>
+             </a>`
+          : '<div></div>'
+      }
+    </div>
+  `;
+
+  if (!note.hasContent) {
+    tocNav.innerHTML = '';
+    articleContainer.innerHTML = `
+      <div class="article-meta-bar">
+        <span class="breadcrumb">${note.module} / ${note.title}</span>
+      </div>
+      <div class="empty-note-card">
+        <h2>${note.title}</h2>
+        <p style="color:var(--text-muted)">This topic note hasn't been written yet. Keep studying through the completed modules or add content to this Markdown file and rebuild!</p>
+      </div>
+      ${pagerHtml}
+    `;
+    return;
+  }
+
+  const { protectedMd, mathBlocks } = protectMathBlocks(note.content);
+  let renderedHtml = window.marked.parse(protectedMd, { gfm: true, breaks: false });
+  renderedHtml = restoreMathBlocks(renderedHtml, mathBlocks);
+
+  articleContainer.innerHTML = `
+    <div class="article-meta-bar">
+      <span class="breadcrumb">${note.module} / ${note.title}</span>
+      <div class="meta-actions">
+        <span class="reading-time">⏱ ${note.readingMinutes} min read</span>
+        <button id="markReadBtn" class="mark-read-btn ${isRead ? 'completed' : ''}">
+          ${isRead ? '✓ Marked as Read' : 'Mark as Read'}
+        </button>
+      </div>
+    </div>
+    <article class="markdown-body" id="markdownBody">${renderedHtml}</article>
+    ${pagerHtml}
+  `;
+
+  // Mark as read toggle
+  document.getElementById('markReadBtn').addEventListener('click', () => {
+    if (readSet.has(note.id)) {
+      readSet.delete(note.id);
+    } else {
+      readSet.add(note.id);
+    }
+    localStorage.setItem(STORAGE_READ_KEY, JSON.stringify([...readSet]));
+    updateProgressUI();
+    renderSidebar(searchInput.value, note.id);
+    renderNote(note.id);
+  });
+
+  const mdBody = document.getElementById('markdownBody');
+
+  // Render LaTeX math with KaTeX
+  if (window.renderMathInElement) {
+    window.renderMathInElement(mdBody, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+      ],
+      throwOnError: false,
+    });
+  }
+
+  // Syntax highlight + copy button on code blocks
+  mdBody.querySelectorAll('pre').forEach((pre) => {
+    const code = pre.querySelector('code');
+    if (code && window.hljs) {
+      window.hljs.highlightElement(code);
+    }
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-wrapper';
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    const btn = document.createElement('button');
+    btn.className = 'copy-code-btn';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(code ? code.innerText : pre.innerText);
+      btn.textContent = 'Copied!';
+      setTimeout(() => (btn.textContent = 'Copy'), 1500);
+    });
+    wrapper.appendChild(btn);
+  });
+
+  // Image / SVG click-to-zoom lightbox
+  mdBody.querySelectorAll('img').forEach((img) => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightbox.classList.remove('hidden');
+    });
+  });
+
+  // Build Right Table of Contents
+  buildTOC(mdBody);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function buildTOC(container) {
+  tocNav.innerHTML = '';
+  const headings = container.querySelectorAll('h2, h3');
+  headings.forEach((h, index) => {
+    if (!h.id) {
+      h.id = `sec-${index}-${h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+    }
+    const a = document.createElement('a');
+    a.href = `#${h.id}`;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H3' ? 'toc-h3' : 'toc-h2';
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      h.scrollIntoView({ behavior: 'smooth' });
+    });
+    tocNav.appendChild(a);
+  });
+}
+
+function handleRoute() {
+  const hash = window.location.hash || '#/';
+  if (hash.startsWith('#/note/')) {
+    const noteId = decodeURIComponent(hash.slice('#/note/'.length));
+    renderSidebar(searchInput.value, noteId);
+    renderNote(noteId);
+  } else {
+    renderSidebar(searchInput.value, null);
+    renderOverview();
+  }
+}
+
+document.getElementById('overviewBtn').addEventListener('click', () => {
+  window.location.hash = '#/';
+  closeDrawer();
+});
+
+searchInput.addEventListener('input', () => {
+  const hash = window.location.hash || '#/';
+  const activeId = hash.startsWith('#/note/') ? decodeURIComponent(hash.slice('#/note/'.length)) : null;
+  renderSidebar(searchInput.value, activeId);
+});
+
+async function bootstrap() {
+  initTheme();
+  const res = await fetch('./data/notes.json');
+  appData = await res.json();
+  flatNotes = appData.modules.flatMap((m) => m.notes);
+  updateProgressUI();
+  window.addEventListener('hashchange', handleRoute);
+  handleRoute();
+}
+
+bootstrap();

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" width="940" height="480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="480" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Vector Representations: Dimensions, Comparisons &amp; Hybrid Search
+  </text>
+
+  <!-- TOP LEFT: Vector & Distributed Meaning -->
+  <rect x="24" y="54" width="434" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="241" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">
+    1. Vectors &amp; Distributed Meaning
+  </text>
+
+  <rect x="44" y="94" width="394" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="241" y="117" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">
+    "Doctor appointment booking"
+  </text>
+
+  <line x1="241" y1="130" x2="241" y2="148" stroke="#64748b" stroke-width="2"/>
+  <polygon points="241,150 236,143 246,143" fill="#64748b"/>
+
+  <rect x="44" y="150" width="394" height="42" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="241" y="176" text-anchor="middle" font-size="13.5" font-family="monospace" font-weight="700" fill="#581c87">
+    [ 0.25,  0.81, -0.42,  0.63 ]  (dim = 4)
+  </text>
+
+  <text x="241" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">
+    Individual numbers do NOT map to single words!
+  </text>
+  <text x="241" y="234" text-anchor="middle" font-size="11" fill="#475569">
+    Semantic meaning is distributed across all dimensions (e.g., 384–3072 dims).
+  </text>
+
+  <!-- TOP RIGHT: 3 Vector Comparison Methods -->
+  <rect x="482" y="54" width="434" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="699" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">
+    2. Three Ways to Compare Vectors
+  </text>
+
+  <rect x="502" y="92" width="394" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="518" y="112" font-size="12.5" font-weight="700" fill="#14532d">Cosine Similarity</text>
+  <text x="518" y="128" font-size="11" fill="#166534">Measures angle θ between vectors (ignores magnitude)</text>
+
+  <rect x="502" y="144" width="394" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="518" y="164" font-size="12.5" font-weight="700" fill="#78350f">Euclidean Distance (L2)</text>
+  <text x="518" y="180" font-size="11" fill="#92400e">Measures straight-line distance between vector tips</text>
+
+  <rect x="502" y="196" width="394" height="44" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="518" y="216" font-size="12.5" font-weight="700" fill="#164e63">Dot Product</text>
+  <text x="518" y="232" font-size="11" fill="#155e75">Measures directional alignment × vector magnitudes</text>
+
+  <!-- BOTTOM PANEL: Keyword vs Vector vs Hybrid Search -->
+  <rect x="24" y="268" width="892" height="192" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="294" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">
+    3. Keyword Search vs Vector Search vs Hybrid Search
+  </text>
+
+  <rect x="44" y="312" width="268" height="128" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="178" y="336" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">Keyword Search (BM25)</text>
+  <text x="178" y="360" text-anchor="middle" font-size="11.5" fill="#7f1d1d">Matches exact words / IDs</text>
+  <text x="178" y="382" text-anchor="middle" font-size="11" fill="#991b1b">Query: "schedule doctor visit"</text>
+  <text x="178" y="400" text-anchor="middle" font-size="11" fill="#991b1b">Doc: "book appointments"</text>
+  <text x="178" y="424" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">May miss if words differ!</text>
+
+  <rect x="336" y="312" width="268" height="128" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="470" y="336" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Vector Search (Semantic)</text>
+  <text x="470" y="360" text-anchor="middle" font-size="11.5" fill="#1e40af">Compares embedding vectors</text>
+  <text x="470" y="382" text-anchor="middle" font-size="11" fill="#1e3a8a">Finds "book appointments"</text>
+  <text x="470" y="400" text-anchor="middle" font-size="11" fill="#1e3a8a">via semantic closeness</text>
+  <text x="470" y="424" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Great for natural language</text>
+
+  <rect x="628" y="312" width="268" height="128" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="762" y="336" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Hybrid Search (Best Practice)</text>
+  <text x="762" y="360" text-anchor="middle" font-size="11.5" fill="#166534">Combines BM25 + Vector</text>
+  <text x="762" y="382" text-anchor="middle" font-size="11" fill="#14532d">Exact IDs / error codes</text>
+  <text x="762" y="400" text-anchor="middle" font-size="11" fill="#14532d">+ Natural language meaning</text>
+  <text x="762" y="424" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">Standard in production RAG</text>
+</svg>

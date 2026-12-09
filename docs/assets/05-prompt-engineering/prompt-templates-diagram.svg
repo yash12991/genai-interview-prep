@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Prompt Templates: Static + Dynamic Composition &amp; LCEL
+  </text>
+
+  <!-- TOP PANEL: Template Population Flow -->
+  <rect x="24" y="52" width="892" height="142" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. Runtime Template Rendering
+  </text>
+
+  <rect x="44" y="92" width="235" height="82" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="161.5" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Reusable Template</text>
+  <text x="161.5" y="134" text-anchor="middle" font-size="11" fill="#1e40af">Static: Role, Rules, Format</text>
+  <text x="161.5" y="152" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#1d4ed8">+ {context}, {question}</text>
+
+  <text x="298" y="138" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">+</text>
+
+  <rect x="316" y="92" width="225" height="82" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="428.5" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">Dynamic Runtime Inputs</text>
+  <text x="428.5" y="134" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#92400e">context = "RAG chunks..."</text>
+  <text x="428.5" y="152" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#92400e">question = "How to book?"</text>
+
+  <line x1="541" y1="133" x2="571" y2="133" stroke="#64748b" stroke-width="2.2"/>
+  <polygon points="574,133 565,128 565,138" fill="#64748b"/>
+
+  <rect x="574" y="92" width="170" height="82" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="659" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Rendered Prompt</text>
+  <text x="659" y="136" text-anchor="middle" font-size="11" fill="#166534">Complete text or</text>
+  <text x="659" y="152" text-anchor="middle" font-size="11" fill="#166534">structured messages</text>
+
+  <line x1="744" y1="133" x2="774" y2="133" stroke="#64748b" stroke-width="2.2"/>
+  <polygon points="777,133 768,128 768,138" fill="#64748b"/>
+
+  <rect x="777" y="92" width="120" height="82" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="837" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#581c87">LLM</text>
+  <text x="837" y="148" text-anchor="middle" font-size="11" fill="#6b21a8">Generates reply</text>
+
+  <!-- MIDDLE PANEL: LangChain Template Tools -->
+  <rect x="24" y="210" width="892" height="142" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="234" font-size="14" font-weight="700" fill="#1e293b">
+    2. LangChain Template Building Blocks
+  </text>
+
+  <rect x="44" y="250" width="202" height="86" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="145" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">PromptTemplate</text>
+  <text x="145" y="292" text-anchor="middle" font-size="11" fill="#1e40af">Single formatted string</text>
+  <text x="145" y="310" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#1d4ed8">.from_template("...")</text>
+
+  <rect x="260" y="250" width="202" height="86" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="361" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">ChatPromptTemplate</text>
+  <text x="361" y="292" text-anchor="middle" font-size="11" fill="#166534">Role-based message list</text>
+  <text x="361" y="310" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#15803d">("system", ...), ("human", ...)</text>
+
+  <rect x="476" y="250" width="202" height="86" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="577" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">.partial() Variables</text>
+  <text x="577" y="292" text-anchor="middle" font-size="11" fill="#92400e">Pre-fills fixed values</text>
+  <text x="577" y="310" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#b45309">.partial(hospital="Savita")</text>
+
+  <rect x="692" y="250" width="204" height="86" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="794" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#831843">MessagesPlaceholder</text>
+  <text x="794" y="292" text-anchor="middle" font-size="11" fill="#9d174d">Injects chat_history list</text>
+  <text x="794" y="310" text-anchor="middle" font-size="10.5" fill="#be185d">(Does NOT store memory!)</text>
+
+  <!-- BOTTOM PANEL: LCEL Pipe -->
+  <rect x="24" y="368" width="892" height="112" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="470" y="394" text-anchor="middle" font-size="14.5" font-weight="700" fill="#581c87">
+    3. LCEL (LangChain Expression Language):  chain = prompt | llm
+  </text>
+
+  <rect x="64" y="410" width="180" height="48" rx="8" fill="#ffffff" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="154" y="432" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#581c87">{"topic": "RAG"}</text>
+  <text x="154" y="448" text-anchor="middle" font-size="10.5" fill="#6b21a8">chain.invoke(input)</text>
+
+  <line x1="244" y1="434" x2="282" y2="434" stroke="#9333ea" stroke-width="2.2"/>
+  <polygon points="285,434 276,429 276,439" fill="#9333ea"/>
+
+  <rect x="285" y="410" width="180" height="48" rx="8" fill="#ffffff" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="375" y="432" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Prompt Template</text>
+  <text x="375" y="448" text-anchor="middle" font-size="10.5" fill="#6b21a8">Formats prompt</text>
+
+  <line x1="465" y1="434" x2="503" y2="434" stroke="#9333ea" stroke-width="2.2"/>
+  <polygon points="506,434 497,429 497,439" fill="#9333ea"/>
+
+  <rect x="506" y="410" width="165" height="48" rx="8" fill="#ffffff" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="588.5" y="432" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Chat Model (LLM)</text>
+  <text x="588.5" y="448" text-anchor="middle" font-size="10.5" fill="#6b21a8">Runs inference</text>
+
+  <line x1="671" y1="434" x2="709" y2="434" stroke="#9333ea" stroke-width="2.2"/>
+  <polygon points="712,434 703,429 703,439" fill="#9333ea"/>
+
+  <rect x="712" y="410" width="165" height="48" rx="8" fill="#ffffff" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="794.5" y="432" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">AIMessage</text>
+  <text x="794.5" y="448" text-anchor="middle" font-size="10.5" fill="#6b21a8">response.content</text>
+</svg>

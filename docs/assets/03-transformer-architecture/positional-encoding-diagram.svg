@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Positional Encoding: Giving Transformers a Sense of Order
+  </text>
+
+  <!-- TOP PANEL: Token Embedding + Positional Encoding = Input -->
+  <rect x="24" y="52" width="892" height="226" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. Why Order Matters: "The dog bites the man" ≠ "The man bites the dog"
+  </text>
+
+  <!-- Token Row -->
+  <text x="44" y="114" font-size="12" font-weight="700" fill="#475569">Tokens:</text>
+  <rect x="170" y="94" width="110" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="225" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">The</text>
+
+  <rect x="300" y="94" width="110" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="355" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">dog</text>
+
+  <rect x="430" y="94" width="110" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="485" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">bites</text>
+
+  <rect x="560" y="94" width="110" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="615" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">the</text>
+
+  <rect x="690" y="94" width="110" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="745" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">man</text>
+
+  <!-- Plus Sign -->
+  <text x="142" y="156" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">+</text>
+
+  <!-- Position Row -->
+  <text x="44" y="160" font-size="12" font-weight="700" fill="#475569">Position Vector:</text>
+  <rect x="170" y="140" width="110" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="225" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">PE(pos = 0)</text>
+
+  <rect x="300" y="140" width="110" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="355" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">PE(pos = 1)</text>
+
+  <rect x="430" y="140" width="110" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="485" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">PE(pos = 2)</text>
+
+  <rect x="560" y="140" width="110" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="615" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">PE(pos = 3)</text>
+
+  <rect x="690" y="140" width="110" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="745" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">PE(pos = 4)</text>
+
+  <!-- Arrow down to Transformer -->
+  <line x1="485" y1="180" x2="485" y2="206" stroke="#64748b" stroke-width="2.2"/>
+  <polygon points="485,209 480,200 490,200" fill="#64748b"/>
+
+  <!-- Combined Input Box -->
+  <rect x="170" y="210" width="630" height="48" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="485" y="232" text-anchor="middle" font-size="13.5" font-weight="700" fill="#581c87">
+    Input = Token Embedding + Positional Encoding  →  Transformer Layers
+  </text>
+  <text x="485" y="249" text-anchor="middle" font-size="11" fill="#6b21a8">
+    (Or injected directly into Q &amp; K via RoPE in modern decoder-only LLMs)
+  </text>
+
+  <!-- BOTTOM PANEL: 4 Methods -->
+  <rect x="24" y="294" width="892" height="186" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="320" font-size="14" font-weight="700" fill="#1e293b">
+    2. Four Common Positional Encoding Methods
+  </text>
+
+  <!-- Method 1: Sinusoidal -->
+  <rect x="42" y="336" width="198" height="126" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="141" y="360" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">1. Sinusoidal</text>
+  <text x="141" y="382" text-anchor="middle" font-size="11" fill="#1e40af">Fixed sin / cos waves</text>
+  <text x="141" y="399" text-anchor="middle" font-size="11" fill="#1e40af">across dimensions</text>
+  <text x="141" y="424" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">No trainable params</text>
+  <text x="141" y="446" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Ex: Original Transformer</text>
+
+  <!-- Method 2: Learned Absolute -->
+  <rect x="256" y="336" width="198" height="126" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="355" y="360" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">2. Learned Absolute</text>
+  <text x="355" y="382" text-anchor="middle" font-size="11" fill="#166534">Trainable embedding</text>
+  <text x="355" y="399" text-anchor="middle" font-size="11" fill="#166534">vector per position</text>
+  <text x="355" y="424" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Fixed max length</text>
+  <text x="355" y="446" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Ex: BERT, GPT-2</text>
+
+  <!-- Method 3: Relative -->
+  <rect x="470" y="336" width="198" height="126" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="569" y="360" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">3. Relative Bias</text>
+  <text x="569" y="382" text-anchor="middle" font-size="11" fill="#92400e">Encodes distance</text>
+  <text x="569" y="399" text-anchor="middle" font-size="11" fill="#92400e">between token pairs</text>
+  <text x="569" y="424" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">Added to attn scores</text>
+  <text x="569" y="446" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Ex: T5</text>
+
+  <!-- Method 4: RoPE -->
+  <rect x="684" y="336" width="214" height="126" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="791" y="360" text-anchor="middle" font-size="13" font-weight="700" fill="#581c87">4. RoPE (Rotary)</text>
+  <text x="791" y="382" text-anchor="middle" font-size="11" fill="#6b21a8">Rotates Q &amp; K vectors</text>
+  <text x="791" y="399" text-anchor="middle" font-size="11" fill="#6b21a8">by token position</text>
+  <text x="791" y="424" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7e22ce">Captures relative dist.</text>
+  <text x="791" y="446" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Ex: Llama, Modern LLMs</text>
+</svg>

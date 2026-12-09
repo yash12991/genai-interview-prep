@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" width="940" height="480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="480" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Prompt Engineering Basics: Anatomy, Roles &amp; Approaches
+  </text>
+
+  <!-- TOP PANEL: Anatomy of a Good Prompt (5 Pillars) -->
+  <rect x="24" y="52" width="892" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="76" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">
+    1. Anatomy of a Well-Structured Prompt (5 Key Components)
+  </text>
+
+  <!-- 1. Role -->
+  <rect x="38" y="92" width="164" height="136" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="120" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">1. Role</text>
+  <text x="120" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">Who is the AI?</text>
+  <text x="120" y="164" text-anchor="middle" font-size="10.5" fill="#1e3a8a">"You are a senior</text>
+  <text x="120" y="180" text-anchor="middle" font-size="10.5" fill="#1e3a8a">backend engineer"</text>
+
+  <!-- 2. Task -->
+  <rect x="213" y="92" width="164" height="136" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="295" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">2. Task</text>
+  <text x="295" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">What should it do?</text>
+  <text x="295" y="164" text-anchor="middle" font-size="10.5" fill="#14532d">"Explain REST APIs</text>
+  <text x="295" y="180" text-anchor="middle" font-size="10.5" fill="#14532d">with an example"</text>
+
+  <!-- 3. Context -->
+  <rect x="388" y="92" width="164" height="136" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="470" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">3. Context</text>
+  <text x="470" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">Background info</text>
+  <text x="470" y="164" text-anchor="middle" font-size="10.5" fill="#78350f">"For a beginner</text>
+  <text x="470" y="180" text-anchor="middle" font-size="10.5" fill="#78350f">interview prep"</text>
+
+  <!-- 4. Constraints -->
+  <rect x="563" y="92" width="164" height="136" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="1.8"/>
+  <text x="645" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">4. Constraints</text>
+  <text x="645" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#9d174d">Rules &amp; limits</text>
+  <text x="645" y="164" text-anchor="middle" font-size="10.5" fill="#831843">"Use only context;</text>
+  <text x="645" y="180" text-anchor="middle" font-size="10.5" fill="#831843">do not guess facts"</text>
+
+  <!-- 5. Output Format -->
+  <rect x="738" y="92" width="164" height="136" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="820" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#581c87">5. Output Format</text>
+  <text x="820" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#6b21a8">Expected structure</text>
+  <text x="820" y="164" text-anchor="middle" font-size="10.5" fill="#581c87">"Bullet points +</text>
+  <text x="820" y="180" text-anchor="middle" font-size="10.5" fill="#581c87">valid JSON schema"</text>
+
+  <!-- BOTTOM LEFT: System vs User Prompt -->
+  <rect x="24" y="266" width="434" height="194" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="241" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">
+    2. System Prompt vs User Prompt
+  </text>
+
+  <rect x="44" y="308" width="394" height="64" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="60" y="328" font-size="12.5" font-weight="700" fill="#1e3a8a">System Prompt (App-Configured Rules)</text>
+  <text x="60" y="346" font-size="11" fill="#1e40af">Sets role, tone, safety rules &amp; format across turns.</text>
+  <text x="60" y="362" font-size="10.5" font-style="italic" fill="#475569">"You are a tutor. Explain code in simple English."</text>
+
+  <rect x="44" y="382" width="394" height="64" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="60" y="402" font-size="12.5" font-weight="700" fill="#166534">User Prompt (Per-Request Task)</text>
+  <text x="60" y="420" font-size="11" fill="#14532d">Contains the user's immediate question or input.</text>
+  <text x="60" y="436" font-size="10.5" font-style="italic" fill="#475569">"Explain binary search in C++."</text>
+
+  <!-- BOTTOM RIGHT: Prompt Eng vs Fine-Tuning vs RAG -->
+  <rect x="482" y="266" width="434" height="194" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="699" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">
+    3. Prompt Engineering vs Fine-Tuning vs RAG
+  </text>
+
+  <rect x="502" y="308" width="394" height="42" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.4"/>
+  <text x="518" y="328" font-size="12" font-weight="700" fill="#1e3a8a">Prompt Engineering:</text>
+  <text x="652" y="328" font-size="11.5" fill="#334155">Guides instructions (0 weight updates)</text>
+  <text x="518" y="343" font-size="10.5" fill="#64748b">Fastest to iterate; controls format &amp; behavior</text>
+
+  <rect x="502" y="358" width="394" height="42" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.4"/>
+  <text x="518" y="378" font-size="12" font-weight="700" fill="#92400e">Fine-Tuning:</text>
+  <text x="605" y="378" font-size="11.5" fill="#334155">Trains model further (Updates weights)</text>
+  <text x="518" y="393" font-size="10.5" fill="#64748b">Teaches specialized style or domain patterns</text>
+
+  <rect x="502" y="408" width="394" height="42" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.4"/>
+  <text x="518" y="428" font-size="12" font-weight="700" fill="#166534">RAG:</text>
+  <text x="558" y="428" font-size="11.5" fill="#334155">Retrieves external docs (0 weight updates)</text>
+  <text x="518" y="443" font-size="10.5" fill="#64748b">Supplies live, private, verifiable facts in context</text>
+</svg>

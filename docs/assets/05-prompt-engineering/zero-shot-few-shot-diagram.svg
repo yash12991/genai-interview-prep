@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" width="940" height="460" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="460" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Zero-Shot vs One-Shot vs Few-Shot Prompting
+  </text>
+
+  <!-- Card 1: Zero-Shot -->
+  <rect x="24" y="54" width="284" height="248" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="24" y="54" width="284" height="42" rx="12" fill="#2563eb"/>
+  <rect x="24" y="80" width="284" height="16" fill="#2563eb"/>
+  <text x="166" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">
+    Zero-Shot (0 Examples)
+  </text>
+
+  <rect x="44" y="112" width="244" height="44" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="166" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Instruction Only</text>
+
+  <line x1="166" y1="156" x2="166" y2="176" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="166,178 161,170 171,170" fill="#2563eb"/>
+
+  <rect x="44" y="178" width="244" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="166" y="204" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Target Task → Output</text>
+
+  <text x="166" y="252" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">Lowest token usage</text>
+  <text x="166" y="274" text-anchor="middle" font-size="11" fill="#475569">Best for clear, standard tasks</text>
+
+  <!-- Card 2: One-Shot -->
+  <rect x="328" y="54" width="284" height="248" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <rect x="328" y="54" width="284" height="42" rx="12" fill="#d97706"/>
+  <rect x="328" y="80" width="284" height="16" fill="#d97706"/>
+  <text x="470" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">
+    One-Shot (1 Example)
+  </text>
+
+  <rect x="348" y="108" width="244" height="34" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="470" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Instruction</text>
+
+  <line x1="470" y1="142" x2="470" y2="154" stroke="#d97706" stroke-width="2"/>
+
+  <rect x="348" y="154" width="244" height="36" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="470" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">1 Demonstration (Input → Output)</text>
+
+  <line x1="470" y1="190" x2="470" y2="202" stroke="#d97706" stroke-width="2"/>
+
+  <rect x="348" y="202" width="244" height="36" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="470" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Target Task → Output</text>
+
+  <text x="470" y="262" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92400e">Shows exact output format</text>
+  <text x="470" y="280" text-anchor="middle" font-size="11" fill="#475569">Best when 1 demo clarifies pattern</text>
+
+  <!-- Card 3: Few-Shot -->
+  <rect x="632" y="54" width="284" height="248" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="632" y="54" width="284" height="42" rx="12" fill="#16a34a"/>
+  <rect x="632" y="80" width="284" height="16" fill="#16a34a"/>
+  <text x="774" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">
+    Few-Shot (2+ Examples)
+  </text>
+
+  <rect x="652" y="108" width="244" height="32" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="774" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Instruction</text>
+
+  <rect x="652" y="148" width="244" height="48" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="774" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Multiple Examples (2–5+)</text>
+  <text x="774" y="185" text-anchor="middle" font-size="10.5" fill="#15803d">Covers edge cases &amp; custom labels</text>
+
+  <rect x="652" y="204" width="244" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="774" y="227" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Target Task → Output</text>
+
+  <text x="774" y="262" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">Highest token cost</text>
+  <text x="774" y="280" text-anchor="middle" font-size="11" fill="#475569">Best for complex / specialized patterns</text>
+
+  <!-- BOTTOM PANEL: In-Context Learning -->
+  <rect x="24" y="320" width="892" height="122" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="470" y="348" text-anchor="middle" font-size="15" font-weight="700" fill="#581c87">
+    Why Few-Shot Works: In-Context Learning
+  </text>
+  <text x="470" y="376" text-anchor="middle" font-size="12.5" fill="#6b21a8">
+    The LLM infers input → output patterns directly from examples in the prompt context at INFERENCE time.
+  </text>
+  <text x="470" y="400" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">
+    Important: Model weights are NOT updated! (No training happens)
+  </text>
+  <text x="470" y="424" text-anchor="middle" font-size="11.5" fill="#475569">
+    Trade-offs: Longer prompts use more tokens &amp; cost more; poor or contradictory examples hurt accuracy.
+  </text>
+</svg>
