@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="0" y="0" width="940" height="520" rx="16" fill="#f8fafc"/>
+  <rect x="1" y="1" width="938" height="518" rx="15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0f172a">AI Agent Fundamentals — Core Loop &amp; Architecture</text>
+  <text x="32" y="60" font-size="13" fill="#475569">Think → Act → Observe loop, 4 core components, Workflow vs Agent, and LangGraph implementation</text>
+
+  <!-- Section 1: The Agent Loop -->
+  <rect x="28" y="78" width="884" height="196" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="102" font-size="13" font-weight="700" fill="#1e293b">1. The Agent Loop (Think → Act → Observe → Finish)</text>
+
+  <!-- Goal -->
+  <rect x="46" y="128" width="136" height="58" rx="9" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="114" y="150" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">User Goal</text>
+  <text x="114" y="168" font-size="10" fill="#475569" text-anchor="middle">"Book cardiologist"</text>
+
+  <line x1="182" y1="157" x2="218" y2="157" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Think (Brain LLM) -->
+  <rect x="222" y="124" width="154" height="66" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="299" y="146" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">1. Think (LLM)</text>
+  <text x="299" y="163" font-size="10.5" fill="#2563eb" text-anchor="middle">Decide next action /</text>
+  <text x="299" y="177" font-size="10.5" fill="#2563eb" text-anchor="middle">pick tool + args</text>
+
+  <line x1="376" y1="157" x2="412" y2="157" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Act (Tools) -->
+  <rect x="416" y="124" width="154" height="66" rx="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="493" y="146" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">2. Act (Tools)</text>
+  <text x="493" y="163" font-size="10.5" fill="#b45309" text-anchor="middle">Backend validates &amp;</text>
+  <text x="493" y="177" font-size="10.5" fill="#b45309" text-anchor="middle">runs check_availability()</text>
+
+  <line x1="570" y1="157" x2="606" y2="157" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Observe -->
+  <rect x="610" y="124" width="136" height="66" rx="9" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="678" y="146" font-size="12" font-weight="700" fill="#3730a3" text-anchor="middle">3. Observe</text>
+  <text x="678" y="163" font-size="10.5" fill="#4f46e5" text-anchor="middle">Inspect tool result</text>
+  <text x="678" y="177" font-size="10.5" fill="#4f46e5" text-anchor="middle">&amp; update State</text>
+
+  <!-- Loop back Observe -> Think -->
+  <path d="M 678 190 L 678 232 L 299 232 L 299 194" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+  <rect x="405" y="220" width="168" height="22" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="489" y="235" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Need more steps? Loop back</text>
+
+  <line x1="746" y1="157" x2="778" y2="157" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Finish -->
+  <rect x="782" y="128" width="112" height="58" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="838" y="152" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">4. Finish</text>
+  <text x="838" y="170" font-size="10" fill="#047857" text-anchor="middle">Final answer</text>
+
+  <!-- Section 2: 4 Core Components -->
+  <rect x="28" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="314" font-size="13" font-weight="700" fill="#1e293b">2. Four Core Components of an AI Agent</text>
+
+  <rect x="44" y="328" width="194" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="56" y="347" font-size="11.5" font-weight="700" fill="#1e40af">Brain (LLM)</text>
+  <text x="56" y="365" font-size="10.5" fill="#1e3a8a">Interprets goal &amp; selects</text>
+  <text x="56" y="381" font-size="10.5" fill="#1e3a8a">next action or response.</text>
+
+  <rect x="252" y="328" width="194" height="72" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="264" y="347" font-size="11.5" font-weight="700" fill="#92400e">Tools (APIs / Code)</text>
+  <text x="264" y="365" font-size="10.5" fill="#78350f">External functions executed</text>
+  <text x="264" y="381" font-size="10.5" fill="#78350f">safely by your backend.</text>
+
+  <rect x="44" y="410" width="194" height="72" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="56" y="429" font-size="11.5" font-weight="700" fill="#3730a3">Memory / State</text>
+  <text x="56" y="447" font-size="10.5" fill="#312e81">Tracks context, doctor,</text>
+  <text x="56" y="463" font-size="10.5" fill="#312e81">slots &amp; tool observations.</text>
+
+  <rect x="252" y="410" width="194" height="72" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="264" y="429" font-size="11.5" font-weight="700" fill="#065f46">Planning / Decisions</text>
+  <text x="264" y="447" font-size="10.5" fill="#047857">Chooses next step toward</text>
+  <text x="264" y="463" font-size="10.5" fill="#047857">goal or stops for HITL.</text>
+
+  <!-- Section 3: AI Workflow vs AI Agent + LangGraph -->
+  <rect x="478" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="496" y="314" font-size="13" font-weight="700" fill="#1e293b">3. AI Workflow vs AI Agent (and LangGraph)</text>
+
+  <rect x="496" y="330" width="192" height="106" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="508" y="350" font-size="11.5" font-weight="700" fill="#334155">AI Workflow</text>
+  <text x="508" y="369" font-size="10.5" fill="#475569">• Predefined fixed steps</text>
+  <text x="508" y="387" font-size="10.5" fill="#475569">• Developer controls path</text>
+  <text x="508" y="405" font-size="10.5" fill="#475569">• Predictable &amp; easy debug</text>
+  <text x="508" y="423" font-size="10.5" fill="#475569">• e.g., Retrieve → LLM</text>
+
+  <rect x="702" y="330" width="192" height="106" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="714" y="350" font-size="11.5" font-weight="700" fill="#1e40af">AI Agent</text>
+  <text x="714" y="369" font-size="10.5" fill="#1e3a8a">• Dynamic action selection</text>
+  <text x="714" y="387" font-size="10.5" fill="#1e3a8a">• LLM picks tools &amp; loops</text>
+  <text x="714" y="405" font-size="10.5" fill="#1e3a8a">• Adapts to observations</text>
+  <text x="714" y="423" font-size="10.5" fill="#1e3a8a">• Needs strict guardrails</text>
+
+  <rect x="496" y="448" width="398" height="32" rx="6" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="695" y="468" font-size="10.5" font-weight="600" fill="#3730a3" text-anchor="middle">LangGraph = Orchestration framework used to build &amp; control AI Agents.</text>
+</svg>
