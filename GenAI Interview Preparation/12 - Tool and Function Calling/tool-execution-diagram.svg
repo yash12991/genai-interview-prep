@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="0" y="0" width="940" height="520" rx="16" fill="#f8fafc"/>
+  <rect x="1" y="1" width="938" height="518" rx="15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0f172a">Safe Tool Execution — Registry, Validation &amp; Loops</text>
+  <text x="32" y="60" font-size="13" fill="#475569">6-stage backend dispatcher pipeline, parallel vs sequential calls, idempotency, and error handling</text>
+
+  <!-- Section 1: 6-Stage Pipeline -->
+  <rect x="28" y="78" width="884" height="196" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="102" font-size="13" font-weight="700" fill="#1e293b">1. Six-Stage Backend Tool Execution Pipeline</text>
+
+  <rect x="44" y="120" width="126" height="62" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="107" y="143" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">1. Receive Call</text>
+  <text x="107" y="160" font-size="9.5" fill="#2563eb" text-anchor="middle">name + arguments</text>
+  <line x1="170" y1="151" x2="188" y2="151" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="192" y="120" width="126" height="62" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="255" y="143" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">2. Tool Registry</text>
+  <text x="255" y="160" font-size="9.5" fill="#4f46e5" text-anchor="middle">Allowlist lookup</text>
+  <line x1="318" y1="151" x2="336" y2="151" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="340" y="120" width="126" height="62" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="403" y="143" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">3. Validate Args</text>
+  <text x="403" y="160" font-size="9.5" fill="#b45309" text-anchor="middle">Pydantic + rules</text>
+  <line x1="466" y1="151" x2="484" y2="151" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="488" y="120" width="126" height="62" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="551" y="143" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">4. AuthN / AuthZ</text>
+  <text x="551" y="160" font-size="9.5" fill="#b91c1c" text-anchor="middle">RBAC + HITL gate</text>
+  <line x1="614" y1="151" x2="632" y2="151" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="636" y="120" width="126" height="62" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+  <text x="699" y="143" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">5. Execute Tool</text>
+  <text x="699" y="160" font-size="9.5" fill="#047857" text-anchor="middle">Txn + Idempotency</text>
+  <line x1="762" y1="151" x2="780" y2="151" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+
+  <rect x="784" y="120" width="112" height="62" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <text x="840" y="143" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">6. Return</text>
+  <text x="840" y="160" font-size="9.5" fill="#475569" text-anchor="middle">Result → LLM</text>
+
+  <!-- Loop back arrow -->
+  <path d="M 840 182 L 840 222 L 107 222 L 107 186" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+  <rect x="332" y="210" width="276" height="22" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="470" y="225" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Tool Calling Loop (capped by max_iterations &amp; timeout)</text>
+
+  <text x="470" y="256" font-size="10.5" fill="#475569" text-anchor="middle">Never execute arbitrary LLM-generated function names — always dispatch through TOOL_REGISTRY allowlist.</text>
+
+  <!-- Section 2: Parallel vs Dependent Execution -->
+  <rect x="28" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="314" font-size="13" font-weight="700" fill="#1e293b">2. Parallel vs Dependent Tool Calls</text>
+
+  <rect x="46" y="330" width="398" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="58" y="349" font-size="11" font-weight="700" fill="#1e40af">Parallel (Independent Operations)</text>
+  <text x="58" y="367" font-size="10" fill="#1e3a8a">search_doctors("cardiology")  ||  search_doctors("dermatology")</text>
+  <text x="58" y="384" font-size="9.5" fill="#2563eb">Runs concurrently when supported → reduces total latency</text>
+
+  <rect x="46" y="412" width="398" height="70" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="58" y="431" font-size="11" font-weight="700" fill="#92400e">Sequential (Dependent Operations)</text>
+  <text x="58" y="449" font-size="10" fill="#78350f">check_availability() → User Confirm → book_appointment()</text>
+  <text x="58" y="466" font-size="9.5" fill="#b45309">Recheck live slot inside DB transaction before committing booking</text>
+
+  <!-- Section 3: Production Controls -->
+  <rect x="478" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="496" y="314" font-size="13" font-weight="700" fill="#1e293b">3. Production Controls &amp; Error Handling</text>
+
+  <rect x="496" y="330" width="194" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="508" y="349" font-size="11" font-weight="700" fill="#0f172a">Idempotency Keys</text>
+  <text x="508" y="367" font-size="10" fill="#475569">Safe retries on timeouts;</text>
+  <text x="508" y="383" font-size="10" fill="#475569">prevents duplicate charges.</text>
+
+  <rect x="700" y="330" width="194" height="72" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="712" y="349" font-size="11" font-weight="700" fill="#991b1b">Controlled Errors</text>
+  <text x="712" y="367" font-size="10" fill="#7f1d1d">Return clean error codes;</text>
+  <text x="712" y="383" font-size="10" fill="#7f1d1d">never leak stack traces/creds.</text>
+
+  <rect x="496" y="412" width="194" height="70" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="508" y="431" font-size="11" font-weight="700" fill="#065f46">RBAC Permissions</text>
+  <text x="508" y="449" font-size="10" fill="#047857">Patient vs Staff vs Admin</text>
+  <text x="508" y="465" font-size="10" fill="#047857">enforced in backend code.</text>
+
+  <rect x="700" y="412" width="194" height="70" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="712" y="431" font-size="11" font-weight="700" fill="#3730a3">Audit &amp; Telemetry</text>
+  <text x="712" y="449" font-size="10" fill="#312e81">Log tool, req_id, latency,</text>
+  <text x="712" y="465" font-size="10" fill="#312e81">status &amp; retry count.</text>
+</svg>
