@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 490" width="940" height="490" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="490" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Groq: LPU Fast Inference, GroqCloud &amp; OpenAI Compatibility
+  </text>
+
+  <!-- TOP PANEL: Groq Inference Flow -->
+  <rect x="24" y="52" width="892" height="130" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. GroqCloud Inference Pipeline (Groq = Inference Provider ≠ xAI's Grok Model)
+  </text>
+
+  <rect x="44" y="94" width="155" height="66" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="121.5" y="120" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Frontend</text>
+  <text x="121.5" y="140" text-anchor="middle" font-size="11" fill="#1e40af">POST /api/chat</text>
+
+  <line x1="199" y1="127" x2="225" y2="127" stroke="#64748b" stroke-width="2"/>
+  <polygon points="227,127 220,122 220,132" fill="#64748b"/>
+
+  <rect x="227" y="94" width="195" height="66" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="324.5" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Backend (Express/Python)</text>
+  <text x="324.5" y="138" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#166534">GROQ_API_KEY (Secret)</text>
+
+  <line x1="422" y1="127" x2="448" y2="127" stroke="#64748b" stroke-width="2"/>
+  <polygon points="450,127 443,122 443,132" fill="#64748b"/>
+
+  <rect x="450" y="94" width="205" height="66" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="552.5" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">GroqCloud API</text>
+  <text x="552.5" y="138" text-anchor="middle" font-size="11" fill="#92400e">groq / groq-sdk</text>
+
+  <line x1="655" y1="127" x2="681" y2="127" stroke="#64748b" stroke-width="2"/>
+  <polygon points="683,127 676,122 676,132" fill="#64748b"/>
+
+  <rect x="683" y="94" width="213" height="66" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="789.5" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#581c87">LPU Hardware</text>
+  <text x="789.5" y="134" text-anchor="middle" font-size="10.5" fill="#6b21a8">Runs hosted models</text>
+  <text x="789.5" y="149" text-anchor="middle" font-size="10" fill="#7e22ce">(Llama, GPT-OSS, etc.)</text>
+
+  <!-- MIDDLE PANEL: OpenAI Compatibility -->
+  <rect x="24" y="198" width="892" height="134" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="222" font-size="14" font-weight="700" fill="#1e293b">
+    2. OpenAI SDK Compatibility (Swap 3 Settings — Keep Existing Code)
+  </text>
+
+  <rect x="44" y="238" width="265" height="74" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="176.5" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">1. API Key</text>
+  <text x="176.5" y="284" text-anchor="middle" font-size="11" font-family="monospace" fill="#1e40af">api_key=GROQ_API_KEY</text>
+
+  <rect x="337" y="238" width="266" height="74" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="470" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">2. Base URL</text>
+  <text x="470" y="284" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#166534">https://api.groq.com/openai/v1</text>
+
+  <rect x="631" y="238" width="265" height="74" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="763.5" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">3. Model ID</text>
+  <text x="763.5" y="284" text-anchor="middle" font-size="11" font-family="monospace" fill="#92400e">e.g. llama-3.3-70b-versatile</text>
+
+  <!-- BOTTOM PANEL: Provider Comparison -->
+  <rect x="24" y="348" width="284" height="122" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="166" y="374" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">OpenAI</text>
+  <text x="166" y="398" text-anchor="middle" font-size="11.5" fill="#1e40af">Builds &amp; hosts GPT models</text>
+  <text x="166" y="418" text-anchor="middle" font-size="11" fill="#1e40af">Responses API • Tools • Ecosystem</text>
+  <text x="166" y="446" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">OPENAI_API_KEY</text>
+
+  <rect x="328" y="348" width="284" height="122" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="470" y="374" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">Google Gemini</text>
+  <text x="470" y="398" text-anchor="middle" font-size="11.5" fill="#92400e">Builds &amp; hosts Gemini models</text>
+  <text x="470" y="418" text-anchor="middle" font-size="11" fill="#92400e">Native Multimodal • Long Context</text>
+  <text x="470" y="446" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">GEMINI_API_KEY</text>
+
+  <rect x="632" y="348" width="284" height="122" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="774" y="374" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">Groq (GroqCloud)</text>
+  <text x="774" y="398" text-anchor="middle" font-size="11.5" fill="#166534">Hosts 3rd-party open models</text>
+  <text x="774" y="418" text-anchor="middle" font-size="11" fill="#166534">LPU-powered low-latency inference</text>
+  <text x="774" y="446" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">GROQ_API_KEY</text>
+</svg>

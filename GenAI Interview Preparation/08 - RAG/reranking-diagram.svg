@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    RAG Reranking: Bi-Encoder vs Cross-Encoder &amp; Two-Stage Retrieval
+  </text>
+
+  <!-- TOP PANEL: Before vs After Reranking -->
+  <rect x="24" y="52" width="892" height="148" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. Query: "Can I get a refund if I cancel my appointment?"
+  </text>
+
+  <!-- Before -->
+  <rect x="44" y="90" width="335" height="96" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="211.5" y="110" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">Before Reranking (Stage 1)</text>
+  <text x="60" y="130" font-size="11" fill="#7f1d1d">1. General hospital policies</text>
+  <text x="60" y="147" font-size="11" fill="#7f1d1d">2. Appointment booking</text>
+  <text x="60" y="164" font-size="11" font-weight="700" fill="#dc2626">3. Cancellation &amp; refunds (Buried!)</text>
+  <text x="60" y="180" font-size="11" fill="#7f1d1d">4. Payment methods  5. Availability</text>
+
+  <line x1="379" y1="138" x2="435" y2="138" stroke="#9333ea" stroke-width="2.5"/>
+  <polygon points="438,138 429,132 429,144" fill="#9333ea"/>
+  <rect x="438" y="112" width="125" height="52" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="500.5" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Cross-Encoder</text>
+  <text x="500.5" y="152" text-anchor="middle" font-size="10.5" fill="#6b21a8">Scores pairs</text>
+  <line x1="563" y1="138" x2="589" y2="138" stroke="#9333ea" stroke-width="2.5"/>
+  <polygon points="592,138 583,132 583,144" fill="#9333ea"/>
+
+  <!-- After -->
+  <rect x="592" y="90" width="304" height="96" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="744" y="110" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">After Reranking (Stage 2)</text>
+  <text x="608" y="132" font-size="11.5" font-weight="700" fill="#15803d">1. Cancellation &amp; refunds (0.94)</text>
+  <text x="608" y="150" font-size="11" fill="#166534">2. Appointment booking (0.63)</text>
+  <text x="608" y="168" font-size="11" fill="#166534">3. General hospital policies (0.32)</text>
+
+  <!-- MIDDLE PANEL: Bi-Encoder vs Cross-Encoder -->
+  <rect x="24" y="216" width="434" height="148" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="241" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">
+    2A. Bi-Encoder (Stage 1: Fast Coverage)
+  </text>
+  <text x="44" y="266" font-size="11.5" fill="#1e40af">• Encodes Query &amp; Document SEPARATELY</text>
+  <text x="44" y="288" font-size="11.5" fill="#1e40af">• Doc vectors precomputed &amp; stored in Vector DB</text>
+  <text x="44" y="310" font-size="11.5" fill="#1e40af">• Compares via Cosine / L2 / Dot Product</text>
+  <text x="44" y="338" font-size="11" font-weight="700" fill="#1d4ed8">Fast across millions of chunks</text>
+
+  <rect x="482" y="216" width="434" height="148" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="699" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#581c87">
+    2B. Cross-Encoder (Stage 2: High Precision)
+  </text>
+  <text x="502" y="266" font-size="11.5" fill="#6b21a8">• Processes [Query + Document] TOGETHER</text>
+  <text x="502" y="288" font-size="11.5" fill="#6b21a8">• Deep full-attention interaction → relevance score</text>
+  <text x="502" y="310" font-size="11.5" fill="#6b21a8">• Too slow for millions → run on top 20–50 only</text>
+  <text x="502" y="338" font-size="11" font-weight="700" fill="#7e22ce">Ex: BGE Reranker, MiniLM CrossEncoder, Cohere</text>
+
+  <!-- BOTTOM PANEL: Two-Stage Pipeline -->
+  <rect x="24" y="380" width="892" height="100" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="404" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">
+    3. Two-Stage Retrieval Architecture
+  </text>
+
+  <rect x="44" y="418" width="175" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="131.5" y="445" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">100,000 Chunks</text>
+
+  <line x1="219" y1="440" x2="245" y2="440" stroke="#64748b" stroke-width="2"/>
+  <polygon points="247,440 240,435 240,445" fill="#64748b"/>
+
+  <rect x="247" y="418" width="195" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="344.5" y="445" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Stage 1 Retriever → Top 50</text>
+
+  <line x1="442" y1="440" x2="468" y2="440" stroke="#64748b" stroke-width="2"/>
+  <polygon points="470,440 463,435 463,445" fill="#64748b"/>
+
+  <rect x="470" y="418" width="215" height="44" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+  <text x="577.5" y="445" text-anchor="middle" font-size="11.5" font-weight="700" fill="#581c87">Stage 2 Reranker → Top 5</text>
+
+  <line x1="685" y1="440" x2="711" y2="440" stroke="#64748b" stroke-width="2"/>
+  <polygon points="713,440 706,435 706,445" fill="#64748b"/>
+
+  <rect x="713" y="418" width="183" height="44" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6"/>
+  <text x="804.5" y="445" text-anchor="middle" font-size="11.5" font-weight="700" fill="#164e63">LLM Grounded Answer</text>
+</svg>

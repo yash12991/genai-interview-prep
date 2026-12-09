@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    RAG Retrieval: Hybrid Search, Query Transform &amp; Two-Stage Reranking
+  </text>
+
+  <!-- TOP PANEL: Hybrid + Two-Stage Pipeline -->
+  <rect x="24" y="52" width="892" height="242" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. Production Two-Stage Hybrid Retrieval Pipeline
+  </text>
+
+  <!-- Query + Transform -->
+  <rect x="40" y="128" width="145" height="74" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="112.5" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">User Query</text>
+  <text x="112.5" y="170" text-anchor="middle" font-size="10" fill="#1e40af">+ Query Transform</text>
+  <text x="112.5" y="185" text-anchor="middle" font-size="9.5" fill="#1d4ed8">(Rewrite / HyDE)</text>
+
+  <!-- Fork arrows -->
+  <path d="M185 165 L212 165 M212 125 L212 205 M212 125 L234 125 M212 205 L234 205" stroke="#64748b" stroke-width="2" fill="none"/>
+  <polygon points="236,125 229,120 229,130" fill="#64748b"/>
+  <polygon points="236,205 229,200 229,210" fill="#64748b"/>
+
+  <!-- Dense Search -->
+  <rect x="236" y="94" width="185" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="328.5" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Dense Search (Vector)</text>
+  <text x="328.5" y="137" text-anchor="middle" font-size="10.5" fill="#166534">Semantic meaning (Bi-Encoder)</text>
+
+  <!-- Sparse Search -->
+  <rect x="236" y="174" width="185" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="328.5" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Sparse Search (BM25)</text>
+  <text x="328.5" y="217" text-anchor="middle" font-size="10.5" fill="#92400e">Exact IDs, codes &amp; terms</text>
+
+  <!-- Merge arrows to RRF -->
+  <path d="M421 125 L444 125 M421 205 L444 205 M444 125 L444 205 M444 165 L466 165" stroke="#64748b" stroke-width="2" fill="none"/>
+  <polygon points="468,165 461,160 461,170" fill="#64748b"/>
+
+  <!-- RRF Fusion -->
+  <rect x="468" y="128" width="145" height="74" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.6"/>
+  <text x="540.5" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">RRF Fusion</text>
+  <text x="540.5" y="170" text-anchor="middle" font-size="10" fill="#9d174d">Combines rankings</text>
+  <text x="540.5" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#be185d">→ Top 20 Candidates</text>
+
+  <line x1="613" y1="165" x2="635" y2="165" stroke="#64748b" stroke-width="2"/>
+  <polygon points="637,165 630,160 630,170" fill="#64748b"/>
+
+  <!-- Reranker -->
+  <rect x="637" y="128" width="145" height="74" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="709.5" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Reranker</text>
+  <text x="709.5" y="170" text-anchor="middle" font-size="10" fill="#6b21a8">Cross-Encoder scores</text>
+  <text x="709.5" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#7e22ce">→ Top 5 Final</text>
+
+  <line x1="782" y1="165" x2="804" y2="165" stroke="#64748b" stroke-width="2"/>
+  <polygon points="806,165 799,160 799,170" fill="#64748b"/>
+
+  <!-- LLM -->
+  <rect x="806" y="128" width="94" height="74" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="853" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="#164e63">LLM</text>
+  <text x="853" y="179" text-anchor="middle" font-size="10" fill="#155e75">Answer</text>
+
+  <text x="470" y="274" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">
+    Metadata filters (e.g., department, tenant_id) must be enforced by the trusted backend before/during search.
+  </text>
+
+  <!-- BOTTOM LEFT: Bi-Encoder vs Cross-Encoder -->
+  <rect x="24" y="310" width="434" height="170" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="241" y="336" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">
+    2. Bi-Encoder vs Cross-Encoder
+  </text>
+  <text x="44" y="364" font-size="12" fill="#1e40af"><tspan font-weight="700">• Bi-Encoder (Stage 1 Retriever):</tspan></text>
+  <text x="54" y="384" font-size="11" fill="#1e3a8a">Encodes query &amp; docs separately → fast vector search</text>
+  <text x="44" y="414" font-size="12" fill="#1e40af"><tspan font-weight="700">• Cross-Encoder (Stage 2 Reranker):</tspan></text>
+  <text x="54" y="434" font-size="11" fill="#1e3a8a">Processes [Query + Chunk] together → higher accuracy,</text>
+  <text x="54" y="450" font-size="11" fill="#1e3a8a">more expensive (only run on top 20–50 candidates)</text>
+
+  <!-- BOTTOM RIGHT: Retrieval Evaluation Metrics -->
+  <rect x="482" y="310" width="434" height="170" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="699" y="336" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">
+    3. Retrieval Evaluation Metrics
+  </text>
+  <text x="502" y="364" font-size="11.5" fill="#166534"><tspan font-weight="700">• Precision@k:</tspan> Fraction of top-k results that are relevant</text>
+  <text x="502" y="388" font-size="11.5" fill="#166534"><tspan font-weight="700">• Recall@k:</tspan> Fraction of all relevant docs found in top-k</text>
+  <text x="502" y="412" font-size="11.5" fill="#166534"><tspan font-weight="700">• MRR:</tspan> Avg reciprocal rank of the 1st relevant result</text>
+  <text x="502" y="436" font-size="11.5" fill="#166534"><tspan font-weight="700">• NDCG:</tspan> Position-aware graded ranking quality</text>
+  <text x="502" y="460" font-size="11" font-weight="700" fill="#15803d">Evaluate retriever separately from LLM answer quality!</text>
+</svg>

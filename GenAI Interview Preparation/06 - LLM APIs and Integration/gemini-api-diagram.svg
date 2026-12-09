@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Google Gemini API: Architecture, SDKs &amp; Capabilities
+  </text>
+
+  <!-- TOP PANEL: Backend Request Flow -->
+  <rect x="24" y="52" width="892" height="122" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. Production Backend Architecture (Never Expose GEMINI_API_KEY in Frontend)
+  </text>
+
+  <rect x="44" y="92" width="165" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="126.5" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Frontend</text>
+  <text x="126.5" y="138" text-anchor="middle" font-size="11" fill="#1e40af">React / Next.js</text>
+
+  <line x1="209" y1="123" x2="239" y2="123" stroke="#64748b" stroke-width="2"/>
+  <polygon points="241,123 234,118 234,128" fill="#64748b"/>
+
+  <rect x="241" y="92" width="215" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="348.5" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Backend (Express / FastAPI)</text>
+  <text x="348.5" y="136" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#166534">x-goog-api-key / GEMINI_API_KEY</text>
+
+  <line x1="456" y1="123" x2="486" y2="123" stroke="#64748b" stroke-width="2"/>
+  <polygon points="488,123 481,118 481,128" fill="#64748b"/>
+
+  <rect x="488" y="92" width="205" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="590.5" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">Google Gen AI SDK</text>
+  <text x="590.5" y="136" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#92400e">google-genai / @google/genai</text>
+
+  <line x1="693" y1="123" x2="723" y2="123" stroke="#64748b" stroke-width="2"/>
+  <polygon points="725,123 718,118 718,128" fill="#64748b"/>
+
+  <rect x="725" y="92" width="171" height="62" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="810.5" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#581c87">Gemini Models</text>
+  <text x="810.5" y="136" text-anchor="middle" font-size="11" fill="#6b21a8">Flash • Pro • Media</text>
+
+  <!-- MIDDLE PANEL: Two API Interfaces + Multimodal -->
+  <rect x="24" y="190" width="434" height="148" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="241" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">
+    2. Two Key Gemini API Interfaces
+  </text>
+
+  <rect x="42" y="228" width="192" height="94" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="138" y="250" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">GenerateContent</text>
+  <text x="138" y="270" text-anchor="middle" font-size="10.5" fill="#1e40af">Established generation API</text>
+  <text x="138" y="288" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#1d4ed8">contents → response.text</text>
+  <text x="138" y="306" text-anchor="middle" font-size="10" fill="#475569">role + parts (text/media)</text>
+
+  <rect x="248" y="228" width="192" height="94" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="344" y="250" text-anchor="middle" font-size="12.5" font-weight="700" fill="#581c87">Interactions API</text>
+  <text x="344" y="270" text-anchor="middle" font-size="10.5" fill="#6b21a8">Unified agent &amp; tool API</text>
+  <text x="344" y="288" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#7e22ce">input → output_text</text>
+  <text x="344" y="306" text-anchor="middle" font-size="10" fill="#475569">client.interactions.create()</text>
+
+  <rect x="482" y="190" width="434" height="148" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="699" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">
+    3. Native Multimodal Inputs (Model-Dependent)
+  </text>
+
+  <rect x="502" y="232" width="90" height="78" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="547" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Text</text>
+  <text x="547" y="284" text-anchor="middle" font-size="10.5" fill="#1e40af">Prompts &amp; Code</text>
+
+  <rect x="602" y="232" width="90" height="78" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="647" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Images</text>
+  <text x="647" y="284" text-anchor="middle" font-size="10.5" fill="#166534">Bills &amp; Charts</text>
+
+  <rect x="702" y="232" width="90" height="78" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="747" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">Audio</text>
+  <text x="747" y="284" text-anchor="middle" font-size="10.5" fill="#92400e">Speech &amp; Calls</text>
+
+  <rect x="802" y="232" width="94" height="78" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+  <text x="849" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#831843">Video/PDF</text>
+  <text x="849" y="284" text-anchor="middle" font-size="10.5" fill="#9d174d">Docs &amp; Clips</text>
+
+  <!-- BOTTOM PANEL: Structured Outputs vs Function Calling -->
+  <rect x="24" y="354" width="434" height="126" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="241" y="380" text-anchor="middle" font-size="13.5" font-weight="700" fill="#164e63">
+    Structured Outputs (response_schema)
+  </text>
+  <text x="44" y="406" font-size="11.5" fill="#155e75">• Enforces JSON format via response_mime_type &amp; schema</text>
+  <text x="44" y="428" font-size="11.5" fill="#155e75">• Supports JSON Schema dictionaries &amp; Pydantic models</text>
+  <text x="44" y="450" font-size="11.5" font-weight="700" fill="#0e7490">• Format constraint ≠ truth — always validate in backend!</text>
+
+  <rect x="482" y="354" width="434" height="126" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="699" y="380" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">
+    Function Calling (Tools)
+  </text>
+  <text x="502" y="406" font-size="11.5" fill="#166534">1. Gemini suggests a function call + arguments</text>
+  <text x="502" y="428" font-size="11.5" fill="#166534">2. Backend validates auth/permissions &amp; executes DB query</text>
+  <text x="502" y="450" font-size="11.5" font-weight="700" fill="#15803d">3. Result returned to Gemini → Final user answer</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    LLM Streaming (SSE) &amp; Generation Parameters
+  </text>
+
+  <!-- TOP LEFT: Non-Streaming -->
+  <rect x="24" y="52" width="434" height="162" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="241" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">
+    1A. Normal (Non-Streaming) Response
+  </text>
+  <rect x="44" y="92" width="394" height="44" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="241" y="119" text-anchor="middle" font-size="12" fill="#7f1d1d">
+    Prompt → [ User waits for full generation... ] → Complete Reply
+  </text>
+  <text x="241" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#b91c1c">
+    High perceived latency (Time-to-First-Token = Total Time)
+  </text>
+  <text x="241" y="186" text-anchor="middle" font-size="11" fill="#7f1d1d">
+    stream=False
+  </text>
+
+  <!-- TOP RIGHT: Streaming (SSE) -->
+  <rect x="482" y="52" width="434" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="699" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">
+    1B. Streaming Response (Server-Sent Events / SSE)
+  </text>
+  <rect x="502" y="92" width="394" height="44" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+  <text x="699" y="118" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="700" fill="#166534">
+    data: "Gen" → "erative" → " AI..." → [DONE]
+  </text>
+  <text x="699" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">
+    Low TTFT • Displays progressively as tokens generate
+  </text>
+  <text x="699" y="186" text-anchor="middle" font-size="11" fill="#14532d">
+    stream=True (HTTP Server → Client)
+  </text>
+
+  <!-- BOTTOM PANEL: 5 Generation Parameters -->
+  <rect x="24" y="232" width="892" height="248" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="258" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">
+    2. Key Generation Parameters (Control Output Behavior at Inference Time)
+  </text>
+
+  <!-- Param 1: Temperature -->
+  <rect x="40" y="276" width="164" height="184" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="122" y="300" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">temperature</text>
+  <text x="122" y="324" text-anchor="middle" font-size="11" fill="#1e40af">Controls randomness</text>
+  <text x="122" y="342" text-anchor="middle" font-size="11" fill="#1e40af">of token sampling</text>
+  <text x="122" y="376" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Low (0.1): Focused</text>
+  <text x="122" y="396" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">High (1.5): Creative</text>
+  <text x="122" y="432" text-anchor="middle" font-size="10" fill="#334155">Range: 0 to 2 (Groq)</text>
+
+  <!-- Param 2: Top-p -->
+  <rect x="215" y="276" width="164" height="184" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="297" y="300" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">top_p (Nucleus)</text>
+  <text x="297" y="324" text-anchor="middle" font-size="11" fill="#166534">Keeps tokens up to</text>
+  <text x="297" y="342" text-anchor="middle" font-size="11" fill="#166534">cumulative prob P</text>
+  <text x="297" y="376" text-anchor="middle" font-size="10.5" font-family="monospace" font-weight="700" fill="#15803d">top_p = 0.75</text>
+  <text x="297" y="396" text-anchor="middle" font-size="10.5" fill="#166534">A(50%)+B(25%) = 75%</text>
+  <text x="297" y="432" text-anchor="middle" font-size="10" fill="#334155">Tune temp OR top_p</text>
+
+  <!-- Param 3: Top-k -->
+  <rect x="390" y="276" width="164" height="184" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="472" y="300" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">top_k</text>
+  <text x="472" y="324" text-anchor="middle" font-size="11" fill="#92400e">Keeps fixed top K</text>
+  <text x="472" y="342" text-anchor="middle" font-size="11" fill="#92400e">highest-prob tokens</text>
+  <text x="472" y="376" text-anchor="middle" font-size="10.5" font-family="monospace" font-weight="700" fill="#b45309">top_k = 3</text>
+  <text x="472" y="396" text-anchor="middle" font-size="10.5" fill="#92400e">Only top 3 candidates</text>
+  <text x="472" y="432" text-anchor="middle" font-size="10" fill="#dc2626">Provider-dependent</text>
+
+  <!-- Param 4: Max Tokens -->
+  <rect x="565" y="276" width="164" height="184" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+  <text x="647" y="300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#581c87">max_completion_</text>
+  <text x="647" y="316" text-anchor="middle" font-size="12.5" font-weight="700" fill="#581c87">tokens</text>
+  <text x="647" y="342" text-anchor="middle" font-size="11" fill="#6b21a8">Caps max generated</text>
+  <text x="647" y="358" text-anchor="middle" font-size="11" fill="#6b21a8">output tokens</text>
+  <text x="647" y="392" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7e22ce">Upper bound, not target</text>
+  <text x="647" y="432" text-anchor="middle" font-size="10" fill="#334155">Controls cost &amp; length</text>
+
+  <!-- Param 5: Stop Sequences -->
+  <rect x="740" y="276" width="160" height="184" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6"/>
+  <text x="820" y="300" text-anchor="middle" font-size="13" font-weight="700" fill="#164e63">stop sequences</text>
+  <text x="820" y="324" text-anchor="middle" font-size="11" fill="#155e75">Halts generation on</text>
+  <text x="820" y="342" text-anchor="middle" font-size="11" fill="#155e75">matching string(s)</text>
+  <text x="820" y="376" text-anchor="middle" font-size="10.5" font-family="monospace" font-weight="700" fill="#0e7490">stop=["6"]</text>
+  <text x="820" y="396" text-anchor="middle" font-size="10.5" fill="#155e75">Useful for custom</text>
+  <text x="820" y="412" text-anchor="middle" font-size="10.5" fill="#155e75">delimiters &amp; formats</text>
+</svg>

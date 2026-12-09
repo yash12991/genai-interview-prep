@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    RAG Chunking: Overlap, Splitting Strategies &amp; Parent–Child
+  </text>
+
+  <!-- TOP PANEL: Chunk Size & Overlap -->
+  <rect x="24" y="52" width="892" height="128" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. Chunk Size &amp; Chunk Overlap (Preserving Boundary Context)
+  </text>
+
+  <rect x="44" y="94" width="380" height="66" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="234" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Chunk 1 (Tokens 1 – 500)</text>
+  <text x="234" y="138" text-anchor="middle" font-size="11" fill="#1e40af">"...must cancel at least 24 hours before consultation."</text>
+
+  <!-- Overlap zone -->
+  <rect x="364" y="94" width="190" height="66" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="459" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Overlap (50 tokens)</text>
+  <text x="459" y="138" text-anchor="middle" font-size="10.5" fill="#92400e">"at least 24 hours before..."</text>
+
+  <rect x="494" y="94" width="402" height="66" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" fill-opacity="0.75"/>
+  <text x="695" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Chunk 2 (Tokens 451 – 950)</text>
+  <text x="695" y="138" text-anchor="middle" font-size="11" fill="#166534">"at least 24 hours before consultation to receive a refund."</text>
+
+  <!-- MIDDLE PANEL: 5 Chunking Strategies -->
+  <rect x="24" y="196" width="892" height="148" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="220" font-size="14" font-weight="700" fill="#1e293b">
+    2. Five Core Chunking Strategies
+  </text>
+
+  <rect x="40" y="236" width="164" height="92" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="122" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1. Fixed-Size</text>
+  <text x="122" y="278" text-anchor="middle" font-size="10.5" fill="#475569">Equal token/char</text>
+  <text x="122" y="294" text-anchor="middle" font-size="10.5" fill="#475569">blocks (fast, simple)</text>
+  <text x="122" y="316" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">May split sentences</text>
+
+  <rect x="215" y="236" width="164" height="92" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="297" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">2. Recursive</text>
+  <text x="297" y="278" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#1e40af">\n\n → \n → " " → ""</text>
+  <text x="297" y="295" text-anchor="middle" font-size="10.5" fill="#1e40af">Preserves paragraphs</text>
+  <text x="297" y="316" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Default in LangChain</text>
+
+  <rect x="390" y="236" width="164" height="92" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="472" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">3. Sentence-Based</text>
+  <text x="472" y="278" text-anchor="middle" font-size="10.5" fill="#166534">Splits strictly at</text>
+  <text x="472" y="294" text-anchor="middle" font-size="10.5" fill="#166534">sentence boundaries</text>
+  <text x="472" y="316" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">Keeps grammar intact</text>
+
+  <rect x="565" y="236" width="164" height="92" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+  <text x="647" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">4. Semantic</text>
+  <text x="647" y="278" text-anchor="middle" font-size="10.5" fill="#6b21a8">Splits where embedding</text>
+  <text x="647" y="294" text-anchor="middle" font-size="10.5" fill="#6b21a8">similarity drops</text>
+  <text x="647" y="316" text-anchor="middle" font-size="10" font-weight="600" fill="#7e22ce">Topic-coherent chunks</text>
+
+  <rect x="740" y="236" width="160" height="92" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="820" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">5. Doc-Structure</text>
+  <text x="820" y="278" text-anchor="middle" font-size="10.5" fill="#92400e">Splits by Markdown/</text>
+  <text x="820" y="294" text-anchor="middle" font-size="10.5" fill="#92400e">HTML headings/sections</text>
+  <text x="820" y="316" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">Great for manuals/docs</text>
+
+  <!-- BOTTOM PANEL: Parent-Child Chunking -->
+  <rect x="24" y="360" width="892" height="120" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="470" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#164e63">
+    3. Advanced Pattern: Parent–Child Chunking (Small Chunks for Search, Large Chunks for LLM Context)
+  </text>
+
+  <rect x="44" y="400" width="235" height="62" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="161.5" y="424" text-anchor="middle" font-size="12" font-weight="700" fill="#164e63">Embed Small Child Chunks</text>
+  <text x="161.5" y="444" text-anchor="middle" font-size="10.5" fill="#155e75">High-precision vector match</text>
+
+  <line x1="279" y1="431" x2="319" y2="431" stroke="#0891b2" stroke-width="2.2"/>
+  <polygon points="322,431 314,426 314,436" fill="#0891b2"/>
+
+  <rect x="322" y="400" width="265" height="62" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="454.5" y="424" text-anchor="middle" font-size="12" font-weight="700" fill="#164e63">Lookup Linked Parent Section</text>
+  <text x="454.5" y="444" text-anchor="middle" font-size="10.5" fill="#155e75">Full surrounding policy &amp; rules</text>
+
+  <line x1="587" y1="431" x2="627" y2="431" stroke="#0891b2" stroke-width="2.2"/>
+  <polygon points="630,431 622,426 622,436" fill="#0891b2"/>
+
+  <rect x="630" y="400" width="266" height="62" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+  <text x="763" y="424" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Pass Parent Context to LLM</text>
+  <text x="763" y="444" text-anchor="middle" font-size="10.5" fill="#6b21a8">Accurate, complete answer!</text>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Pinecone: Managed Vector Database, Namespaces &amp; Operations
+  </text>
+
+  <!-- TOP PANEL: Pinecone Index & Namespaces Hierarchy -->
+  <rect x="24" y="52" width="892" height="176" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. Pinecone Serverless Index &amp; Logical Namespace Isolation
+  </text>
+
+  <!-- Index Container -->
+  <rect x="44" y="90" width="852" height="122" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="470" y="112" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">
+    Index: "hospital-knowledge"  (Serverless • Cloud + Region • Metric: Cosine / L2 / Dot)
+  </text>
+
+  <!-- Namespace 1 -->
+  <rect x="64" y="124" width="254" height="74" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="191" y="146" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">Namespace: "policies"</text>
+  <text x="191" y="166" text-anchor="middle" font-size="11" fill="#475569">Visiting hours, admission rules</text>
+  <text x="191" y="184" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2563eb">Isolated Partition</text>
+
+  <!-- Namespace 2 -->
+  <rect x="343" y="124" width="254" height="74" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="470" y="146" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Namespace: "departments"</text>
+  <text x="470" y="165" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#166534">id: "doc-1", values: [...]</text>
+  <text x="470" y="183" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#15803d">metadata: {"dept":"cardiology"}</text>
+
+  <!-- Namespace 3 -->
+  <rect x="622" y="124" width="254" height="74" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="749" y="146" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">Namespace: "faqs"</text>
+  <text x="749" y="166" text-anchor="middle" font-size="11" fill="#475569">Common patient Q&amp;As</text>
+  <text x="749" y="184" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2563eb">Isolated Partition</text>
+
+  <!-- MIDDLE PANEL: Core Operations -->
+  <rect x="24" y="244" width="892" height="114" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="268" font-size="14" font-weight="700" fill="#1e293b">
+    2. Six Core Pinecone Operations
+  </text>
+
+  <rect x="40" y="284" width="134" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="107" y="306" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">upsert()</text>
+  <text x="107" y="325" text-anchor="middle" font-size="10.5" fill="#1e40af">Insert / Overwrite</text>
+
+  <rect x="186" y="284" width="134" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="253" y="306" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">query()</text>
+  <text x="253" y="325" text-anchor="middle" font-size="10.5" fill="#166534">Top-K + Filter</text>
+
+  <rect x="332" y="284" width="134" height="58" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="399" y="306" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">fetch()</text>
+  <text x="399" y="325" text-anchor="middle" font-size="10.5" fill="#92400e">Get by ID</text>
+
+  <rect x="478" y="284" width="134" height="58" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="545" y="306" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">update()</text>
+  <text x="545" y="325" text-anchor="middle" font-size="10.5" fill="#6b21a8">Edit metadata/vec</text>
+
+  <rect x="624" y="284" width="134" height="58" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="691" y="306" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">delete()</text>
+  <text x="691" y="325" text-anchor="middle" font-size="10.5" fill="#b91c1c">Remove records</text>
+
+  <rect x="770" y="284" width="130" height="58" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="835" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#164e63">describe_index</text>
+  <text x="835" y="320" text-anchor="middle" font-size="11" font-weight="700" fill="#164e63">_stats()</text>
+  <text x="835" y="335" text-anchor="middle" font-size="9.5" fill="#155e75">Counts &amp; namespaces</text>
+
+  <!-- BOTTOM PANEL: FAISS vs Pinecone vs ChromaDB -->
+  <rect x="24" y="374" width="284" height="108" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="166" y="398" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">FAISS</text>
+  <text x="166" y="420" text-anchor="middle" font-size="11" fill="#1e40af">Search library (CPU/GPU)</text>
+  <text x="166" y="438" text-anchor="middle" font-size="11" fill="#1e40af">You manage persistence &amp; metadata</text>
+  <text x="166" y="460" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Best for custom/local search</text>
+
+  <rect x="328" y="374" width="284" height="108" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="470" y="398" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">Pinecone</text>
+  <text x="470" y="420" text-anchor="middle" font-size="11" fill="#166534">Managed cloud vector database</text>
+  <text x="470" y="438" text-anchor="middle" font-size="11" fill="#166534">Serverless scaling, namespaces, filters</text>
+  <text x="470" y="460" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Best for managed production RAG</text>
+
+  <rect x="632" y="374" width="284" height="108" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="774" y="398" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350f">ChromaDB</text>
+  <text x="774" y="420" text-anchor="middle" font-size="11" fill="#92400e">Open-source vector database</text>
+  <text x="774" y="438" text-anchor="middle" font-size="11" fill="#92400e">Local / self-hosted + built-in metadata</text>
+  <text x="774" y="460" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">Best for prototypes &amp; local apps</text>
+</svg>

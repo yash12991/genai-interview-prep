@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    LangChain Fundamentals: Architecture, LCEL &amp; Ecosystem
+  </text>
+
+  <!-- TOP PANEL: LCEL Core Flow -->
+  <rect x="24" y="52" width="892" height="148" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. LCEL (LangChain Expression Language):  chain = prompt | model | parser
+  </text>
+
+  <rect x="40" y="96" width="150" height="66" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="115" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Input Dict</text>
+  <text x="115" y="142" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#475569">{"question": "..."}</text>
+
+  <line x1="190" y1="129" x2="218" y2="129" stroke="#64748b" stroke-width="2"/>
+  <polygon points="220,129 213,124 213,134" fill="#64748b"/>
+
+  <rect x="220" y="96" width="165" height="66" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="302.5" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">ChatPromptTemplate</text>
+  <text x="302.5" y="142" text-anchor="middle" font-size="10.5" fill="#1e40af">Builds role messages</text>
+
+  <line x1="385" y1="129" x2="413" y2="129" stroke="#64748b" stroke-width="2"/>
+  <polygon points="415,129 408,124 408,134" fill="#64748b"/>
+
+  <rect x="415" y="96" width="165" height="66" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="497.5" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Chat Model</text>
+  <text x="497.5" y="142" text-anchor="middle" font-size="10.5" fill="#6b21a8">OpenAI / Gemini / Groq</text>
+
+  <line x1="580" y1="129" x2="608" y2="129" stroke="#64748b" stroke-width="2"/>
+  <polygon points="610,129 603,124 603,134" fill="#64748b"/>
+
+  <rect x="610" y="96" width="155" height="66" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="687.5" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Output Parser</text>
+  <text x="687.5" y="142" text-anchor="middle" font-size="10.5" fill="#92400e">String / JSON / Pydantic</text>
+
+  <line x1="765" y1="129" x2="793" y2="129" stroke="#64748b" stroke-width="2"/>
+  <polygon points="795,129 788,124 788,134" fill="#64748b"/>
+
+  <rect x="795" y="96" width="105" height="66" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="847.5" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Output</text>
+  <text x="847.5" y="142" text-anchor="middle" font-size="10.5" fill="#166534">App Response</text>
+
+  <text x="470" y="184" text-anchor="middle" font-size="11" fill="#475569">
+    Supporting RAG &amp; Agent Blocks: Document Loaders • Text Splitters • Embeddings • Vector Stores • Retrievers • Tools • Memory
+  </text>
+
+  <!-- MIDDLE PANEL: RAG Indexing vs Query in LangChain -->
+  <rect x="24" y="216" width="892" height="106" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6"/>
+  <text x="44" y="240" font-size="14" font-weight="700" fill="#164e63">
+    2. LangChain in a RAG Pipeline
+  </text>
+  <text x="44" y="268" font-size="12" font-weight="700" fill="#155e75">
+    Phase A (Indexing):
+  </text>
+  <text x="175" y="268" font-size="11.5" font-family="monospace" fill="#164e63">
+    Docs → Document Loader → Text Splitter → Embeddings → Vector Store
+  </text>
+  <text x="44" y="298" font-size="12" font-weight="700" fill="#155e75">
+    Phase B (Query):
+  </text>
+  <text x="175" y="298" font-size="11.5" font-family="monospace" fill="#164e63">
+    User Query → Retriever → Prompt Template (+ Context) → LLM → Parser → Answer
+  </text>
+
+  <!-- BOTTOM PANEL: LangChain vs LangGraph vs LangSmith -->
+  <rect x="24" y="338" width="284" height="142" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="166" y="364" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">LangChain</text>
+  <text x="166" y="388" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">Components &amp; Integrations</text>
+  <text x="166" y="410" text-anchor="middle" font-size="11" fill="#334155">Models, Prompts, Loaders,</text>
+  <text x="166" y="427" text-anchor="middle" font-size="11" fill="#334155">Retrievers, Parsers, LCEL</text>
+  <text x="166" y="458" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Connects building blocks</text>
+
+  <rect x="328" y="338" width="284" height="142" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="470" y="364" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">LangGraph</text>
+  <text x="470" y="388" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534">Stateful Orchestration</text>
+  <text x="470" y="410" text-anchor="middle" font-size="11" fill="#334155">Graphs, Nodes, Edges, State,</text>
+  <text x="470" y="427" text-anchor="middle" font-size="11" fill="#334155">Loops &amp; Agent Workflows</text>
+  <text x="470" y="458" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Controls complex agent flow</text>
+
+  <rect x="632" y="338" width="284" height="142" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="774" y="364" text-anchor="middle" font-size="14" font-weight="700" fill="#581c87">LangSmith</text>
+  <text x="774" y="388" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b21a8">Observability &amp; Evals</text>
+  <text x="774" y="410" text-anchor="middle" font-size="11" fill="#334155">Tracing, Datasets, Evaluators,</text>
+  <text x="774" y="427" text-anchor="middle" font-size="11" fill="#334155">Latency &amp; Cost Monitoring</text>
+  <text x="774" y="458" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7e22ce">Debugs &amp; evaluates apps</text>
+</svg>

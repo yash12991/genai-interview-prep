@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="520" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Advanced RAG: Multi-Stage Pipeline &amp; Modern Architectures
+  </text>
+
+  <!-- TOP PANEL: 6-Stage Advanced RAG Pipeline -->
+  <rect x="24" y="52" width="892" height="170" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. End-to-End Multi-Stage Advanced RAG Pipeline
+  </text>
+
+  <!-- Stage 1 -->
+  <rect x="38" y="96" width="115" height="86" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="95.5" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1. Query</text>
+  <text x="95.5" y="142" text-anchor="middle" font-size="10.5" fill="#475569">Auth + User</text>
+  <text x="95.5" y="157" text-anchor="middle" font-size="10.5" fill="#475569">Permissions</text>
+
+  <line x1="153" y1="139" x2="171" y2="139" stroke="#64748b" stroke-width="2"/>
+  <polygon points="173,139 166,134 166,144" fill="#64748b"/>
+
+  <!-- Stage 2 -->
+  <rect x="173" y="96" width="135" height="86" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="240.5" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">2. Query Transform</text>
+  <text x="240.5" y="138" text-anchor="middle" font-size="10" fill="#1e40af">Rewrite • Expand</text>
+  <text x="240.5" y="153" text-anchor="middle" font-size="10" fill="#1e40af">Multi-Query • HyDE</text>
+  <text x="240.5" y="168" text-anchor="middle" font-size="10" fill="#1e40af">Decomposition</text>
+
+  <line x1="308" y1="139" x2="326" y2="139" stroke="#64748b" stroke-width="2"/>
+  <polygon points="328,139 321,134 321,144" fill="#64748b"/>
+
+  <!-- Stage 3 -->
+  <rect x="328" y="96" width="145" height="86" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="400.5" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">3. Route &amp; Retrieve</text>
+  <text x="400.5" y="138" text-anchor="middle" font-size="10" fill="#166534">Hybrid (Dense+BM25)</text>
+  <text x="400.5" y="153" text-anchor="middle" font-size="10" fill="#166534">RRF • ACL Filters</text>
+  <text x="400.5" y="168" text-anchor="middle" font-size="10" fill="#166534">SQL/API Routing</text>
+
+  <line x1="473" y1="139" x2="491" y2="139" stroke="#64748b" stroke-width="2"/>
+  <polygon points="493,139 486,134 486,144" fill="#64748b"/>
+
+  <!-- Stage 4 -->
+  <rect x="493" y="96" width="125" height="86" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+  <text x="555.5" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#581c87">4. Rerank</text>
+  <text x="555.5" y="140" text-anchor="middle" font-size="10" fill="#6b21a8">Cross-Encoder</text>
+  <text x="555.5" y="155" text-anchor="middle" font-size="10" fill="#6b21a8">Relevance Score</text>
+
+  <line x1="618" y1="139" x2="636" y2="139" stroke="#64748b" stroke-width="2"/>
+  <polygon points="638,139 631,134 631,144" fill="#64748b"/>
+
+  <!-- Stage 5 -->
+  <rect x="638" y="96" width="135" height="86" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="705.5" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">5. Context Opt</text>
+  <text x="705.5" y="138" text-anchor="middle" font-size="10" fill="#92400e">Dedup • Compress</text>
+  <text x="705.5" y="153" text-anchor="middle" font-size="10" fill="#92400e">Parent Retrieval</text>
+  <text x="705.5" y="168" text-anchor="middle" font-size="10" fill="#92400e">Smart Ordering</text>
+
+  <line x1="773" y1="139" x2="791" y2="139" stroke="#64748b" stroke-width="2"/>
+  <polygon points="793,139 786,134 786,144" fill="#64748b"/>
+
+  <!-- Stage 6 -->
+  <rect x="793" y="96" width="109" height="86" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="847.5" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#164e63">6. Grounded</text>
+  <text x="847.5" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#164e63">Response</text>
+  <text x="847.5" y="156" text-anchor="middle" font-size="10" fill="#155e75">Citations +</text>
+  <text x="847.5" y="170" text-anchor="middle" font-size="10" fill="#155e75">Validation</text>
+
+  <text x="470" y="206" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626">
+    Security: Treat retrieved docs as UNTRUSTED data (prompt-injection defense) &amp; enforce ACLs on the backend.
+  </text>
+
+  <!-- BOTTOM PANEL: 4 Advanced RAG Patterns -->
+  <rect x="24" y="238" width="892" height="262" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="264" font-size="14.5" font-weight="700" fill="#1e293b">
+    2. Four Modern Advanced RAG Patterns
+  </text>
+
+  <!-- Pattern 1: CRAG -->
+  <rect x="44" y="282" width="414" height="94" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="62" y="306" font-size="13" font-weight="700" fill="#1e3a8a">A. Corrective RAG (CRAG)</text>
+  <text x="62" y="328" font-size="11.5" fill="#1e40af">• Grades retrieved chunks for relevance BEFORE generation</text>
+  <text x="62" y="348" font-size="11.5" fill="#1e40af">• If irrelevant → rewrites query / broadens search / abstains</text>
+  <text x="62" y="366" font-size="10.5" font-weight="700" fill="#1d4ed8">Prevents blind trust in weak retrieval</text>
+
+  <!-- Pattern 2: Self-RAG -->
+  <rect x="482" y="282" width="414" height="94" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="500" y="306" font-size="13" font-weight="700" fill="#14532d">B. Self-RAG</text>
+  <text x="500" y="328" font-size="11.5" fill="#166534">• Model reflects on: (1) Need retrieval? (2) Docs relevant?</text>
+  <text x="500" y="348" font-size="11.5" fill="#166534">  (3) Answer supported by evidence? (4) Answer useful?</text>
+  <text x="500" y="366" font-size="10.5" font-weight="700" fill="#15803d">Self-critique across retrieval &amp; generation</text>
+
+  <!-- Pattern 3: GraphRAG -->
+  <rect x="44" y="390" width="414" height="94" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="62" y="414" font-size="13" font-weight="700" fill="#78350f">C. GraphRAG (Knowledge Graphs)</text>
+  <text x="62" y="436" font-size="11.5" fill="#92400e">• Extracts entities &amp; relationships (Dr. Sharma → Cardiology)</text>
+  <text x="62" y="456" font-size="11.5" fill="#92400e">• Traverses connected facts across multiple hops</text>
+  <text x="62" y="474" font-size="10.5" font-weight="700" fill="#b45309">Excels at relationship-heavy &amp; global questions</text>
+
+  <!-- Pattern 4: Agentic RAG -->
+  <rect x="482" y="390" width="414" height="94" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+  <text x="500" y="414" font-size="13" font-weight="700" fill="#581c87">D. Agentic RAG</text>
+  <text x="500" y="436" font-size="11.5" fill="#6b21a8">• Agent dynamically chooses Vector DB, SQL, or live APIs</text>
+  <text x="500" y="456" font-size="11.5" fill="#6b21a8">• Iterates &amp; refines queries until evidence is sufficient</text>
+  <text x="500" y="474" font-size="10.5" font-weight="700" fill="#7e22ce">Best for complex, multi-source workflows</text>
+</svg>

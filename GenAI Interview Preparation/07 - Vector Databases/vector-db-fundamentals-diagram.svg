@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 510" width="940" height="510" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="510" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Vector Database Fundamentals: Storage, Indexing &amp; RAG Retrieval
+  </text>
+
+  <!-- TOP PANEL: Record Anatomy -->
+  <rect x="24" y="52" width="892" height="106" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. What a Vector Database Stores per Record
+  </text>
+
+  <rect x="44" y="92" width="100" height="50" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="94" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">ID</text>
+  <text x="94" y="132" text-anchor="middle" font-size="11" font-family="monospace" fill="#475569">"doc_101"</text>
+
+  <rect x="160" y="92" width="235" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="277.5" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Dense Vector (Embedding)</text>
+  <text x="277.5" y="132" text-anchor="middle" font-size="11" font-family="monospace" fill="#1e40af">[0.21, 0.85, 0.42, 0.13, ...]</text>
+
+  <rect x="411" y="92" width="245" height="50" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="533.5" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Original Text / Payload</text>
+  <text x="533.5" y="132" text-anchor="middle" font-size="10.5" fill="#166534">"Cardiology treats heart conditions"</text>
+
+  <rect x="672" y="92" width="224" height="50" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="784" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Metadata (For Filtering)</text>
+  <text x="784" y="132" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#92400e">{"dept": "Cardiology"}</text>
+
+  <!-- MIDDLE PANEL: RAG Ingestion & Retrieval -->
+  <rect x="24" y="174" width="892" height="158" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="198" font-size="14" font-weight="700" fill="#1e293b">
+    2. Vector DB in RAG: Ingestion &amp; Metadata-Filtered Top-K Retrieval
+  </text>
+
+  <!-- Row 1: Ingestion -->
+  <text x="44" y="236" font-size="11.5" font-weight="700" fill="#475569">Ingest:</text>
+  <rect x="108" y="214" width="130" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <text x="173" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Hospital Docs</text>
+
+  <line x1="238" y1="233" x2="262" y2="233" stroke="#64748b" stroke-width="2"/>
+  <polygon points="264,233 257,228 257,238" fill="#64748b"/>
+
+  <rect x="264" y="214" width="130" height="38" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="329" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="#78350f">Chunking</text>
+
+  <line x1="394" y1="233" x2="418" y2="233" stroke="#64748b" stroke-width="2"/>
+  <polygon points="420,233 413,228 413,238" fill="#64748b"/>
+
+  <rect x="420" y="214" width="160" height="38" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="500" y="238" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Embedding Model</text>
+
+  <line x1="580" y1="233" x2="604" y2="233" stroke="#64748b" stroke-width="2"/>
+  <polygon points="606,233 599,228 599,238" fill="#64748b"/>
+
+  <rect x="606" y="214" width="290" height="38" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="751" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Vector DB + ANN Index (HNSW / IVF)</text>
+
+  <!-- Row 2: Query -->
+  <text x="44" y="294" font-size="11.5" font-weight="700" fill="#475569">Query:</text>
+  <rect x="108" y="272" width="130" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <text x="173" y="296" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">User Question</text>
+
+  <line x1="238" y1="291" x2="262" y2="291" stroke="#64748b" stroke-width="2"/>
+  <polygon points="264,291 257,286 257,296" fill="#64748b"/>
+
+  <rect x="264" y="272" width="160" height="38" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="344" y="296" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Same Embed Model</text>
+
+  <line x1="424" y1="291" x2="448" y2="291" stroke="#64748b" stroke-width="2"/>
+  <polygon points="450,291 443,286 443,296" fill="#64748b"/>
+
+  <rect x="450" y="272" width="225" height="38" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="562.5" y="296" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Filter + Top-K Search</text>
+
+  <line x1="675" y1="291" x2="699" y2="291" stroke="#64748b" stroke-width="2"/>
+  <polygon points="701,291 694,286 694,296" fill="#64748b"/>
+
+  <rect x="701" y="272" width="195" height="38" rx="7" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="798.5" y="296" text-anchor="middle" font-size="11.5" font-weight="700" fill="#581c87">LLM → Grounded Answer</text>
+
+  <!-- BOTTOM PANEL: Indexing Algorithms (ANN) -->
+  <rect x="24" y="348" width="892" height="142" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="372" font-size="14" font-weight="700" fill="#1e293b">
+    3. Scaling to Millions of Vectors: Approximate Nearest Neighbor (ANN) Indexes
+  </text>
+
+  <rect x="44" y="388" width="268" height="86" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="178" y="410" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">HNSW (Graph-Based)</text>
+  <text x="178" y="430" text-anchor="middle" font-size="11" fill="#1e40af">Multi-layer proximity graph</text>
+  <text x="178" y="448" text-anchor="middle" font-size="11" fill="#1e40af">Very fast &amp; high Recall@k</text>
+  <text x="178" y="464" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Higher RAM usage</text>
+
+  <rect x="336" y="388" width="268" height="86" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="470" y="410" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">IVF (Cluster-Based)</text>
+  <text x="470" y="430" text-anchor="middle" font-size="11" fill="#92400e">Partitions vectors into clusters</text>
+  <text x="470" y="448" text-anchor="middle" font-size="11" fill="#92400e">Searches only nearest nprobe cells</text>
+  <text x="470" y="464" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">Good speed/memory balance</text>
+
+  <rect x="628" y="388" width="268" height="86" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+  <text x="762" y="410" text-anchor="middle" font-size="13" font-weight="700" fill="#581c87">Product Quantization (PQ)</text>
+  <text x="762" y="430" text-anchor="middle" font-size="11" fill="#6b21a8">Compresses float vectors into codes</text>
+  <text x="762" y="448" text-anchor="middle" font-size="11" fill="#6b21a8">Dramatically cuts memory footprint</text>
+  <text x="762" y="464" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7e22ce">Trades slight recall for RAM</text>
+</svg>

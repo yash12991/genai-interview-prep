@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    LangChain Retrievers: Strategies, Hybrid Search &amp; LCEL RAG Chain
+  </text>
+
+  <!-- TOP PANEL: 3 Vector Store Search Strategies -->
+  <rect x="24" y="52" width="892" height="142" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. vector_store.as_retriever(search_type=..., search_kwargs=...)
+  </text>
+
+  <rect x="44" y="92" width="268" height="86" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="178" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Similarity ("similarity")</text>
+  <text x="178" y="135" text-anchor="middle" font-size="11" fill="#1e40af">Top-k closest vectors</text>
+  <text x="178" y="153" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#1d4ed8">{"k": 3}</text>
+  <text x="178" y="170" text-anchor="middle" font-size="10" fill="#dc2626">May return near-duplicate chunks</text>
+
+  <rect x="336" y="92" width="268" height="86" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="470" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">MMR ("mmr")</text>
+  <text x="470" y="135" text-anchor="middle" font-size="11" fill="#166534">Balances Relevance + Diversity</text>
+  <text x="470" y="153" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#15803d">k=3, fetch_k=10, lambda=0.5</text>
+  <text x="470" y="170" text-anchor="middle" font-size="10" fill="#14532d">Avoids repetitive chunks!</text>
+
+  <rect x="628" y="92" width="268" height="86" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="762" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">Score Threshold</text>
+  <text x="762" y="135" text-anchor="middle" font-size="11" fill="#92400e">Rejects weak/unrelated hits</text>
+  <text x="762" y="153" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#b45309">{"score_threshold": 0.7}</text>
+  <text x="762" y="170" text-anchor="middle" font-size="10" fill="#78350f">Prevents noisy fallback matches</text>
+
+  <!-- MIDDLE PANEL: Specialized Retrievers -->
+  <rect x="24" y="210" width="892" height="132" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="234" font-size="14" font-weight="700" fill="#1e293b">
+    2. Specialized LangChain Retrievers
+  </text>
+
+  <rect x="40" y="250" width="164" height="76" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <text x="122" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">BM25Retriever</text>
+  <text x="122" y="294" text-anchor="middle" font-size="10.5" fill="#475569">Exact keywords &amp; IDs</text>
+  <text x="122" y="311" text-anchor="middle" font-size="10" font-family="monospace" fill="#334155">e.g. "REF-102"</text>
+
+  <rect x="215" y="250" width="164" height="76" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="297" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">MultiQuery</text>
+  <text x="297" y="294" text-anchor="middle" font-size="10.5" fill="#1e40af">LLM generates query</text>
+  <text x="297" y="311" text-anchor="middle" font-size="10" fill="#1d4ed8">variants → merge</text>
+
+  <rect x="390" y="250" width="164" height="76" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.4"/>
+  <text x="472" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Compression</text>
+  <text x="472" y="294" text-anchor="middle" font-size="10.5" fill="#6b21a8">Trims retrieved docs</text>
+  <text x="472" y="311" text-anchor="middle" font-size="10" fill="#7e22ce">to relevant lines only</text>
+
+  <rect x="565" y="250" width="164" height="76" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="647" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Self-Query</text>
+  <text x="647" y="294" text-anchor="middle" font-size="10.5" fill="#92400e">Extracts semantic query</text>
+  <text x="647" y="311" text-anchor="middle" font-size="10" fill="#b45309">+ metadata filters</text>
+
+  <rect x="740" y="250" width="160" height="76" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="820" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Ensemble (Hybrid)</text>
+  <text x="820" y="294" text-anchor="middle" font-size="10.5" fill="#166534">Combines BM25 + Vector</text>
+  <text x="820" y="311" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">via RRF Fusion</text>
+
+  <!-- BOTTOM PANEL: Complete LCEL RAG Chain -->
+  <rect x="24" y="358" width="892" height="122" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="470" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#164e63">
+    3. Connecting Retriever to LLM via LCEL
+  </text>
+
+  <rect x="44" y="400" width="160" height="60" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="124" y="426" text-anchor="middle" font-size="12" font-weight="700" fill="#164e63">User Question</text>
+  <text x="124" y="444" text-anchor="middle" font-size="10" font-family="monospace" fill="#155e75">RunnablePassthrough()</text>
+
+  <line x1="204" y1="430" x2="234" y2="430" stroke="#0891b2" stroke-width="2"/>
+  <polygon points="236,430 229,425 229,435" fill="#0891b2"/>
+
+  <rect x="236" y="400" width="215" height="60" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="343.5" y="426" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="700" fill="#164e63">retriever | format_docs</text>
+  <text x="343.5" y="444" text-anchor="middle" font-size="10.5" fill="#155e75">Populates {context}</text>
+
+  <line x1="451" y1="430" x2="481" y2="430" stroke="#0891b2" stroke-width="2"/>
+  <polygon points="483,430 476,425 476,435" fill="#0891b2"/>
+
+  <rect x="483" y="400" width="175" height="60" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="570.5" y="426" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">prompt | model</text>
+  <text x="570.5" y="444" text-anchor="middle" font-size="10.5" fill="#1e40af">Grounded generation</text>
+
+  <line x1="658" y1="430" x2="688" y2="430" stroke="#0891b2" stroke-width="2"/>
+  <polygon points="690,430 683,425 683,435" fill="#0891b2"/>
+
+  <rect x="690" y="400" width="206" height="60" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="793" y="426" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">StrOutputParser()</text>
+  <text x="793" y="444" text-anchor="middle" font-size="10.5" fill="#166534">Final Answer String</text>
+</svg>

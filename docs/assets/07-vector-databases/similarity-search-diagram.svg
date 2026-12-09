@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Similarity Search: Metrics, Normalization &amp; ANN Algorithms
+  </text>
+
+  <!-- TOP PANEL: 3 Metrics + Normalization -->
+  <rect x="24" y="52" width="892" height="154" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e293b">
+    1. Three Similarity Metrics (Watch Which Direction Is "Better"!)
+  </text>
+
+  <rect x="44" y="92" width="268" height="72" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="178" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Cosine Similarity</text>
+  <text x="178" y="133" text-anchor="middle" font-size="11" fill="#1e40af">Angle θ between vectors (−1 to +1)</text>
+  <text x="178" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Higher is Better (0.95 &gt; 0.60)</text>
+
+  <rect x="336" y="92" width="268" height="72" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="470" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">Euclidean Distance (L2)</text>
+  <text x="470" y="133" text-anchor="middle" font-size="11" fill="#92400e">Straight-line distance √Σ(Aᵢ−Bᵢ)²</text>
+  <text x="470" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Lower is Better (0.20 &lt; 1.50)</text>
+
+  <rect x="628" y="92" width="268" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="762" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Dot Product (Inner Product)</text>
+  <text x="762" y="133" text-anchor="middle" font-size="11" fill="#166534">Alignment × Magnitude (Σ AᵢBᵢ)</text>
+  <text x="762" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">Higher is Better</text>
+
+  <text x="470" y="190" text-anchor="middle" font-size="11.5" font-weight="700" fill="#581c87">
+    Unit Normalization (||A|| = 1): Cosine(A, B) = A · B  and  ||A − B||² = 2(1 − Cosine(A, B))  → Equivalent Rankings!
+  </text>
+
+  <!-- MIDDLE PANEL: HNSW vs IVF -->
+  <rect x="24" y="222" width="434" height="142" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="241" y="246" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">
+    2A. HNSW (Graph-Based ANN)
+  </text>
+  <text x="44" y="272" font-size="11.5" fill="#1e40af">• Multi-layer proximity graph of connected nodes</text>
+  <text x="44" y="294" font-size="11.5" fill="#1e40af">• Navigates coarse top layer → dense bottom layer</text>
+  <text x="44" y="316" font-size="11.5" fill="#1e40af">• Very fast &amp; high recall, but higher RAM usage</text>
+  <text x="44" y="342" font-size="11" font-weight="700" fill="#1d4ed8">Analogy: Highway network → local streets → house</text>
+
+  <rect x="482" y="222" width="434" height="142" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="699" y="246" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">
+    2B. IVF (Cluster-Based ANN)
+  </text>
+  <text x="502" y="272" font-size="11.5" fill="#166534">• Partitions vectors into k-means clusters (nlist)</text>
+  <text x="502" y="294" font-size="11.5" fill="#166534">• Searches only the closest nprobe clusters</text>
+  <text x="502" y="316" font-size="11.5" fill="#166534">• Higher nprobe = better recall, slightly slower</text>
+  <text x="502" y="342" font-size="11" font-weight="700" fill="#15803d">Analogy: Library sections → search only Biology shelf</text>
+
+  <!-- BOTTOM PANEL: Evaluation & RAG Reranking -->
+  <rect x="24" y="380" width="892" height="102" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="470" y="404" text-anchor="middle" font-size="14" font-weight="700" fill="#581c87">
+    3. Retrieval Evaluation &amp; RAG Pipeline
+  </text>
+  <text x="470" y="430" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#6b21a8">
+    Recall@k = (Relevant Docs in Top-K) / (Total Relevant Docs)   |   Also: Precision@k, MRR, NDCG
+  </text>
+  <text x="470" y="458" text-anchor="middle" font-size="11.5" fill="#581c87">
+    RAG Flow: Query Embed → Metadata Filter → Top-K Similarity Search → Optional Reranker → LLM → Grounded Answer
+  </text>
+</svg>

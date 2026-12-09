@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" width="940" height="480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="480" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    LangChain PromptTemplate, ChatPromptTemplate &amp; MessagesPlaceholder
+  </text>
+
+  <!-- TOP LEFT: PromptTemplate -->
+  <rect x="24" y="52" width="434" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="241" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">
+    1. PromptTemplate (Single Text Prompt)
+  </text>
+  <rect x="44" y="92" width="394" height="72" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="60" y="114" font-size="11.5" font-family="monospace" fill="#1e3a8a">PromptTemplate.from_template(</text>
+  <text x="60" y="132" font-size="11.5" font-family="monospace" fill="#1e40af">  "You are a {role}. Explain {topic}." )</text>
+  <text x="60" y="152" font-size="11" fill="#475569">→ .partial(role="tutor") pre-fills fixed values</text>
+  <text x="241" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">
+    .format() → str  |  .invoke() → StringPromptValue
+  </text>
+
+  <!-- TOP RIGHT: ChatPromptTemplate + MessagesPlaceholder -->
+  <rect x="482" y="52" width="434" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="699" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">
+    2. ChatPromptTemplate + MessagesPlaceholder
+  </text>
+  <rect x="502" y="92" width="394" height="72" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.4"/>
+  <text x="518" y="113" font-size="11" font-family="monospace" fill="#14532d">("system", "You are a helpful tutor.")</text>
+  <text x="518" y="131" font-size="11" font-family="monospace" font-weight="700" fill="#7e22ce">MessagesPlaceholder("history")  ← injects list</text>
+  <text x="518" y="149" font-size="11" font-family="monospace" fill="#14532d">("human", "{question}")</text>
+  <text x="699" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">
+    .format_messages() → list[BaseMessage]
+  </text>
+
+  <!-- MIDDLE PANEL: LCEL Pipeline -->
+  <rect x="24" y="230" width="892" height="114" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="254" font-size="14" font-weight="700" fill="#1e293b">
+    3. Connecting to Models via LCEL:  chain = prompt | model | StrOutputParser()
+  </text>
+
+  <rect x="44" y="270" width="190" height="54" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="139" y="294" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="700" fill="#0f172a">{"topic": "Vector DB"}</text>
+  <text x="139" y="312" text-anchor="middle" font-size="10.5" fill="#475569">Runtime input dict</text>
+
+  <line x1="234" y1="297" x2="264" y2="297" stroke="#64748b" stroke-width="2"/>
+  <polygon points="266,297 259,292 259,302" fill="#64748b"/>
+
+  <rect x="266" y="270" width="195" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="363.5" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">ChatPromptTemplate</text>
+  <text x="363.5" y="312" text-anchor="middle" font-size="10.5" fill="#1e40af">Returns ChatPromptValue</text>
+
+  <line x1="461" y1="297" x2="491" y2="297" stroke="#64748b" stroke-width="2"/>
+  <polygon points="493,297 486,292 486,302" fill="#64748b"/>
+
+  <rect x="493" y="270" width="185" height="54" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+  <text x="585.5" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">ChatModel</text>
+  <text x="585.5" y="312" text-anchor="middle" font-size="10.5" fill="#6b21a8">Returns AIMessage</text>
+
+  <line x1="678" y1="297" x2="708" y2="297" stroke="#64748b" stroke-width="2"/>
+  <polygon points="710,297 703,292 703,302" fill="#64748b"/>
+
+  <rect x="710" y="270" width="186" height="54" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="803" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">StrOutputParser</text>
+  <text x="803" y="312" text-anchor="middle" font-size="10.5" fill="#166534">Final clean string</text>
+
+  <!-- BOTTOM PANEL: Key Distinctions & Security -->
+  <rect x="24" y="360" width="434" height="102" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="241" y="384" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350f">
+    Remember: MessagesPlaceholder ≠ Memory
+  </text>
+  <text x="44" y="408" font-size="11.5" fill="#92400e">• MessagesPlaceholder only inserts messages you pass in</text>
+  <text x="44" y="428" font-size="11.5" fill="#92400e">• Your backend/DB must store &amp; supply chat history</text>
+  <text x="44" y="448" font-size="11.5" fill="#92400e">• prompt.invoke() prepares the prompt (does NOT call LLM)</text>
+
+  <rect x="482" y="360" width="434" height="102" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="699" y="384" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">
+    Security: Templates ≠ Prompt-Injection Defense
+  </text>
+  <text x="502" y="408" font-size="11.5" fill="#7f1d1d">• User queries &amp; RAG chunks are UNTRUSTED inputs</text>
+  <text x="502" y="428" font-size="11.5" fill="#7f1d1d">• Separate system rules from delimited user/context data</text>
+  <text x="502" y="448" font-size="11.5" font-weight="700" fill="#b91c1c">• Enforce auth, ACLs &amp; business rules in backend code!</text>
+</svg>

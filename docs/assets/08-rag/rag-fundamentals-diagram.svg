@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    RAG Fundamentals: Two-Phase Architecture (Indexing + Retrieval-Generation)
+  </text>
+
+  <!-- PHASE 1: Indexing / Ingestion -->
+  <rect x="24" y="52" width="892" height="126" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="44" y="76" font-size="14" font-weight="700" fill="#1e3a8a">
+    Phase 1: Offline Indexing / Ingestion (Done Before Users Ask Questions)
+  </text>
+
+  <rect x="40" y="94" width="150" height="64" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="115" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Data Sources</text>
+  <text x="115" y="139" text-anchor="middle" font-size="10.5" fill="#1e40af">PDF, Web, DB, FAQs</text>
+
+  <line x1="190" y1="126" x2="214" y2="126" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="216,126 209,121 209,131" fill="#2563eb"/>
+
+  <rect x="216" y="94" width="145" height="64" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="288.5" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Doc Loading</text>
+  <text x="288.5" y="139" text-anchor="middle" font-size="10.5" fill="#1e40af">Extract clean text</text>
+
+  <line x1="361" y1="126" x2="385" y2="126" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="387,126 380,121 380,131" fill="#2563eb"/>
+
+  <rect x="387" y="94" width="145" height="64" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="459.5" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Chunking</text>
+  <text x="459.5" y="139" text-anchor="middle" font-size="10.5" fill="#92400e">Split into passages</text>
+
+  <line x1="532" y1="126" x2="556" y2="126" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="558,126 551,121 551,131" fill="#2563eb"/>
+
+  <rect x="558" y="94" width="160" height="64" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="638" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Embedding Model</text>
+  <text x="638" y="139" text-anchor="middle" font-size="10.5" fill="#1e40af">Chunks → Vectors</text>
+
+  <line x1="718" y1="126" x2="742" y2="126" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="744,126 737,121 737,131" fill="#2563eb"/>
+
+  <rect x="744" y="94" width="154" height="64" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="821" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Vector Database</text>
+  <text x="821" y="139" text-anchor="middle" font-size="10.5" fill="#166534">Vectors + Text + Meta</text>
+
+  <!-- PHASE 2: Retrieval & Generation -->
+  <rect x="24" y="194" width="892" height="142" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="44" y="218" font-size="14" font-weight="700" fill="#14532d">
+    Phase 2: Online Retrieval &amp; Generation (At Query Time — No Weight Updates!)
+  </text>
+
+  <rect x="40" y="236" width="145" height="76" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="112.5" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">User Query</text>
+  <text x="112.5" y="281" text-anchor="middle" font-size="10" fill="#166534">"Cardiology fee?"</text>
+
+  <line x1="185" y1="274" x2="209" y2="274" stroke="#16a34a" stroke-width="2"/>
+  <polygon points="211,274 204,269 204,279" fill="#16a34a"/>
+
+  <rect x="211" y="236" width="145" height="76" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="283.5" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Query Embed</text>
+  <text x="283.5" y="281" text-anchor="middle" font-size="10" fill="#1e40af">Same Embed Model</text>
+
+  <line x1="356" y1="274" x2="380" y2="274" stroke="#16a34a" stroke-width="2"/>
+  <polygon points="382,274 375,269 375,279" fill="#16a34a"/>
+
+  <rect x="382" y="236" width="155" height="76" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="459.5" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">1. Retrieval</text>
+  <text x="459.5" y="281" text-anchor="middle" font-size="10" fill="#166534">Top-K Vector Search</text>
+
+  <line x1="537" y1="274" x2="561" y2="274" stroke="#16a34a" stroke-width="2"/>
+  <polygon points="563,274 556,269 556,279" fill="#16a34a"/>
+
+  <rect x="563" y="236" width="165" height="76" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="645.5" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">2. Augmentation</text>
+  <text x="645.5" y="281" text-anchor="middle" font-size="10" fill="#92400e">Context + Query Prompt</text>
+
+  <line x1="728" y1="274" x2="752" y2="274" stroke="#16a34a" stroke-width="2"/>
+  <polygon points="754,274 747,269 747,279" fill="#16a34a"/>
+
+  <rect x="754" y="236" width="144" height="76" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="826" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">3. Generation</text>
+  <text x="826" y="281" text-anchor="middle" font-size="10" fill="#6b21a8">LLM Grounded Reply</text>
+
+  <!-- BOTTOM PANEL: Types of RAG -->
+  <rect x="24" y="352" width="284" height="128" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="166" y="376" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Naive RAG</text>
+  <text x="166" y="398" text-anchor="middle" font-size="11" fill="#475569">Doc → Chunk → Embed →</text>
+  <text x="166" y="416" text-anchor="middle" font-size="11" fill="#475569">Top-K → LLM Answer</text>
+  <text x="166" y="444" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">Simple baseline pipeline</text>
+
+  <rect x="328" y="352" width="284" height="128" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+  <text x="470" y="376" text-anchor="middle" font-size="13.5" font-weight="700" fill="#581c87">Advanced RAG</text>
+  <text x="470" y="398" text-anchor="middle" font-size="11" fill="#6b21a8">Query Rewrite • Hybrid Search</text>
+  <text x="470" y="416" text-anchor="middle" font-size="11" fill="#6b21a8">Metadata Filter • Reranking</text>
+  <text x="470" y="444" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7e22ce">Higher precision &amp; recall</text>
+
+  <rect x="632" y="352" width="284" height="128" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6"/>
+  <text x="774" y="376" text-anchor="middle" font-size="13.5" font-weight="700" fill="#164e63">Modular RAG</text>
+  <text x="774" y="398" text-anchor="middle" font-size="11" fill="#155e75">Composable, swappable stages</text>
+  <text x="774" y="416" text-anchor="middle" font-size="11" fill="#155e75">(Routers, Multi-Retrievers, Validators)</text>
+  <text x="774" y="444" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e7490">Production &amp; Agentic RAG</text>
+</svg>

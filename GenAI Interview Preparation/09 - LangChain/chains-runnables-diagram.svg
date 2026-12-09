@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background Card -->
+  <rect width="940" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="470" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    LangChain LCEL &amp; Runnables: Sequence, Parallel, Branch &amp; Helpers
+  </text>
+
+  <!-- TOP PANEL: Sequence vs Parallel vs Branch -->
+  <rect x="24" y="52" width="284" height="170" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="166" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">
+    1. RunnableSequence (A | B | C)
+  </text>
+  <rect x="66" y="92" width="200" height="30" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="166" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">Prompt → Model → Parser</text>
+  <text x="166" y="148" text-anchor="middle" font-size="11" fill="#334155">Output of one step feeds</text>
+  <text x="166" y="165" text-anchor="middle" font-size="11" fill="#334155">directly into the next step</text>
+  <text x="166" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Standard linear LCEL flow</text>
+
+  <rect x="328" y="52" width="284" height="170" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="470" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">
+    2. RunnableParallel
+  </text>
+  <rect x="350" y="92" width="240" height="46" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.3"/>
+  <text x="470" y="112" text-anchor="middle" font-size="11" font-family="monospace" fill="#166534">intent=..., summary=...,</text>
+  <text x="470" y="128" text-anchor="middle" font-size="11" font-family="monospace" fill="#166534">keywords=...</text>
+  <text x="470" y="160" text-anchor="middle" font-size="11" fill="#334155">Runs independent branches</text>
+  <text x="470" y="177" text-anchor="middle" font-size="11" fill="#334155">on the SAME input → dict</text>
+  <text x="470" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Fan-out &amp; collect</text>
+
+  <rect x="632" y="52" width="284" height="170" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="774" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350f">
+    3. RunnableBranch
+  </text>
+  <rect x="654" y="92" width="240" height="46" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.3"/>
+  <text x="774" y="112" text-anchor="middle" font-size="11" font-family="monospace" fill="#92400e">(condition, chain_a),</text>
+  <text x="774" y="128" text-anchor="middle" font-size="11" font-family="monospace" fill="#92400e">default_chain</text>
+  <text x="774" y="160" text-anchor="middle" font-size="11" fill="#334155">Routes input to ONE path</text>
+  <text x="774" y="177" text-anchor="middle" font-size="11" fill="#334155">based on condition</text>
+  <text x="774" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">Conditional routing</text>
+
+  <!-- MIDDLE PANEL: Helpers (Lambda, Passthrough, assign) -->
+  <rect x="24" y="238" width="892" height="114" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="262" font-size="14" font-weight="700" fill="#1e293b">
+    4. Essential Runnable Utilities (invoke · ainvoke · stream · astream · batch · abatch)
+  </text>
+
+  <rect x="44" y="278" width="268" height="58" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="178" y="300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#581c87">RunnableLambda(fn)</text>
+  <text x="178" y="320" text-anchor="middle" font-size="10.5" fill="#6b21a8">Wraps custom Python functions</text>
+
+  <rect x="336" y="278" width="268" height="58" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="470" y="300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#164e63">RunnablePassthrough()</text>
+  <text x="470" y="320" text-anchor="middle" font-size="10.5" fill="#155e75">Forwards input unchanged</text>
+
+  <rect x="628" y="278" width="268" height="58" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="762" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">RunnablePassthrough.assign()</text>
+  <text x="762" y="320" text-anchor="middle" font-size="10.5" fill="#9d174d">Keeps input dict + adds new keys</text>
+
+  <!-- BOTTOM PANEL: Complete RAG Chain -->
+  <rect x="24" y="368" width="892" height="112" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="470" y="394" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">
+    5. Complete LCEL RAG Chain Pattern
+  </text>
+  <rect x="44" y="408" width="852" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="470" y="432" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#1e3a8a">
+    rag_chain = {"context": retriever | format_docs, "question": RunnablePassthrough()} | prompt | model | StrOutputParser()
+  </text>
+  <text x="470" y="451" text-anchor="middle" font-size="10.5" fill="#475569">
+    Parallel dict mapping feeds {context} &amp; {question} → ChatPromptTemplate → ChatModel → StrOutputParser
+  </text>
+</svg>
