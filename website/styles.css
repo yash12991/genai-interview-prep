@@ -746,6 +746,143 @@ body {
   border-left-color: var(--accent);
 }
 
+.track-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.track-select-card {
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.track-select-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.track-select-card.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.track-select-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.track-select-icon {
+  font-size: 1.4rem;
+}
+
+.track-select-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.track-select-card.active .track-select-badge {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.track-select-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.track-select-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.track-select-stats {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  margin-top: auto;
+}
+
+.track-section {
+  margin-bottom: 28px;
+}
+
+.track-section-heading {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.module-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.module-toggle-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.cat-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.cat-frontend {
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+}
+
+.cat-backend {
+  background: rgba(22, 163, 74, 0.12);
+  color: #16a34a;
+}
+
+.cat-system-design {
+  background: rgba(124, 58, 237, 0.12);
+  color: #7c3aed;
+}
+
+@media (max-width: 640px) {
+  .track-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Dashboard / Overview */
 .hero-card {
   padding: 28px;

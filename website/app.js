@@ -72,6 +72,20 @@ function updateProgressUI() {
   readCountText.textContent = `${readPopulated}/${populated.length} read`;
 }
 
+const WEBDEV_MODULE_META = {
+  '01-frontend-html-css-js': { category: 'Frontend', title: 'HTML, CSS, JS & TypeScript' },
+  '02-frontend-react-and-next-js': { category: 'Frontend', title: 'React & Next.js' },
+  '03-backend-node-js-express-and-apis': { category: 'Backend', title: 'Node.js, Express, REST & Auth' },
+  '04-backend-databases-and-caching': { category: 'Backend', title: 'SQL, MongoDB & Redis' },
+  '05-system-design-fundamentals': { category: 'System Design', title: 'Scalability, Sharding & Case Studies' },
+};
+
+function getModuleDisplay(mod) {
+  const meta = WEBDEV_MODULE_META[mod.slug];
+  if (meta) return meta;
+  return { category: null, title: mod.name };
+}
+
 function setActiveTrack(trackId, navigateOverview = false) {
   const found = appData.tracks.find((t) => t.id === trackId) || appData.tracks[0];
   activeTrackId = found.id;
@@ -114,10 +128,14 @@ function renderSidebar(filterText = '', activeId = null) {
     const shouldOpen = Boolean(query) || containsActive || (mod.completedCount > 0 && !activeId);
     group.className = `module-group${shouldOpen ? ' open' : ''}`;
 
+    const display = getModuleDisplay(mod);
     const toggle = document.createElement('button');
     toggle.className = 'module-toggle';
     toggle.innerHTML = `
-      <span>${mod.name}</span>
+      <span class="module-toggle-title">
+        ${display.category ? `<span class="cat-badge cat-${display.category.toLowerCase().replace(/\s+/g, '-')}">${display.category}</span>` : ''}
+        <span>${display.title}</span>
+      </span>
       <span class="module-meta">
         <span class="module-count ${mod.completedCount > 0 ? 'has-ready' : ''}">
           ${mod.completedCount}/${mod.totalCount}
@@ -159,39 +177,73 @@ function renderOverview() {
   const populated = flatNotes.filter((n) => n.hasContent);
   const firstUnread = populated.find((n) => !readSet.has(n.id)) || populated[0];
 
-  const cardsHtml = currentTrack.modules
-    .map((mod) => {
-      const readyLinks = mod.notes
-        .filter((n) => n.hasContent)
-        .map((n) => `<a href="#/note/${encodeURIComponent(n.id)}">→ ${n.title}</a>`)
-        .join('');
+  const renderModuleCard = (mod) => {
+    const display = getModuleDisplay(mod);
+    const readyLinks = mod.notes
+      .filter((n) => n.hasContent)
+      .map((n) => `<a href="#/note/${encodeURIComponent(n.id)}">→ ${n.title}</a>`)
+      .join('');
 
-      return `
-        <div class="module-card">
-          <div class="module-card-title">${mod.name}</div>
-          <div class="module-card-stats">
-            ${mod.completedCount} of ${mod.totalCount} notes ready
-          </div>
-          <div class="module-card-links">
-            ${readyLinks || '<span style="color:var(--text-faint);font-size:0.8rem;">Upcoming module</span>'}
-          </div>
+    return `
+      <div class="module-card">
+        <div class="module-card-top">
+          <div class="module-card-title">${display.title}</div>
+          ${display.category ? `<span class="cat-badge cat-${display.category.toLowerCase().replace(/\s+/g, '-')}">${display.category}</span>` : ''}
         </div>
+        <div class="module-card-stats">
+          ${mod.completedCount} of ${mod.totalCount} notes ready
+        </div>
+        <div class="module-card-links">
+          ${readyLinks || '<span style="color:var(--text-faint);font-size:0.8rem;">Upcoming module</span>'}
+        </div>
+      </div>
+    `;
+  };
+
+  let modulesSectionHtml = '';
+  if (activeTrackId === 'webdev') {
+    const sections = ['Frontend', 'Backend', 'System Design'];
+    modulesSectionHtml = sections
+      .map((sec) => {
+        const mods = currentTrack.modules.filter((m) => getModuleDisplay(m).category === sec);
+        if (mods.length === 0) return '';
+        return `
+          <div class="track-section">
+            <h2 class="track-section-heading">${sec}</h2>
+            <div class="module-grid">${mods.map(renderModuleCard).join('')}</div>
+          </div>
+        `;
+      })
+      .join('');
+  } else {
+    modulesSectionHtml = `<div class="module-grid">${currentTrack.modules.map(renderModuleCard).join('')}</div>`;
+  }
+
+  const trackCardsHtml = appData.tracks
+    .map((t) => {
+      const isActive = t.id === activeTrackId;
+      const icon = t.id === 'genai' ? '🤖' : '🌐';
+      const subtitle =
+        t.id === 'genai'
+          ? 'LLMs · Transformers · RAG · LangChain · LangGraph · Agents · MCP · Security'
+          : 'Frontend (HTML/CSS/JS, React, Next.js) · Backend (Node/Express, SQL/Mongo/Redis) · System Design';
+      return `
+        <button type="button" class="track-select-card ${isActive ? 'active' : ''}" data-track="${t.id}">
+          <div class="track-select-head">
+            <span class="track-select-icon">${icon}</span>
+            <span class="track-select-badge">${isActive ? 'Selected ✓' : 'Select Track →'}</span>
+          </div>
+          <div class="track-select-title">${t.title}</div>
+          <div class="track-select-desc">${subtitle}</div>
+          <div class="track-select-stats">${t.stats.completedNotes}/${t.stats.totalNotes} notes · ${t.stats.totalModules} modules</div>
+        </button>
       `;
     })
     .join('');
 
-  const trackTabsHtml = appData.tracks
-    .map(
-      (t) => `
-      <button type="button" class="hero-track-btn ${t.id === activeTrackId ? 'active' : ''}" data-track="${t.id}">
-        ${t.label} (${t.stats.completedNotes}/${t.stats.totalNotes})
-      </button>`
-    )
-    .join('');
-
   articleContainer.innerHTML = `
+    <div class="track-cards-grid" aria-label="Choose Study Track">${trackCardsHtml}</div>
     <div class="hero-card">
-      <div class="hero-track-row">${trackTabsHtml}</div>
       <h1>${currentTrack.title}</h1>
       <p>
         ${currentTrack.description} Currently <strong>${currentTrack.stats.completedNotes}</strong> of
@@ -207,10 +259,10 @@ function renderOverview() {
         }
       </div>
     </div>
-    <div class="module-grid">${cardsHtml}</div>
+    ${modulesSectionHtml}
   `;
 
-  articleContainer.querySelectorAll('.hero-track-btn').forEach((btn) => {
+  articleContainer.querySelectorAll('.track-select-card').forEach((btn) => {
     btn.addEventListener('click', () => setActiveTrack(btn.dataset.track, true));
   });
 }
