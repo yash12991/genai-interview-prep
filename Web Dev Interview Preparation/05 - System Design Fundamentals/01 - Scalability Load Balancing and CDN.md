@@ -3,82 +3,135 @@
 ![Scalability, Load Balancing & CDN Architecture](./scalability-lb-diagram.svg)
 
 > [!IMPORTANT]
-> **Core Idea:** Scale web systems **horizontally** using **stateless servers** behind an **L7 Load Balancer**, offload static/cacheable traffic to an **Edge CDN**, and use **Consistent Hashing** when routing to stateful caches or shards.
+> **Core Idea:** Scale web architectures **horizontally** with **stateless app servers** behind an **L7 Load Balancer**, offload static & cacheable responses to an **Edge CDN**, and use **Consistent Hashing** to distribute stateful caches/shards without massive cache-miss storms on resize.
 
 ---
 
-## Part 1: Theory & Architecture
+## Part 1: Complete Theory & Architecture
 
 ### 1. Vertical vs Horizontal Scaling
-- **Vertical (Scale Up):** Upgrade one machine's CPU/RAM. Simple, no distributed complexity, *but* hits hardware limits and creates a Single Point of Failure (SPOF).
-- **Horizontal (Scale Out):** Add more machines behind a Load Balancer. Elastic, fault-tolerant, requires **stateless** app servers (store sessions in Redis/JWT, files in S3).
 
-### 2. Load Balancing (L4 vs L7 & Algorithms)
-- **L4 (Transport):** Routes by IP/port without inspecting HTTP payloads (ultra-low latency).
-- **L7 (Application):** Inspects URL paths (`/api` vs `/static`), headers, cookies, and terminates TLS.
-- **Consistent Hashing:** Maps servers and keys onto a hash ring so adding/removing 1 server only remaps ~$1/N$ of keys instead of invalidating the entire cache.
+| Dimension | Vertical Scaling (Scale Up) | Horizontal Scaling (Scale Out) |
+| --- | --- | --- |
+| **How** | Bigger CPU, RAM, NVMe on 1 machine | Add more machines behind a Load Balancer |
+| **Complexity** | Simple (no distributed state) | Requires **stateless** servers, LB, shared Redis/DB |
+| **Ceiling** | Hardware limits & diminishing returns | Virtually unlimited elasticity |
+| **Availability** | Single Point of Failure (SPOF) | High Availability (survives node crashes) |
+
+**Stateless Server Rule:** Never store login sessions, WebSocket state, or uploaded files on local server RAM/disk if scaling horizontally. Store sessions in **Redis/JWT** and files in **Object Storage (S3)**.
+
+### 2. Load Balancing (L4 vs L7 & Routing Algorithms)
+- **Layer 4 (Transport LB):** Routes based on IP + TCP/UDP port without inspecting HTTP payloads. Ultra-fast packet forwarding (handles millions of connections/sec).
+- **Layer 7 (Application LB — NGINX, Envoy, AWS ALB):** Terminates TLS, inspects URL path (`/api/*` vs `/static/*`), headers, and cookies, and performs HTTP health checks.
+- **Routing Algorithms:**
+  - **Round Robin / Weighted Round Robin:** Cycles through servers (weighted handles heterogeneous hardware).
+  - **Least Connections:** Sends next request to server with fewest active connections (best when request durations vary widely, e.g., AI streaming).
+  - **Consistent Hashing:** Maps servers and keys to a `0..2^32-1` ring so adding/removing 1 server only remaps ~$1/N$ of keys!
+
+### 3. Content Delivery Networks (CDNs)
+A CDN caches assets at geographically distributed **Edge PoPs** close to users, cutting network RTT from ~200ms to ~15ms and shielding your origin servers.
+- **Pull CDN:** Edge fetches from origin on first miss, then caches per `Cache-Control` headers.
+- **Push CDN:** You upload assets directly to CDN edge storage.
+- **Cache Busting:** Serve JS/CSS with content-hashed filenames (`app.9f3a1c.js`) + `Cache-Control: public, max-age=31536000, immutable`, while keeping `index.html` at `Cache-Control: no-cache` (always revalidates ETag).
 
 ---
 
 ## Part 2: Practical Coding & Implementation
 
-### Consistent Hashing Ring (TypeScript — Classic System Design Coding)
+### 1. Consistent Hashing Ring with Virtual Nodes (TypeScript)
 
 ```typescript
 import crypto from "node:crypto";
 
 export class ConsistentHashRing {
   private ring = new Map<number, string>();
-  private sortedKeys: number[] = [];
+  private sortedHashes: number[] = [];
 
   constructor(private virtualNodes = 100) {}
 
-  private hash(value: string): number {
-    const digest = crypto.createHash("md5").update(value).digest("hex");
-    return parseInt(digest.slice(0, 8), 16);
+  private hash(key: string): number {
+    const hex = crypto.createHash("md5").update(key).digest("hex");
+    return parseInt(hex.slice(0, 8), 16);
   }
 
-  addNode(node: string) {
+  addServer(serverId: string): void {
     for (let i = 0; i < this.virtualNodes; i++) {
-      const h = this.hash(`${node}#${i}`);
-      this.ring.set(h, node);
-      this.sortedKeys.push(h);
+      const h = this.hash(`${serverId}#vn${i}`);
+      this.ring.set(h, serverId);
+      this.sortedHashes.push(h);
     }
-    this.sortedKeys.sort((a, b) => a - b);
+    this.sortedHashes.sort((a, b) => a - b);
   }
 
-  getNode(key: string): string | undefined {
-    if (this.sortedKeys.length === 0) return undefined;
-    const h = this.hash(key);
-    // Binary search for first ring key >= h (wrap around to 0)
-    let lo = 0, hi = this.sortedKeys.length - 1;
+  removeServer(serverId: string): void {
+    for (let i = 0; i < this.virtualNodes; i++) {
+      const h = this.hash(`${serverId}#vn${i}`);
+      this.ring.delete(h);
+    }
+    this.sortedHashes = Array.from(this.ring.keys()).sort((a, b) => a - b);
+  }
+
+  getServer(requestKey: string): string | undefined {
+    if (this.sortedHashes.length === 0) return undefined;
+    const h = this.hash(requestKey);
+
+    // Binary search for first hash >= h (clockwise wrap-around)
+    let lo = 0;
+    let hi = this.sortedHashes.length - 1;
     while (lo <= hi) {
       const mid = (lo + hi) >> 1;
-      if (this.sortedKeys[mid] >= h) hi = mid - 1;
+      if (this.sortedHashes[mid] >= h) hi = mid - 1;
       else lo = mid + 1;
     }
-    const target = this.sortedKeys[lo % this.sortedKeys.length];
-    return this.ring.get(target);
+    const targetHash = this.sortedHashes[lo % this.sortedHashes.length];
+    return this.ring.get(targetHash);
   }
 }
+```
+
+### 2. CDN & Browser `Cache-Control` Headers in Express
+
+```typescript
+import express from "express";
+const app = express();
+
+// Immutable versioned static assets (cached 1 year at CDN + Browser)
+app.use("/assets", (_req, res, next) => {
+  res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+  next();
+});
+
+// HTML entry point (always revalidate with origin via ETag)
+app.get("/", (_req, res) => {
+  res.setHeader("Cache-Control", "no-cache");
+  res.sendFile("index.html", { root: "./docs" });
+});
 ```
 
 ---
 
 ## Part 3: Interview Q&As & Self-Check Quiz
 
-**Q1. Why do we use Virtual Nodes in Consistent Hashing?**
-> With only 1 point per server on the hash ring, distribution can be skewed. Adding 100+ virtual nodes per physical server spreads keys evenly and balances load when a node fails.
+**Q1. Why is `hash(key) % N` bad for distributed caching, and how does Consistent Hashing fix it?**
+> With `hash(key) % N`, adding or removing 1 cache server changes `N`, remapping nearly 100% of keys and causing a massive DB stampede. **Consistent Hashing** places servers and keys on a ring so only ~$1/N$ keys move when a server joins/leaves.
 
-**Q2. How do you invalidate cached assets on a CDN immediately after a deploy?**
-> Use **content-hashed filenames** (e.g., `app.8f3a1.js`) with `Cache-Control: public, max-age=31536000, immutable`, while keeping `index.html` short-lived (`no-cache`).
+**Q2. What is the difference between `Cache-Control: no-cache` and `Cache-Control: no-store`?**
+> `no-cache` *does* store the response, but requires revalidating (`ETag` / `304 Not Modified`) with the origin before using it. `no-store` forbids storing the response in any browser or CDN cache (use for sensitive banking/medical data).
+
+**Q3. Why does an L7 Load Balancer need TLS termination?**
+> To inspect HTTP paths, headers, and cookies for smart routing, the LB must decrypt the TLS traffic (or re-encrypt on internal hop). L4 LBs forward encrypted TCP packets without decrypting.
 
 <details>
-<summary>Quick Quiz 1: Which Load Balancer layer can route <code>/api/*</code> to Node servers and <code>/static/*</code> to S3?</summary>
-Layer 7 (Application Load Balancer).
+<summary>Quiz 1: Which LB algorithm is best when some requests take 50ms and others take 10s?</summary>
+Least Connections.
 </details>
 
 <details>
-<summary>Quick Quiz 2: What happens if you store user login sessions in local Node.js memory behind a round-robin LB?</summary>
-Users get logged out whenever the Load Balancer routes their next request to a different server instance.
+<summary>Quiz 2: Why do we add Virtual Nodes to a Consistent Hashing ring?</summary>
+To ensure uniform key distribution across physical servers and avoid hot spots when a node fails.
+</details>
+
+<details>
+<summary>Quiz 3: Which header value forbids caching sensitive data anywhere (browser or CDN)?</summary>
+<code>Cache-Control: no-store</code>.
 </details>
