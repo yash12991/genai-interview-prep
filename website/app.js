@@ -259,6 +259,11 @@ function renderNote(noteId) {
     <div class="article-meta-bar">
       <span class="breadcrumb">${note.module} / ${note.title}</span>
       <div class="meta-actions">
+        <div class="view-mode-group" role="group" aria-label="Note view mode">
+          <button type="button" class="view-mode-btn active" data-mode="all">All</button>
+          <button type="button" class="view-mode-btn" data-mode="theory">Theory</button>
+          <button type="button" class="view-mode-btn" data-mode="code">Code</button>
+        </div>
         <span class="reading-time">⏱ ${note.readingMinutes} min read</span>
         <button id="markReadBtn" class="mark-read-btn ${isRead ? 'completed' : ''}">
           ${isRead ? '✓ Marked as Read' : 'Mark as Read'}
@@ -283,6 +288,18 @@ function renderNote(noteId) {
   });
 
   const mdBody = document.getElementById('markdownBody');
+
+  // View Mode Toggle (All / Theory / Code)
+  const modeButtons = document.querySelectorAll('.view-mode-btn');
+  modeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.mode;
+      modeButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      mdBody.classList.remove('mode-theory', 'mode-code');
+      if (mode === 'theory') mdBody.classList.add('mode-theory');
+      if (mode === 'code') mdBody.classList.add('mode-code');
+    });
+  });
 
   // Render LaTeX math with KaTeX
   if (window.renderMathInElement) {

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="940" height="520" rx="16" fill="#f8fafc"/>
+  <rect x="1" y="1" width="938" height="518" rx="15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0f172a">AI Security — OWASP Top 10 for LLMs &amp; Production Controls</text>
+  <text x="32" y="60" font-size="13" fill="#475569">Securing prompts, RAG access control, tool execution, training data, and model endpoints</text>
+
+  <!-- Section 1: Threat Landscape (OWASP LLM Top 10 highlights) -->
+  <rect x="28" y="78" width="434" height="214" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="102" font-size="13" font-weight="700" fill="#1e293b">1. Core GenAI Security Threats</text>
+
+  <rect x="46" y="118" width="192" height="50" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="58" y="137" font-size="10.5" font-weight="700" fill="#991b1b">Prompt Injection</text>
+  <text x="58" y="153" font-size="9.5" fill="#7f1d1d">Direct / Indirect hijacking</text>
+
+  <rect x="252" y="118" width="192" height="50" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="264" y="137" font-size="10.5" font-weight="700" fill="#991b1b">Sensitive Info Disclosure</text>
+  <text x="264" y="153" font-size="9.5" fill="#7f1d1d">PII, secrets &amp; cross-tenant leaks</text>
+
+  <rect x="46" y="176" width="192" height="50" rx="7" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="58" y="195" font-size="10.5" font-weight="700" fill="#92400e">Excessive Agency</text>
+  <text x="58" y="211" font-size="9.5" fill="#78350f">Over-privileged tools / no HITL</text>
+
+  <rect x="252" y="176" width="192" height="50" rx="7" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="264" y="195" font-size="10.5" font-weight="700" fill="#92400e">Improper Output Handling</text>
+  <text x="264" y="211" font-size="9.5" fill="#78350f">XSS / SQLi from raw LLM text</text>
+
+  <rect x="46" y="234" width="398" height="44" rx="7" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="58" y="253" font-size="10.5" font-weight="700" fill="#3730a3">Supply Chain &amp; Data Poisoning + DoS (Token Exhaustion)</text>
+  <text x="58" y="268" font-size="9.5" fill="#312e81">Untrusted weights/MCPs · Poisoned RAG docs · Unbounded loops</text>
+
+  <!-- Section 2: RAG & Multi-Tenant ACLs -->
+  <rect x="478" y="78" width="434" height="214" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="496" y="102" font-size="13" font-weight="700" fill="#1e293b">2. RAG &amp; Multi-Tenant Access Control</text>
+
+  <rect x="496" y="118" width="398" height="74" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="508" y="138" font-size="11" font-weight="700" fill="#065f46">Pre-Filter at Retrieval Time (Mandatory)</text>
+  <text x="508" y="156" font-size="10" fill="#047857">Always filter vector DB queries by tenant_id / user_role metadata:</text>
+  <text x="508" y="174" font-size="10" fill="#065f46" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">filter={"tenant_id": auth_user.tenant_id, "role": ...}</text>
+
+  <rect x="496" y="204" width="398" height="74" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="508" y="224" font-size="11" font-weight="700" fill="#991b1b">Never Rely on Post-Filtering via Prompt</text>
+  <text x="508" y="242" font-size="10" fill="#7f1d1d">Do not retrieve Admin docs and ask the LLM "hide admin info."</text>
+  <text x="508" y="258" font-size="10" fill="#7f1d1d">Restricted chunks must never enter the LLM context window.</text>
+
+  <!-- Section 3: Production Security Checklist -->
+  <rect x="28" y="308" width="884" height="188" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="332" font-size="13" font-weight="700" fill="#1e293b">3. Production AI Security Architecture Checklist</text>
+
+  <rect x="46" y="348" width="200" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="58" y="368" font-size="11" font-weight="700" fill="#1e40af">AuthN &amp; AuthZ</text>
+  <text x="58" y="385" font-size="10" fill="#1e3a8a">Verify JWT/session &amp;</text>
+  <text x="58" y="400" font-size="10" fill="#1e3a8a">thread_id ownership.</text>
+
+  <rect x="262" y="348" width="200" height="72" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="274" y="368" font-size="11" font-weight="700" fill="#3730a3">Safe Output Rendering</text>
+  <text x="274" y="385" font-size="10" fill="#312e81">Escape HTML/SQL; use</text>
+  <text x="274" y="400" font-size="10" fill="#312e81">parameterized queries.</text>
+
+  <rect x="478" y="348" width="200" height="72" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="490" y="368" font-size="11" font-weight="700" fill="#92400e">Secrets &amp; Rate Limits</text>
+  <text x="490" y="385" font-size="10" fill="#78350f">Keys in vault/env; cap</text>
+  <text x="490" y="400" font-size="10" fill="#78350f">tokens, RPM &amp; budget.</text>
+
+  <rect x="694" y="348" width="200" height="72" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="706" y="368" font-size="11" font-weight="700" fill="#065f46">Audit &amp; Red Teaming</text>
+  <text x="706" y="385" font-size="10" fill="#047857">Log tool calls (no PII);</text>
+  <text x="706" y="400" font-size="10" fill="#047857">run adversarial tests.</text>
+
+  <rect x="46" y="434" width="848" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="470" y="459" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">Zero-Trust Principle: Treat LLM outputs like untrusted user input before rendering UI, running SQL, or calling APIs.</text>
+</svg>

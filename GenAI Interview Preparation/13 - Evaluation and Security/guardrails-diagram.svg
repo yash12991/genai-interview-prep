@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="940" height="520" rx="16" fill="#f8fafc"/>
+  <rect x="1" y="1" width="938" height="518" rx="15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0f172a">AI Guardrails — Input, Retrieval, Tool &amp; Output Safety</text>
+  <text x="32" y="60" font-size="13" fill="#475569">Defense-in-depth checkpoints wrapping LLM applications to enforce policy, privacy, and format reliability</text>
+
+  <!-- Section 1: Guardrails Pipeline -->
+  <rect x="28" y="78" width="884" height="202" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="102" font-size="13" font-weight="700" fill="#1e293b">1. Input → Execution → Output Guardrails Pipeline</text>
+
+  <rect x="44" y="126" width="110" height="56" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="99" y="150" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">User Input</text>
+  <text x="99" y="167" font-size="9.5" fill="#475569" text-anchor="middle">Raw prompt</text>
+  <line x1="154" y1="154" x2="180" y2="154" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="184" y="122" width="160" height="64" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="264" y="143" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">Input Guardrails</text>
+  <text x="264" y="160" font-size="9.5" fill="#b45309" text-anchor="middle">PII Redact · Jailbreak</text>
+  <text x="264" y="174" font-size="9.5" fill="#b45309" text-anchor="middle">Topic &amp; Length Checks</text>
+  <line x1="344" y1="154" x2="370" y2="154" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="374" y="122" width="160" height="64" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="454" y="143" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">LLM + Tool Gates</text>
+  <text x="454" y="160" font-size="9.5" fill="#2563eb" text-anchor="middle">Allowlists · Schema</text>
+  <text x="454" y="174" font-size="9.5" fill="#2563eb" text-anchor="middle">RBAC · HITL Approval</text>
+  <line x1="534" y1="154" x2="560" y2="154" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="564" y="122" width="166" height="64" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="647" y="143" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Output Guardrails</text>
+  <text x="647" y="160" font-size="9.5" fill="#4f46e5" text-anchor="middle">JSON · Toxicity · PII</text>
+  <text x="647" y="174" font-size="9.5" fill="#4f46e5" text-anchor="middle">Hallucination / Grounding</text>
+  <line x1="730" y1="154" x2="756" y2="154" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="760" y="126" width="134" height="56" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="827" y="150" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">Safe Response</text>
+  <text x="827" y="167" font-size="9.5" fill="#047857" text-anchor="middle">or Refusal Fallback</text>
+
+  <!-- Block arrows down -->
+  <line x1="264" y1="186" x2="264" y2="218" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <line x1="647" y1="186" x2="647" y2="218" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <rect x="184" y="222" width="546" height="40" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="457" y="246" font-size="10.5" font-weight="700" fill="#991b1b" text-anchor="middle">Policy Violation → Block / Redact / Safe Fallback Message + Security Audit Log</text>
+
+  <!-- Section 2: Guardrail Categories -->
+  <rect x="28" y="296" width="434" height="200" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="320" font-size="13" font-weight="700" fill="#1e293b">2. Key Guardrail Types</text>
+
+  <rect x="46" y="336" width="192" height="68" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="58" y="355" font-size="11" font-weight="700" fill="#92400e">PII &amp; Secret Redaction</text>
+  <text x="58" y="372" font-size="10" fill="#78350f">Mask SSN, emails, phones,</text>
+  <text x="58" y="387" font-size="10" fill="#78350f">API keys before LLM sees them.</text>
+
+  <rect x="252" y="336" width="192" height="68" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="264" y="355" font-size="11" font-weight="700" fill="#1e40af">Topic &amp; Scope Control</text>
+  <text x="264" y="372" font-size="10" fill="#1e3a8a">Keep hospital bot off</text>
+  <text x="264" y="387" font-size="10" fill="#1e3a8a">competitors / medical advice.</text>
+
+  <rect x="46" y="414" width="192" height="68" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="58" y="433" font-size="11" font-weight="700" fill="#065f46">Grounding &amp; Format</text>
+  <text x="58" y="450" font-size="10" fill="#047857">Verify JSON schema &amp;</text>
+  <text x="58" y="465" font-size="10" fill="#047857">RAG citation faithfulness.</text>
+
+  <rect x="252" y="414" width="192" height="68" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="264" y="433" font-size="11" font-weight="700" fill="#991b1b">Toxicity &amp; Compliance</text>
+  <text x="264" y="450" font-size="10" fill="#7f1d1d">Block hate, self-harm,</text>
+  <text x="264" y="465" font-size="10" fill="#7f1d1d">or unsafe instructions.</text>
+
+  <!-- Section 3: Implementation Approaches -->
+  <rect x="478" y="296" width="434" height="200" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="496" y="320" font-size="13" font-weight="700" fill="#1e293b">3. Deterministic vs Classifier Guardrails</text>
+
+  <rect x="496" y="336" width="398" height="66" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="508" y="355" font-size="11" font-weight="700" fill="#0f172a">Deterministic Rules (Fastest, 0–5 ms)</text>
+  <text x="508" y="373" font-size="10" fill="#475569">Regex PII masks · Token limits · Pydantic schemas · Tool allowlists</text>
+  <text x="508" y="389" font-size="10" fill="#475569">Always run these first before calling any LLM.</text>
+
+  <rect x="496" y="412" width="398" height="70" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="508" y="431" font-size="11" font-weight="700" fill="#3730a3">Model / Classifier Guards (Semantic)</text>
+  <text x="508" y="449" font-size="10" fill="#312e81">NeMo Guardrails · Llama Guard · Presidio · Groundedness Judge</text>
+  <text x="508" y="465" font-size="10" fill="#312e81">Tip: Balance latency vs safety; run fast classifiers in parallel.</text>
+</svg>
