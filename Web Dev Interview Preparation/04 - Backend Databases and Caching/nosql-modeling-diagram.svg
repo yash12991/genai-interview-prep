@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="940" height="520" rx="16" fill="#f8fafc"/>
+  <rect x="1" y="1" width="938" height="518" rx="15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0f172a">NoSQL, MongoDB &amp; Schema Modeling</text>
+  <text x="32" y="60" font-size="13" fill="#475569">SQL vs NoSQL Tradeoffs, Embedding vs Referencing, Aggregation Pipelines &amp; Compound Indexes</text>
+
+  <rect x="28" y="78" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="102" font-size="13" font-weight="700" fill="#1e293b">1. Embedding vs Referencing in MongoDB</text>
+  <rect x="46" y="118" width="398" height="72" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="58" y="138" font-size="11" font-weight="700" fill="#065f46">Embed (Denormalize): 1-to-Few / Read Together</text>
+  <text x="58" y="156" font-size="10" fill="#047857">• Order + shipping address or 3–5 line items</text>
+  <text x="58" y="172" font-size="10" fill="#047857">• Single-query read (no $lookup join needed)</text>
+  <rect x="46" y="200" width="398" height="70" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="58" y="220" font-size="11" font-weight="700" fill="#1e40af">Reference (Normalize): 1-to-Many / Unbounded</text>
+  <text x="58" y="238" font-size="10" fill="#1e3a8a">• User → 100,000 comments/logs (avoid 16MB doc limit!)</text>
+  <text x="58" y="254" font-size="10" fill="#1e3a8a">• Shared entities updated frequently in one place</text>
+
+  <rect x="478" y="78" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="496" y="102" font-size="13" font-weight="700" fill="#1e293b">2. Four NoSQL Database Families</text>
+  <rect x="496" y="118" width="192" height="72" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="508" y="137" font-size="10.5" font-weight="700" fill="#3730a3">Document (MongoDB)</text>
+  <text x="508" y="155" font-size="9.5" fill="#312e81">JSON/BSON docs; flexible</text>
+  <text x="508" y="170" font-size="9.5" fill="#312e81">schemas, catalogs, CMS.</text>
+  <rect x="702" y="118" width="192" height="72" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="714" y="137" font-size="10.5" font-weight="700" fill="#92400e">Key-Value (Redis/DDB)</text>
+  <text x="714" y="155" font-size="9.5" fill="#78350f">Sub-ms lookups; caches,</text>
+  <text x="714" y="170" font-size="9.5" fill="#78350f">sessions, rate limits.</text>
+  <rect x="496" y="200" width="192" height="70" rx="8" fill="#fdf2f8" stroke="#fbcfe8" stroke-width="1.2"/>
+  <text x="508" y="219" font-size="10.5" font-weight="700" fill="#9d174d">Wide-Column (Cassandra)</text>
+  <text x="508" y="237" font-size="9.5" fill="#831843">Write-heavy time-series,</text>
+  <text x="508" y="252" font-size="9.5" fill="#831843">IoT telemetry, chat logs.</text>
+  <rect x="702" y="200" width="192" height="70" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="714" y="219" font-size="10.5" font-weight="700" fill="#0f172a">Graph (Neo4j)</text>
+  <text x="714" y="237" font-size="9.5" fill="#475569">Deep relationship hops,</text>
+  <text x="714" y="252" font-size="9.5" fill="#475569">fraud rings, social graphs.</text>
+
+  <rect x="28" y="300" width="884" height="196" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="324" font-size="13" font-weight="700" fill="#1e293b">3. MongoDB ESR Rule &amp; SQL vs NoSQL Decision Guide</text>
+  <rect x="46" y="340" width="414" height="136" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="58" y="360" font-size="11" font-weight="700" fill="#92400e">ESR Rule for Compound Indexes</text>
+  <text x="58" y="380" font-size="10" fill="#78350f">Order index fields as: Equality → Sort → Range</text>
+  <text x="58" y="398" font-size="10" fill="#b45309" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ status: 1, createdAt: -1, price: 1 }</text>
+  <text x="58" y="420" font-size="10" fill="#78350f">Avoids in-memory sorts and scans minimal keys.</text>
+
+  <rect x="476" y="340" width="418" height="136" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="488" y="360" font-size="11" font-weight="700" fill="#0f172a">When to Pick SQL vs NoSQL</text>
+  <text x="488" y="380" font-size="10" fill="#475569">• Pick SQL (Postgres): multi-table joins, financial ACID,</text>
+  <text x="488" y="396" font-size="10" fill="#475569">  strict relational integrity.</text>
+  <text x="488" y="416" font-size="10" fill="#475569">• Pick NoSQL (Mongo/DDB): evolving schemas, nested</text>
+  <text x="488" y="432" font-size="10" fill="#475569">  documents, massive horizontal write scale.</text>
+</svg>

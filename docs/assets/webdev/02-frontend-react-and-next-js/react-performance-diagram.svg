@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="940" height="520" rx="16" fill="#f8fafc"/>
+  <rect x="1" y="1" width="938" height="518" rx="15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0f172a">React State Management &amp; Performance Optimization</text>
+  <text x="32" y="60" font-size="13" fill="#475569">Local vs Server vs Global State · React.memo, useMemo, useCallback · Code Splitting &amp; Virtualization</text>
+
+  <!-- State Categories -->
+  <rect x="28" y="78" width="884" height="196" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="102" font-size="13" font-weight="700" fill="#1e293b">1. Choosing the Right State Layer</text>
+
+  <rect x="46" y="120" width="200" height="134" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="146" y="142" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="middle">Local UI State</text>
+  <text x="58" y="164" font-size="10" fill="#1e3a8a">• Modals, form inputs, tabs</text>
+  <text x="58" y="182" font-size="10" fill="#1e3a8a">• useState / useReducer</text>
+  <text x="58" y="200" font-size="10" fill="#1e3a8a">• Lift state only as high</text>
+  <text x="58" y="216" font-size="10" fill="#1e3a8a">  as needed</text>
+
+  <rect x="262" y="120" width="200" height="134" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+  <text x="362" y="142" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">Server / Async State</text>
+  <text x="274" y="164" font-size="10" fill="#047857">• Cached API responses</text>
+  <text x="274" y="182" font-size="10" fill="#047857">• TanStack Query / SWR</text>
+  <text x="274" y="200" font-size="10" fill="#047857">• Deduping, retries, stale-</text>
+  <text x="274" y="216" font-size="10" fill="#047857">  while-revalidate</text>
+
+  <rect x="478" y="120" width="200" height="134" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="578" y="142" font-size="11.5" font-weight="700" fill="#3730a3" text-anchor="middle">Global Client State</text>
+  <text x="490" y="164" font-size="10" fill="#312e81">• Auth user, theme, cart</text>
+  <text x="490" y="182" font-size="10" fill="#312e81">• Context (low-freq updates)</text>
+  <text x="490" y="200" font-size="10" fill="#312e81">• Zustand / Redux Toolkit</text>
+  <text x="490" y="216" font-size="10" fill="#312e81">  (selector-based renders)</text>
+
+  <rect x="694" y="120" width="200" height="134" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="794" y="142" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">URL / Search State</text>
+  <text x="706" y="164" font-size="10" fill="#78350f">• Filters, pagination, sort</text>
+  <text x="706" y="182" font-size="10" fill="#78350f">• URLSearchParams / Router</text>
+  <text x="706" y="200" font-size="10" fill="#78350f">• Shareable &amp; survives</text>
+  <text x="706" y="216" font-size="10" fill="#78350f">  page refresh</text>
+
+  <!-- Memoization -->
+  <rect x="28" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="314" font-size="13" font-weight="700" fill="#1e293b">2. Memoization Tools (Measure First!)</text>
+  <rect x="46" y="330" width="398" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="58" y="349" font-size="11" font-weight="700" fill="#1e40af">React.memo(Component)</text>
+  <text x="58" y="366" font-size="10" fill="#1e3a8a">Skips re-render if props are shallowly equal (Object.is).</text>
+  <rect x="46" y="384" width="398" height="46" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="58" y="403" font-size="11" font-weight="700" fill="#3730a3">useMemo(() =&gt; compute(), [deps])</text>
+  <text x="58" y="420" font-size="10" fill="#312e81">Caches expensive derived values / stable object references.</text>
+  <rect x="46" y="438" width="398" height="46" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="58" y="457" font-size="11" font-weight="700" fill="#065f46">useCallback(fn, [deps])</text>
+  <text x="58" y="474" font-size="10" fill="#047857">Preserves function reference for memoized children / effect deps.</text>
+
+  <!-- Scaling & Bundle -->
+  <rect x="478" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="496" y="314" font-size="13" font-weight="700" fill="#1e293b">3. Bundle, List &amp; Concurrent Performance</text>
+  <rect x="496" y="330" width="398" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="508" y="349" font-size="11" font-weight="700" fill="#0f172a">Code Splitting (React.lazy + Suspense)</text>
+  <text x="508" y="366" font-size="10" fill="#475569">Load heavy charts/routes on demand to shrink initial JS bundle.</text>
+  <rect x="496" y="384" width="398" height="46" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="508" y="403" font-size="11" font-weight="700" fill="#92400e">List Virtualization (TanStack Virtual)</text>
+  <text x="508" y="420" font-size="10" fill="#78350f">Render only visible rows (~20 DOM nodes instead of 10,000).</text>
+  <rect x="496" y="438" width="398" height="46" rx="8" fill="#fdf2f8" stroke="#fbcfe8" stroke-width="1.2"/>
+  <text x="508" y="457" font-size="11" font-weight="700" fill="#9d174d">useTransition / useDeferredValue</text>
+  <text x="508" y="474" font-size="10" fill="#831843">Keep typing responsive while heavy UI updates render in background.</text>
+</svg>

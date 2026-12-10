@@ -1,7 +1,10 @@
 const STORAGE_READ_KEY = 'genai_prep_read_notes_v1';
 const STORAGE_THEME_KEY = 'genai_prep_theme_v1';
+const STORAGE_TRACK_KEY = 'prep_active_track_v1';
 
 let appData = null;
+let activeTrackId = localStorage.getItem(STORAGE_TRACK_KEY) || 'genai';
+let currentTrack = null;
 let flatNotes = [];
 let readSet = new Set(JSON.parse(localStorage.getItem(STORAGE_READ_KEY) || '[]'));
 
@@ -69,11 +72,32 @@ function updateProgressUI() {
   readCountText.textContent = `${readPopulated}/${populated.length} read`;
 }
 
+function setActiveTrack(trackId, navigateOverview = false) {
+  const found = appData.tracks.find((t) => t.id === trackId) || appData.tracks[0];
+  activeTrackId = found.id;
+  currentTrack = found;
+  flatNotes = currentTrack.modules.flatMap((m) => m.notes);
+  localStorage.setItem(STORAGE_TRACK_KEY, activeTrackId);
+
+  document.querySelectorAll('.track-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.track === activeTrackId);
+  });
+
+  updateProgressUI();
+  if (navigateOverview) {
+    if (window.location.hash !== '#/') {
+      window.location.hash = '#/';
+    } else {
+      handleRoute();
+    }
+  }
+}
+
 function renderSidebar(filterText = '', activeId = null) {
   const query = filterText.trim().toLowerCase();
   sidebarNav.innerHTML = '';
 
-  appData.modules.forEach((mod) => {
+  currentTrack.modules.forEach((mod) => {
     const matchingNotes = mod.notes.filter((n) => {
       if (!query) return true;
       return (
@@ -135,7 +159,7 @@ function renderOverview() {
   const populated = flatNotes.filter((n) => n.hasContent);
   const firstUnread = populated.find((n) => !readSet.has(n.id)) || populated[0];
 
-  const cardsHtml = appData.modules
+  const cardsHtml = currentTrack.modules
     .map((mod) => {
       const readyLinks = mod.notes
         .filter((n) => n.hasContent)
@@ -156,13 +180,22 @@ function renderOverview() {
     })
     .join('');
 
+  const trackTabsHtml = appData.tracks
+    .map(
+      (t) => `
+      <button type="button" class="hero-track-btn ${t.id === activeTrackId ? 'active' : ''}" data-track="${t.id}">
+        ${t.label} (${t.stats.completedNotes}/${t.stats.totalNotes})
+      </button>`
+    )
+    .join('');
+
   articleContainer.innerHTML = `
     <div class="hero-card">
-      <h1>GenAI Interview Preparation</h1>
+      <div class="hero-track-row">${trackTabsHtml}</div>
+      <h1>${currentTrack.title}</h1>
       <p>
-        Complete study hub with visual architecture diagrams, LaTeX math formulas,
-        code examples, and interview Q&amp;As. Currently <strong>${appData.stats.completedNotes}</strong> of
-        <strong>${appData.stats.totalNotes}</strong> topics are populated across <strong>${appData.stats.totalModules}</strong> modules.
+        ${currentTrack.description} Currently <strong>${currentTrack.stats.completedNotes}</strong> of
+        <strong>${currentTrack.stats.totalNotes}</strong> topics are populated across <strong>${currentTrack.stats.totalModules}</strong> modules.
       </p>
       <div class="hero-actions">
         ${
@@ -176,6 +209,10 @@ function renderOverview() {
     </div>
     <div class="module-grid">${cardsHtml}</div>
   `;
+
+  articleContainer.querySelectorAll('.hero-track-btn').forEach((btn) => {
+    btn.addEventListener('click', () => setActiveTrack(btn.dataset.track, true));
+  });
 }
 
 function protectMathBlocks(markdown) {
@@ -369,7 +406,21 @@ function buildTOC(container) {
 function handleRoute() {
   const hash = window.location.hash || '#/';
   if (hash.startsWith('#/note/')) {
-    const noteId = decodeURIComponent(hash.slice('#/note/'.length));
+    let noteId = decodeURIComponent(hash.slice('#/note/'.length));
+    // Auto-switch track if deep-linking into another track (or legacy non-prefixed GenAI ID)
+    let targetTrack = appData.tracks.find((t) =>
+      t.modules.some((m) => m.notes.some((n) => n.id === noteId))
+    );
+    if (!targetTrack) {
+      const prefixed = `genai/${noteId}`;
+      targetTrack = appData.tracks.find((t) =>
+        t.modules.some((m) => m.notes.some((n) => n.id === prefixed))
+      );
+      if (targetTrack) noteId = prefixed;
+    }
+    if (targetTrack && targetTrack.id !== activeTrackId) {
+      setActiveTrack(targetTrack.id, false);
+    }
     renderSidebar(searchInput.value, noteId);
     renderNote(noteId);
   } else {
@@ -377,6 +428,13 @@ function handleRoute() {
     renderOverview();
   }
 }
+
+document.querySelectorAll('#sidebarTrackSwitcher .track-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    setActiveTrack(btn.dataset.track, true);
+    closeDrawer();
+  });
+});
 
 document.getElementById('overviewBtn').addEventListener('click', () => {
   window.location.hash = '#/';
@@ -393,8 +451,7 @@ async function bootstrap() {
   initTheme();
   const res = await fetch('./data/notes.json');
   appData = await res.json();
-  flatNotes = appData.modules.flatMap((m) => m.notes);
-  updateProgressUI();
+  setActiveTrack(activeTrackId, false);
   window.addEventListener('hashchange', handleRoute);
   handleRoute();
 }

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="940" height="520" rx="16" fill="#f8fafc"/>
+  <rect x="1" y="1" width="938" height="518" rx="15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0f172a">Scalability, Load Balancing &amp; CDN Architecture</text>
+  <text x="32" y="60" font-size="13" fill="#475569">Vertical vs Horizontal Scaling · L4 vs L7 Load Balancers · Consistent Hashing · Edge CDNs</text>
+
+  <!-- Request Flow -->
+  <rect x="28" y="78" width="884" height="196" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="102" font-size="13" font-weight="700" fill="#1e293b">1. Production Web Request Flow</text>
+
+  <rect x="46" y="132" width="110" height="54" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="101" y="156" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Users</text>
+  <text x="101" y="172" font-size="9.5" fill="#475569" text-anchor="middle">Global clients</text>
+  <line x1="156" y1="159" x2="188" y2="159" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="192" y="132" width="144" height="54" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="264" y="154" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">CDN (Edge PoP)</text>
+  <text x="264" y="170" font-size="9.5" fill="#b45309" text-anchor="middle">Static assets + cache</text>
+  <line x1="336" y1="159" x2="368" y2="159" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="372" y="132" width="174" height="54" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="459" y="154" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">Load Balancer (L7)</text>
+  <text x="459" y="170" font-size="9.5" fill="#2563eb" text-anchor="middle">TLS term + health checks</text>
+
+  <line x1="546" y1="146" x2="588" y2="132" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="546" y1="159" x2="588" y2="159" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="546" y1="172" x2="588" y2="186" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="592" y="114" width="132" height="28" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="658" y="132" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">API Server 1</text>
+  <rect x="592" y="146" width="132" height="28" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="658" y="164" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">API Server 2</text>
+  <rect x="592" y="178" width="132" height="28" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="658" y="196" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">API Server N</text>
+
+  <line x1="724" y1="159" x2="762" y2="159" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="766" y="132" width="128" height="54" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="830" y="154" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Redis + DB</text>
+  <text x="830" y="170" font-size="9.5" fill="#4f46e5" text-anchor="middle">Stateless servers!</text>
+
+  <rect x="46" y="218" width="848" height="38" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="470" y="241" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Keep API servers stateless (store sessions in Redis/JWT) so any server can handle any request seamlessly.</text>
+
+  <!-- LB Algorithms & Consistent Hashing -->
+  <rect x="28" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="314" font-size="13" font-weight="700" fill="#1e293b">2. Load Balancing &amp; L4 vs L7</text>
+  <rect x="46" y="330" width="398" height="68" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="58" y="349" font-size="10.5" font-weight="700" fill="#1e40af">L4 (Transport) vs L7 (Application)</text>
+  <text x="58" y="366" font-size="10" fill="#1e3a8a">• L4: Routes by IP/TCP port (ultra-fast packet forwarding)</text>
+  <text x="58" y="382" font-size="10" fill="#1e3a8a">• L7: Inspects HTTP path, headers, cookies (/api vs /images)</text>
+  <rect x="46" y="408" width="398" height="74" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="58" y="427" font-size="10.5" font-weight="700" fill="#3730a3">Routing Algorithms</text>
+  <text x="58" y="445" font-size="10" fill="#312e81">Round Robin · Weighted RR · Least Connections (long reqs)</text>
+  <text x="58" y="461" font-size="10" fill="#312e81">Consistent Hashing (minimizes cache misses on node resize)</text>
+
+  <!-- Vertical vs Horizontal + CDN -->
+  <rect x="478" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="496" y="314" font-size="13" font-weight="700" fill="#1e293b">3. Scaling &amp; CDN Caching Headers</text>
+  <rect x="496" y="330" width="398" height="68" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="508" y="349" font-size="10.5" font-weight="700" fill="#065f46">Vertical (Scale Up) vs Horizontal (Scale Out)</text>
+  <text x="508" y="366" font-size="10" fill="#047857">• Vertical: Bigger CPU/RAM (hardware ceiling + SPOF)</text>
+  <text x="508" y="382" font-size="10" fill="#047857">• Horizontal: Add more nodes behind LB (high availability)</text>
+  <rect x="496" y="408" width="398" height="74" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="508" y="427" font-size="10.5" font-weight="700" fill="#92400e">CDN Pull vs Push &amp; Cache-Control</text>
+  <text x="508" y="445" font-size="10" fill="#78350f">• Cache-Control: public, max-age=31536000, immutable</text>
+  <text x="508" y="461" font-size="10" fill="#78350f">• Content-hashed filenames (app.a3f9c.js) for instant busting</text>
+</svg>

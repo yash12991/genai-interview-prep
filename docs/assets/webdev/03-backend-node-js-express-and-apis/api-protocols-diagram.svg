@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="940" height="520" rx="16" fill="#f8fafc"/>
+  <rect x="1" y="1" width="938" height="518" rx="15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0f172a">REST, GraphQL, WebSockets &amp; SSE — API Protocols</text>
+  <text x="32" y="60" font-size="13" fill="#475569">HTTP Semantics &amp; Idempotency · GraphQL N+1 &amp; DataLoader · Real-Time WebSockets vs SSE vs Polling</text>
+
+  <!-- REST vs GraphQL vs gRPC -->
+  <rect x="28" y="78" width="884" height="196" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="102" font-size="13" font-weight="700" fill="#1e293b">1. Request-Response APIs: REST vs GraphQL vs gRPC</text>
+
+  <rect x="46" y="120" width="276" height="136" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="184" y="142" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="middle">REST (HTTP + JSON)</text>
+  <text x="58" y="164" font-size="10" fill="#1e3a8a">• Resource URLs (/users/12/orders)</text>
+  <text x="58" y="181" font-size="10" fill="#1e3a8a">• Built-in HTTP caching &amp; status codes</text>
+  <text x="58" y="198" font-size="10" fill="#1e3a8a">• Risk: Over-fetching / Under-fetching</text>
+  <text x="58" y="216" font-size="10" fill="#2563eb" font-weight="600">Idempotent: GET, PUT, DELETE</text>
+
+  <rect x="336" y="120" width="276" height="136" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.4"/>
+  <text x="474" y="142" font-size="11.5" font-weight="700" fill="#9d174d" text-anchor="middle">GraphQL (Single /graphql)</text>
+  <text x="348" y="164" font-size="10" fill="#831843">• Client asks for exact fields needed</text>
+  <text x="348" y="181" font-size="10" fill="#831843">• Strongly typed schema (Query/Mut)</text>
+  <text x="348" y="198" font-size="10" fill="#831843">• Risk: N+1 DB queries (fix: DataLoader)</text>
+  <text x="348" y="216" font-size="10" fill="#be185d" font-weight="600">Harder HTTP caching; depth limits</text>
+
+  <rect x="626" y="120" width="268" height="136" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+  <text x="760" y="142" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">gRPC (HTTP/2 + Protobuf)</text>
+  <text x="638" y="164" font-size="10" fill="#047857">• Binary Protobuf (tiny &amp; ultra-fast)</text>
+  <text x="638" y="181" font-size="10" fill="#047857">• Bidirectional streaming on HTTP/2</text>
+  <text x="638" y="198" font-size="10" fill="#047857">• Strict .proto contract generation</text>
+  <text x="638" y="216" font-size="10" fill="#059669" font-weight="600">Best for internal microservices</text>
+
+  <!-- Real-Time Communication -->
+  <rect x="28" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="314" font-size="13" font-weight="700" fill="#1e293b">2. Real-Time: WebSockets vs SSE vs Polling</text>
+  <rect x="46" y="330" width="398" height="46" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="58" y="349" font-size="11" font-weight="700" fill="#3730a3">WebSockets (Full-Duplex Bidirectional)</text>
+  <text x="58" y="366" font-size="10" fill="#312e81">Persistent TCP connection; chat apps, multiplayer, live collab.</text>
+  <rect x="46" y="384" width="398" height="46" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="58" y="403" font-size="11" font-weight="700" fill="#065f46">SSE — Server-Sent Events (Server → Client HTTP)</text>
+  <text x="58" y="420" font-size="10" fill="#047857">Auto-reconnects over HTTP; ideal for LLM token streaming &amp; feeds.</text>
+  <rect x="46" y="438" width="398" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="58" y="457" font-size="11" font-weight="700" fill="#0f172a">Short / Long Polling</text>
+  <text x="58" y="474" font-size="10" fill="#475569">Simple HTTP fallback; higher header overhead than WS/SSE.</text>
+
+  <!-- HTTP Status & Pagination -->
+  <rect x="478" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="496" y="314" font-size="13" font-weight="700" fill="#1e293b">3. HTTP Status Codes &amp; Cursor Pagination</text>
+  <rect x="496" y="330" width="398" height="68" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="508" y="349" font-size="11" font-weight="700" fill="#92400e">Essential HTTP Codes</text>
+  <text x="508" y="367" font-size="10" fill="#78350f">200 OK · 201 Created · 204 No Content · 400 Bad Request</text>
+  <text x="508" y="383" font-size="10" fill="#78350f">401 Unauth · 403 Forbidden · 404 Not Found · 429 Rate Limit</text>
+  <rect x="496" y="408" width="398" height="74" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="508" y="427" font-size="11" font-weight="700" fill="#1e40af">Offset vs Cursor Pagination</text>
+  <text x="508" y="445" font-size="10" fill="#1e3a8a">• Offset (LIMIT/OFFSET): slow on deep pages &amp; drifts on inserts</text>
+  <text x="508" y="461" font-size="10" fill="#1e3a8a">• Cursor (WHERE id &lt; last_id): O(1) indexed &amp; infinite-scroll safe</text>
+</svg>

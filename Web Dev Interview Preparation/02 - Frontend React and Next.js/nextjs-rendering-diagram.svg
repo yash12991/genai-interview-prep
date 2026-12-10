@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="940" height="520" rx="16" fill="#f8fafc"/>
+  <rect x="1" y="1" width="938" height="518" rx="15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0f172a">Next.js Rendering — CSR, SSR, SSG, ISR &amp; Server Components</text>
+  <text x="32" y="60" font-size="13" fill="#475569">Choosing the right rendering strategy, React Server Components (RSC) vs Client Components, and App Router</text>
+
+  <!-- 4 Rendering Modes -->
+  <rect x="28" y="78" width="884" height="196" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="102" font-size="13" font-weight="700" fill="#1e293b">1. Rendering Strategies (Where &amp; When HTML Is Built)</text>
+
+  <rect x="46" y="120" width="198" height="134" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="145" y="142" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">CSR (Client-Side)</text>
+  <text x="58" y="164" font-size="10" fill="#475569">• Empty HTML + JS bundle</text>
+  <text x="58" y="182" font-size="10" fill="#475569">• Renders in browser</text>
+  <text x="58" y="200" font-size="10" fill="#475569">• Slower FCP, weaker SEO</text>
+  <text x="58" y="218" font-size="10" fill="#334155" font-weight="600">Use: Private dashboards</text>
+
+  <rect x="262" y="120" width="198" height="134" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="361" y="142" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="middle">SSR (Server-Side)</text>
+  <text x="274" y="164" font-size="10" fill="#1e3a8a">• HTML built per request</text>
+  <text x="274" y="182" font-size="10" fill="#1e3a8a">• Always fresh + great SEO</text>
+  <text x="274" y="200" font-size="10" fill="#1e3a8a">• Higher server CPU/TTFB</text>
+  <text x="274" y="218" font-size="10" fill="#1d4ed8" font-weight="600">Use: Personalized feeds</text>
+
+  <rect x="478" y="120" width="198" height="134" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+  <text x="577" y="142" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">SSG (Static Gen)</text>
+  <text x="490" y="164" font-size="10" fill="#047857">• HTML built at build time</text>
+  <text x="490" y="182" font-size="10" fill="#047857">• Served from CDN (fastest!)</text>
+  <text x="490" y="200" font-size="10" fill="#047857">• Needs rebuild to update</text>
+  <text x="490" y="218" font-size="10" fill="#059669" font-weight="600">Use: Blogs, docs, marketing</text>
+
+  <rect x="694" y="120" width="198" height="134" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="793" y="142" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">ISR (Incremental)</text>
+  <text x="706" y="164" font-size="10" fill="#78350f">• Static + background</text>
+  <text x="706" y="182" font-size="10" fill="#78350f">  revalidation (revalidate: N)</text>
+  <text x="706" y="200" font-size="10" fill="#78350f">• CDN speed + fresh data</text>
+  <text x="706" y="218" font-size="10" fill="#b45309" font-weight="600">Use: E-commerce catalogs</text>
+
+  <!-- RSC vs Client -->
+  <rect x="28" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="314" font-size="13" font-weight="700" fill="#1e293b">2. React Server Components (RSC) vs Client</text>
+  <rect x="46" y="330" width="398" height="72" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="58" y="349" font-size="11" font-weight="700" fill="#3730a3">Server Components (Default in App Router)</text>
+  <text x="58" y="367" font-size="10" fill="#312e81">• Zero JS sent to browser · Direct DB/secret access</text>
+  <text x="58" y="383" font-size="10" fill="#312e81">• Cannot use useState, useEffect, or onClick</text>
+  <rect x="46" y="412" width="398" height="70" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="58" y="431" font-size="11" font-weight="700" fill="#1e40af">Client Components ("use client" at top)</text>
+  <text x="58" y="449" font-size="10" fill="#1e3a8a">• Interactive UI: hooks, event listeners, browser APIs</text>
+  <text x="58" y="465" font-size="10" fill="#1e3a8a">• Push "use client" as deep down the tree as possible!</text>
+
+  <!-- App Router & Streaming -->
+  <rect x="478" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="496" y="314" font-size="13" font-weight="700" fill="#1e293b">3. App Router, Streaming &amp; Hydration</text>
+  <rect x="496" y="330" width="398" height="68" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="508" y="349" font-size="11" font-weight="700" fill="#0f172a">Hydration</text>
+  <text x="508" y="367" font-size="10" fill="#475569">Browser receives pre-rendered HTML first (fast FCP), then</text>
+  <text x="508" y="382" font-size="10" fill="#475569">React attaches JS event listeners to make it interactive.</text>
+  <rect x="496" y="408" width="398" height="74" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="508" y="427" font-size="11" font-weight="700" fill="#065f46">Streaming SSR + Suspense &amp; Server Actions</text>
+  <text x="508" y="445" font-size="10" fill="#047857">• &lt;Suspense&gt; streams fast shell immediately while slow data loads</text>
+  <text x="508" y="461" font-size="10" fill="#047857">• Server Actions ("use server") handle secure form mutations</text>
+</svg>

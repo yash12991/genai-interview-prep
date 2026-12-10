@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="940" height="520" rx="16" fill="#f8fafc"/>
+  <rect x="1" y="1" width="938" height="518" rx="15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0f172a">Authentication, JWT, OAuth2 &amp; Web Security</text>
+  <text x="32" y="60" font-size="13" fill="#475569">Access + Refresh Token Flow, HttpOnly Cookies, CORS, XSS, CSRF, and Password Hashing (bcrypt/Argon2)</text>
+
+  <!-- JWT Flow -->
+  <rect x="28" y="78" width="884" height="196" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="102" font-size="13" font-weight="700" fill="#1e293b">1. Short-Lived Access Token + Rotating Refresh Token Pattern</text>
+
+  <rect x="46" y="122" width="164" height="62" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="128" y="144" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">1. Login + Verify</text>
+  <text x="128" y="162" font-size="9.5" fill="#2563eb" text-anchor="middle">Argon2 / bcrypt hash</text>
+  <line x1="210" y1="153" x2="244" y2="153" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="248" y="122" width="214" height="62" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+  <text x="355" y="144" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">2. Issue Token Pair</text>
+  <text x="355" y="162" font-size="9.5" fill="#047857" text-anchor="middle">Access (15m) + Refresh (7d HttpOnly)</text>
+  <line x1="462" y1="153" x2="496" y2="153" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="500" y="122" width="190" height="62" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="595" y="144" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">3. API Requests</text>
+  <text x="595" y="162" font-size="9.5" fill="#4f46e5" text-anchor="middle">Verify JWT signature</text>
+  <line x1="690" y1="153" x2="724" y2="153" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="728" y="122" width="166" height="62" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="811" y="144" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">4. Rotate on Expiry</text>
+  <text x="811" y="162" font-size="9.5" fill="#b45309" text-anchor="middle">Revoke old refresh in DB</text>
+
+  <rect x="46" y="202" width="848" height="54" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="470" y="224" font-size="10.5" font-weight="700" fill="#991b1b" text-anchor="middle">JWT Warning: Payload is Base64-encoded (readable by anyone!), NOT encrypted. Never store passwords/secrets inside a JWT.</text>
+  <text x="470" y="241" font-size="10" fill="#7f1d1d" text-anchor="middle">Store tokens in HttpOnly; Secure; SameSite=Lax cookies instead of localStorage to protect against XSS theft.</text>
+
+  <!-- XSS vs CSRF & CORS -->
+  <rect x="28" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="314" font-size="13" font-weight="700" fill="#1e293b">2. XSS vs CSRF &amp; CORS</text>
+  <rect x="46" y="330" width="398" height="46" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="58" y="349" font-size="11" font-weight="700" fill="#991b1b">XSS (Cross-Site Scripting)</text>
+  <text x="58" y="366" font-size="10" fill="#7f1d1d">Malicious JS runs in page. Fix: escape HTML, CSP, HttpOnly cookies.</text>
+  <rect x="46" y="384" width="398" height="46" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="58" y="403" font-size="11" font-weight="700" fill="#92400e">CSRF (Cross-Site Request Forgery)</text>
+  <text x="58" y="420" font-size="10" fill="#78350f">Evil site triggers cookie-authenticated POST. Fix: SameSite + CSRF token.</text>
+  <rect x="46" y="438" width="398" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="58" y="457" font-size="11" font-weight="700" fill="#1e40af">CORS (Browser Same-Origin Policy)</text>
+  <text x="58" y="474" font-size="10" fill="#1e3a8a">Allowlist specific origins (never * with credentials: true).</text>
+
+  <!-- OAuth2 + PKCE -->
+  <rect x="478" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="496" y="314" font-size="13" font-weight="700" fill="#1e293b">3. OAuth 2.0 (Authorization Code + PKCE) &amp; OIDC</text>
+  <rect x="496" y="330" width="398" height="72" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="508" y="349" font-size="11" font-weight="700" fill="#3730a3">OAuth 2.0 vs OpenID Connect (OIDC)</text>
+  <text x="508" y="367" font-size="10" fill="#312e81">• OAuth 2.0 = Authorization (delegated API access via Access Token)</text>
+  <text x="508" y="383" font-size="10" fill="#312e81">• OIDC = Authentication on top of OAuth (adds ID Token with user info)</text>
+  <rect x="496" y="412" width="398" height="70" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="508" y="431" font-size="11" font-weight="700" fill="#065f46">Authorization Code + PKCE (Modern Standard)</text>
+  <text x="508" y="449" font-size="10" fill="#047857">Client sends code_challenge → exchanges auth code + code_verifier</text>
+  <text x="508" y="465" font-size="10" fill="#047857">on backend → prevents auth-code interception attacks.</text>
+</svg>

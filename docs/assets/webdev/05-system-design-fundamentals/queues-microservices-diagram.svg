@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="940" height="520" rx="16" fill="#f8fafc"/>
+  <rect x="1" y="1" width="938" height="518" rx="15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0f172a">Message Queues, Microservices &amp; Resilience Patterns</text>
+  <text x="32" y="60" font-size="13" fill="#475569">Async Decoupling (Kafka/RabbitMQ/BullMQ), Dead-Letter Queues, Circuit Breakers &amp; Idempotency</text>
+
+  <!-- Async Queue Flow -->
+  <rect x="28" y="78" width="884" height="196" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="102" font-size="13" font-weight="700" fill="#1e293b">1. Asynchronous Job Queue &amp; Dead-Letter Queue (DLQ)</text>
+
+  <rect x="46" y="124" width="144" height="58" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="118" y="146" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">API Producer</text>
+  <text x="118" y="164" font-size="9.5" fill="#2563eb" text-anchor="middle">Returns 202 Accepted</text>
+  <line x1="190" y1="153" x2="228" y2="153" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="232" y="124" width="194" height="58" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="329" y="146" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Broker (Kafka / BullMQ)</text>
+  <text x="329" y="164" font-size="9.5" fill="#4f46e5" text-anchor="middle">Buffers spikes + decouples</text>
+  <line x1="426" y1="153" x2="464" y2="153" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="468" y="124" width="176" height="58" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+  <text x="556" y="146" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">Worker Pool</text>
+  <text x="556" y="164" font-size="9.5" fill="#047857" text-anchor="middle">Email, PDF, Video, AI</text>
+  <line x1="644" y1="153" x2="682" y2="153" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="686" y="124" width="206" height="58" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="789" y="146" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">Dead-Letter Queue (DLQ)</text>
+  <text x="789" y="164" font-size="9.5" fill="#b91c1c" text-anchor="middle">Failed after N retries → alert</text>
+
+  <rect x="46" y="202" width="846" height="54" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="469" y="224" font-size="10.5" font-weight="700" fill="#92400e" text-anchor="middle">Delivery Guarantee: At-Least-Once + Idempotent Consumers (deduplicate by event_id) = Effectively Exactly-Once!</text>
+  <text x="469" y="241" font-size="10" fill="#78350f" text-anchor="middle">Kafka (log-based replay, high throughput) vs RabbitMQ/SQS (task queues, per-message ack).</text>
+
+  <!-- Microservices & Monolith -->
+  <rect x="28" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="314" font-size="13" font-weight="700" fill="#1e293b">2. Modular Monolith vs Microservices</text>
+  <rect x="46" y="330" width="398" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="58" y="349" font-size="10.5" font-weight="700" fill="#1e40af">Start with a Modular Monolith</text>
+  <text x="58" y="367" font-size="10" fill="#1e3a8a">• Fast local calls, 1 DB transaction, zero network overhead</text>
+  <text x="58" y="383" font-size="10" fill="#1e3a8a">• Extract microservices only for independent scale/team boundaries</text>
+  <rect x="46" y="412" width="398" height="70" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="58" y="431" font-size="10.5" font-weight="700" fill="#3730a3">Saga Pattern (Distributed Transactions)</text>
+  <text x="58" y="449" font-size="10" fill="#312e81">Replace 2PC with compensating actions on failure</text>
+  <text x="58" y="465" font-size="10" fill="#312e81">(e.g. Reserve Inventory → Charge Card → if fail, Release Inventory).</text>
+
+  <!-- Circuit Breaker -->
+  <rect x="478" y="290" width="434" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="496" y="314" font-size="13" font-weight="700" fill="#1e293b">3. Resilience: Circuit Breaker &amp; Backpressure</text>
+  <rect x="496" y="330" width="398" height="72" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="508" y="349" font-size="10.5" font-weight="700" fill="#065f46">Circuit Breaker States: Closed → Open → Half-Open</text>
+  <text x="508" y="367" font-size="10" fill="#047857">• Trips OPEN when failure rate exceeds threshold (fail fast!)</text>
+  <text x="508" y="383" font-size="10" fill="#047857">• Prevents cascading outages across dependent services.</text>
+  <rect x="496" y="412" width="398" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="508" y="431" font-size="10.5" font-weight="700" fill="#0f172a">Retries with Exponential Backoff + Jitter</text>
+  <text x="508" y="449" font-size="10" fill="#475569">Randomize retry delays so recovering services aren't slammed</text>
+  <text x="508" y="465" font-size="10" fill="#475569">by synchronized retry storms.</text>
+</svg>
