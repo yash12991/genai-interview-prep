@@ -66,7 +66,9 @@ body {
   left: 0;
   right: 0;
   height: var(--topbar-h);
-  background: var(--bg);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -74,6 +76,10 @@ body {
   padding: 0 20px;
   z-index: 40;
   gap: 16px;
+}
+
+[data-theme="dark"] .topbar {
+  background: rgba(11, 17, 32, 0.85);
 }
 
 .topbar-left {
@@ -754,9 +760,11 @@ body {
 }
 
 .track-select-card {
+  position: relative;
+  overflow: hidden;
   text-align: left;
   padding: 18px 20px;
-  border-radius: 14px;
+  border-radius: 16px;
   border: 2px solid var(--border);
   background: var(--bg-subtle);
   color: var(--text);
@@ -765,7 +773,88 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+}
+
+.track-select-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  opacity: 0.35;
+  transition: opacity 0.18s;
+}
+
+.track-select-card.track-webdev::before {
+  background: linear-gradient(90deg, #0ea5e9, #16a34a);
+}
+
+.track-select-card.active::before,
+.track-select-card:hover::before {
+  opacity: 1;
+}
+
+.track-select-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 8px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+.track-select-card.track-webdev .track-select-pill {
+  background: linear-gradient(135deg, #0ea5e9, #16a34a);
+}
+
+.mini-progress {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.filter-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .track-select-card:hover {
@@ -933,21 +1022,31 @@ body {
 
 .module-card {
   padding: 18px;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--bg-subtle);
   display: flex;
   flex-direction: column;
   gap: 10px;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.module-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
 }
 
 .module-card-title {
   font-weight: 700;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
+  line-height: 1.35;
 }
 
 .module-card-stats {
-  font-size: 0.78rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
   color: var(--text-muted);
 }
 
@@ -957,14 +1056,91 @@ body {
   gap: 4px;
 }
 
-.module-card-links a {
-  font-size: 0.82rem;
+.card-note-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  margin: 0 -8px;
+  border-radius: 8px;
+  font-size: 0.83rem;
   color: var(--accent-text);
   text-decoration: none;
+  transition: background 0.12s;
 }
 
-.module-card-links a:hover {
-  text-decoration: underline;
+.card-note-link:hover {
+  background: var(--accent-soft);
+}
+
+.card-note-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.card-note-dot.done {
+  background: var(--success);
+}
+
+/* GitHub-Style Callouts & Interactive Quiz Cards */
+.markdown-body blockquote.callout {
+  padding: 14px 18px;
+  border-radius: 10px;
+  border-left-width: 4px;
+}
+
+.callout-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.markdown-body blockquote.callout-important {
+  border-left-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.08);
+}
+.callout-important .callout-title { color: #7c3aed; }
+
+.markdown-body blockquote.callout-tip {
+  border-left-color: #16a34a;
+  background: rgba(22, 163, 74, 0.08);
+}
+.callout-tip .callout-title { color: #16a34a; }
+
+.markdown-body blockquote.callout-warning,
+.markdown-body blockquote.callout-caution {
+  border-left-color: #d97706;
+  background: rgba(217, 119, 6, 0.09);
+}
+.callout-warning .callout-title,
+.callout-caution .callout-title { color: #d97706; }
+
+.markdown-body details {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+}
+
+.markdown-body details[open] {
+  border-color: var(--accent);
+}
+
+.markdown-body summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.markdown-body details[open] summary {
+  margin-bottom: 8px;
+  color: var(--accent-text);
 }
 
 .empty-note-card {

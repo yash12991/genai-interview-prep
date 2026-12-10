@@ -86,6 +86,8 @@ function getModuleDisplay(mod) {
   return { category: null, title: mod.name };
 }
 
+let activeWebDevFilter = 'All';
+
 function setActiveTrack(trackId, navigateOverview = false) {
   const found = appData.tracks.find((t) => t.id === trackId) || appData.tracks[0];
   activeTrackId = found.id;
@@ -179,9 +181,17 @@ function renderOverview() {
 
   const renderModuleCard = (mod) => {
     const display = getModuleDisplay(mod);
+    const readInMod = mod.notes.filter((n) => n.hasContent && readSet.has(n.id)).length;
+    const pct = mod.totalCount > 0 ? Math.round((readInMod / mod.totalCount) * 100) : 0;
     const readyLinks = mod.notes
       .filter((n) => n.hasContent)
-      .map((n) => `<a href="#/note/${encodeURIComponent(n.id)}">→ ${n.title}</a>`)
+      .map((n) => {
+        const done = readSet.has(n.id);
+        return `<a class="card-note-link ${done ? 'is-read' : ''}" href="#/note/${encodeURIComponent(n.id)}">
+          <span class="card-note-dot ${done ? 'done' : ''}"></span>
+          <span>${n.title}</span>
+        </a>`;
+      })
       .join('');
 
     return `
@@ -191,8 +201,10 @@ function renderOverview() {
           ${display.category ? `<span class="cat-badge cat-${display.category.toLowerCase().replace(/\s+/g, '-')}">${display.category}</span>` : ''}
         </div>
         <div class="module-card-stats">
-          ${mod.completedCount} of ${mod.totalCount} notes ready
+          <span>${mod.completedCount}/${mod.totalCount} notes</span>
+          <span>${readInMod} read (${pct}%)</span>
         </div>
+        <div class="mini-progress"><div class="mini-progress-fill" style="width:${pct}%"></div></div>
         <div class="module-card-links">
           ${readyLinks || '<span style="color:var(--text-faint);font-size:0.8rem;">Upcoming module</span>'}
         </div>
@@ -203,18 +215,30 @@ function renderOverview() {
   let modulesSectionHtml = '';
   if (activeTrackId === 'webdev') {
     const sections = ['Frontend', 'Backend', 'System Design'];
-    modulesSectionHtml = sections
-      .map((sec) => {
-        const mods = currentTrack.modules.filter((m) => getModuleDisplay(m).category === sec);
-        if (mods.length === 0) return '';
-        return `
-          <div class="track-section">
-            <h2 class="track-section-heading">${sec}</h2>
-            <div class="module-grid">${mods.map(renderModuleCard).join('')}</div>
-          </div>
-        `;
-      })
+    const filterTabs = ['All', ...sections]
+      .map(
+        (tab) => `
+        <button type="button" class="filter-chip ${activeWebDevFilter === tab ? 'active' : ''}" data-filter="${tab}">
+          ${tab}
+        </button>`
+      )
       .join('');
+
+    const visibleSections = activeWebDevFilter === 'All' ? sections : [activeWebDevFilter];
+    modulesSectionHtml =
+      `<div class="filter-bar" role="tablist" aria-label="Filter Web Dev sections">${filterTabs}</div>` +
+      visibleSections
+        .map((sec) => {
+          const mods = currentTrack.modules.filter((m) => getModuleDisplay(m).category === sec);
+          if (mods.length === 0) return '';
+          return `
+            <div class="track-section">
+              <h2 class="track-section-heading">${sec}</h2>
+              <div class="module-grid">${mods.map(renderModuleCard).join('')}</div>
+            </div>
+          `;
+        })
+        .join('');
   } else {
     modulesSectionHtml = `<div class="module-grid">${currentTrack.modules.map(renderModuleCard).join('')}</div>`;
   }
@@ -222,20 +246,24 @@ function renderOverview() {
   const trackCardsHtml = appData.tracks
     .map((t) => {
       const isActive = t.id === activeTrackId;
-      const icon = t.id === 'genai' ? '🤖' : '🌐';
+      const trackNotes = t.modules.flatMap((m) => m.notes).filter((n) => n.hasContent);
+      const trackRead = trackNotes.filter((n) => readSet.has(n.id)).length;
+      const trackPct = trackNotes.length > 0 ? Math.round((trackRead / trackNotes.length) * 100) : 0;
+      const badgeLabel = t.id === 'genai' ? 'AI' : 'WEB';
       const subtitle =
         t.id === 'genai'
           ? 'LLMs · Transformers · RAG · LangChain · LangGraph · Agents · MCP · Security'
           : 'Frontend (HTML/CSS/JS, React, Next.js) · Backend (Node/Express, SQL/Mongo/Redis) · System Design';
       return `
-        <button type="button" class="track-select-card ${isActive ? 'active' : ''}" data-track="${t.id}">
+        <button type="button" class="track-select-card track-${t.id} ${isActive ? 'active' : ''}" data-track="${t.id}">
           <div class="track-select-head">
-            <span class="track-select-icon">${icon}</span>
-            <span class="track-select-badge">${isActive ? 'Selected ✓' : 'Select Track →'}</span>
+            <span class="track-select-pill">${badgeLabel}</span>
+            <span class="track-select-badge">${isActive ? 'Active ✓' : 'Switch →'}</span>
           </div>
           <div class="track-select-title">${t.title}</div>
           <div class="track-select-desc">${subtitle}</div>
-          <div class="track-select-stats">${t.stats.completedNotes}/${t.stats.totalNotes} notes · ${t.stats.totalModules} modules</div>
+          <div class="mini-progress"><div class="mini-progress-fill" style="width:${trackPct}%"></div></div>
+          <div class="track-select-stats">${t.stats.completedNotes} notes · ${trackRead} read (${trackPct}%)</div>
         </button>
       `;
     })
@@ -247,7 +275,7 @@ function renderOverview() {
       <h1>${currentTrack.title}</h1>
       <p>
         ${currentTrack.description} Currently <strong>${currentTrack.stats.completedNotes}</strong> of
-        <strong>${currentTrack.stats.totalNotes}</strong> topics are populated across <strong>${currentTrack.stats.totalModules}</strong> modules.
+        <strong>${currentTrack.stats.totalNotes}</strong> topics are ready across <strong>${currentTrack.stats.totalModules}</strong> modules.
       </p>
       <div class="hero-actions">
         ${
@@ -264,6 +292,13 @@ function renderOverview() {
 
   articleContainer.querySelectorAll('.track-select-card').forEach((btn) => {
     btn.addEventListener('click', () => setActiveTrack(btn.dataset.track, true));
+  });
+
+  articleContainer.querySelectorAll('.filter-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeWebDevFilter = btn.dataset.filter;
+      renderOverview();
+    });
   });
 }
 
@@ -429,6 +464,23 @@ function renderNote(noteId) {
       lightboxImg.src = img.src;
       lightbox.classList.remove('hidden');
     });
+  });
+
+  // Transform GitHub-style [!IMPORTANT], [!TIP], [!WARNING], [!NOTE] blockquotes into callout cards
+  mdBody.querySelectorAll('blockquote').forEach((bq) => {
+    const firstP = bq.querySelector('p');
+    if (!firstP) return;
+    const match = firstP.innerHTML.match(/^\[!(IMPORTANT|TIP|WARNING|NOTE|CAUTION)\]\s*(<br\s*\/?>|\n)?/i);
+    if (match) {
+      const kind = match[1].toLowerCase();
+      firstP.innerHTML = firstP.innerHTML.slice(match[0].length);
+      bq.classList.add('callout', `callout-${kind}`);
+      const label = document.createElement('div');
+      label.className = 'callout-title';
+      const icons = { important: '⚡ Important', tip: '💡 Tip', warning: '⚠️ Warning', note: '📝 Note', caution: '🚨 Caution' };
+      label.textContent = icons[kind] || kind.toUpperCase();
+      bq.insertBefore(label, bq.firstChild);
+    }
   });
 
   // Build Right Table of Contents
